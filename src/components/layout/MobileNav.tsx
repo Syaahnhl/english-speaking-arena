@@ -11,7 +11,8 @@ import {
   Mic2, 
   GraduationCap, 
   UserCheck,
-  X 
+  X,
+  Disc
 } from 'lucide-react';
 
 export const MobileNav: React.FC = () => {
@@ -29,6 +30,7 @@ export const MobileNav: React.FC = () => {
     { id: 'cart', label: 'Rangkaian Sesi (Cart)', icon: ShoppingBag, badge: cart.length > 0 ? `${cart.length}` : undefined },
     { id: 'roleplay', label: 'Roleplay Misi Rahasia', icon: Theater },
     { id: 'interactive', label: 'Studio Games Interaktif', icon: Mic2 },
+    { id: 'spin-wheel', label: 'Spin Wheel Undian', icon: Disc },
     { id: 'teacher', label: 'Roster & Nilai Murid', icon: GraduationCap },
     { id: 'progress', label: 'Profil Guru & Kelas', icon: UserCheck },
   ];

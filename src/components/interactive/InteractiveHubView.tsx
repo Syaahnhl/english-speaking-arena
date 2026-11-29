@@ -6,7 +6,8 @@ import {
   FourThreeTwoTopic,
   SpeedTalkingTopic,
   ShadowingLesson,
-  VisualStoryPrompt
+  VisualStoryPrompt,
+  TongueTwisterItem
 } from '../../types';
 import { storageService } from '../../services/storageService';
 import { soundService } from '../../services/soundService';
@@ -28,12 +29,13 @@ import {
   ChevronDown,
   ChevronUp,
   Info,
-  Plus
+  Plus,
+  Zap
 } from 'lucide-react';
 
 export const InteractiveHubView: React.FC = () => {
   const { awardXp } = useArena();
-  const [activeSubTab, setActiveSubTab] = useState<'taboo' | 'yes-and' | '432' | 'speed-talk' | 'shadowing' | 'visual-story'>('taboo');
+  const [activeSubTab, setActiveSubTab] = useState<'taboo' | 'yes-and' | '432' | 'speed-talk' | 'shadowing' | 'visual-story' | 'tongue-twister'>('taboo');
   const [showHowToPlay, setShowHowToPlay] = useState<boolean>(true);
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
 
@@ -44,6 +46,7 @@ export const InteractiveHubView: React.FC = () => {
   const [speedTopics, setSpeedTopics] = useState<SpeedTalkingTopic[]>(() => storageService.getSpeedTalkingTopics());
   const [shadowLessons, setShadowLessons] = useState<ShadowingLesson[]>(() => storageService.getShadowingLessons());
   const [visualPrompts, setVisualPrompts] = useState<VisualStoryPrompt[]>(() => storageService.getVisualStoryPrompts());
+  const [tongueTwisters, setTongueTwisters] = useState<TongueTwisterItem[]>(() => storageService.getTongueTwisters());
 
   // --- 1. TABOO STATE (PENALTY SYSTEM) ---
   const [tabooIndex, setTabooIndex] = useState(0);
@@ -118,6 +121,32 @@ export const InteractiveHubView: React.FC = () => {
   // --- 6. VISUAL STORYTELLING STATE ---
   const [visualIndex, setVisualIndex] = useState(0);
   const currentVisual = visualPrompts[visualIndex % visualPrompts.length] || visualPrompts[0];
+
+  // --- 7. TONGUE TWISTER STATE ---
+  const [ttIndex, setTtIndex] = useState(0);
+  const currentTt = tongueTwisters[ttIndex % tongueTwisters.length] || tongueTwisters[0];
+  const [ttTimeLeft, setTtTimeLeft] = useState(currentTt?.targetSeconds || 12);
+  const [ttRunning, setTtRunning] = useState(false);
+
+  useEffect(() => {
+    let t: any = null;
+    if (ttRunning && ttTimeLeft > 0) {
+      t = setInterval(() => {
+        setTtTimeLeft(prev => {
+          if (prev <= 1) {
+            setTtRunning(false);
+            soundService.playTimesUp();
+            return 0;
+          }
+          if (prev <= 3) soundService.playTick();
+          return prev - 1;
+        });
+      }, 1000);
+    }
+    return () => {
+      if (t) clearInterval(t);
+    };
+  }, [ttRunning, ttTimeLeft]);
 
   // Timer for Taboo
   useEffect(() => {
@@ -224,6 +253,7 @@ export const InteractiveHubView: React.FC = () => {
           { id: 'speed-talk', label: '4. Speed Talking', icon: Radio },
           { id: 'shadowing', label: '5. Shadowing Studio', icon: Volume2 },
           { id: 'visual-story', label: '6. Visual Storytelling', icon: ImageIcon },
+          { id: 'tongue-twister', label: '7. Tongue Twister', icon: Zap },
         ].map(tab => {
           const Icon = tab.icon;
           const isActive = activeSubTab === tab.id;
@@ -903,6 +933,113 @@ export const InteractiveHubView: React.FC = () => {
         </div>
       )}
 
+      {/* ============================================================== */}
+      {/* METHOD 7: TONGUE TWISTER CHALLENGE */}
+      {/* ============================================================== */}
+      {activeSubTab === 'tongue-twister' && currentTt && (
+        <div className="space-y-6">
+          {showHowToPlay && (
+            <div className="bg-gradient-to-br from-sky-50/80 via-white to-slate-50 rounded-3xl border border-sky-100 p-6 shadow-soft space-y-2 animate-slide-up text-xs text-slate-700">
+              <div className="flex items-center gap-2 font-extrabold text-sm text-sky-950">
+                <Zap className="w-4 h-4 text-sky-600" />
+                <span>Tantangan Tongue Twister (Ketangkasan Lidah & Artikulasi):</span>
+              </div>
+              <p className="text-slate-600 leading-relaxed">
+                Siswa membaca kalimat tongue twister di layar dengan lantang sebanyak <strong>3 kali berturut-turut</strong> sebelum waktu target habis tanpa salah ucap!
+              </p>
+            </div>
+          )}
+
+          <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-card space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
+                  Fokus Bunyi: {currentTt.focusSound}
+                </span>
+                <span className="text-xs font-semibold text-slate-400 capitalize">
+                  {currentTt.level}
+                </span>
+              </div>
+              <span className="text-xs font-mono text-slate-400">
+                Soal {(ttIndex % tongueTwisters.length) + 1} dari {tongueTwisters.length}
+              </span>
+            </div>
+
+            <div className="text-center space-y-3">
+              <h3 className="text-lg font-extrabold text-slate-800">{currentTt.title}</h3>
+              <div className="p-6 sm:p-8 rounded-3xl bg-slate-900 text-white shadow-inner">
+                <p className="text-xl sm:text-2xl font-black leading-relaxed tracking-wide text-sky-100">
+                  "{currentTt.text}"
+                </p>
+              </div>
+            </div>
+
+            {currentTt.tips && (
+              <div className="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 text-xs text-sky-900 flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-sky-600 flex-shrink-0 mt-0.5" />
+                <span><strong>Tips Guru:</strong> {currentTt.tips}</span>
+              </div>
+            )}
+
+            {/* Controls & Timer */}
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div className="flex items-center gap-3">
+                <div className={`text-3xl font-mono font-black ${ttTimeLeft <= 3 && ttRunning ? 'text-rose-600 animate-pulse' : 'text-slate-900'}`}>
+                  {ttTimeLeft}s
+                </div>
+                <span className="text-[11px] font-bold uppercase text-slate-400">
+                  Target: {currentTt.targetSeconds}s
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => {
+                    soundService.playClick();
+                    speechService.speak(currentTt.text, 0.9);
+                  }}
+                  className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all"
+                >
+                  <Volume2 className="w-4 h-4 text-blue-600" />
+                  <span>Dengar Contoh</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    if (!ttRunning) {
+                      if (ttTimeLeft === 0) setTtTimeLeft(currentTt.targetSeconds);
+                      soundService.playStart();
+                    } else {
+                      soundService.playClick();
+                    }
+                    setTtRunning(!ttRunning);
+                  }}
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all"
+                >
+                  {ttRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
+                  <span>{ttRunning ? 'Jeda' : 'Mulai Tantangan'}</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    soundService.playWinFanfare();
+                    setTtRunning(false);
+                    awardXp(15, `Tongue Twister: "${currentTt.title}"`);
+                    const nextIdx = (ttIndex + 1) % tongueTwisters.length;
+                    setTtIndex(nextIdx);
+                    setTtTimeLeft(tongueTwisters[nextIdx]?.targetSeconds || 12);
+                  }}
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all"
+                >
+                  <CheckCircle className="w-4 h-4" />
+                  <span>Berhasil (+15 XP)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <CreateInteractiveQuestionModal
         isOpen={showCreateModal}
         defaultGame={activeSubTab}
@@ -928,6 +1065,12 @@ export const InteractiveHubView: React.FC = () => {
           } else if (gameType === 'visual-story') {
             setVisualPrompts(storageService.getVisualStoryPrompts());
             setVisualIndex(0);
+          } else if (gameType === 'tongue-twister') {
+            const updated = storageService.getTongueTwisters();
+            setTongueTwisters(updated);
+            setTtIndex(0);
+            setTtTimeLeft(updated[0]?.targetSeconds || 12);
+            setTtRunning(false);
           }
         }}
       />

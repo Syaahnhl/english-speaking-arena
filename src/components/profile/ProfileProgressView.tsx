@@ -63,6 +63,7 @@ export const ProfileProgressView: React.FC = () => {
 
   // --- CUSTOM MATERIALS STATE ---
   const [showCreateCardModal, setShowCreateCardModal] = useState(false);
+  const [editingCard, setEditingCard] = useState<SpeakingCard | null>(null);
   const [showCreateReadingModal, setShowCreateReadingModal] = useState(false);
   const [showCreateRoleplayModal, setShowCreateRoleplayModal] = useState(false);
   const [showCreateBattleModal, setShowCreateBattleModal] = useState(false);
@@ -1211,6 +1212,17 @@ export const ProfileProgressView: React.FC = () => {
                           </span>
                           <button
                             onClick={() => {
+                              soundService.playClick();
+                              setEditingCard(card);
+                              setShowCreateCardModal(true);
+                            }}
+                            className="text-slate-300 hover:text-blue-600 transition-colors p-1"
+                            title="Edit topik ini"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => {
                               if (confirm(`Hapus topik "${card.title}"?`)) {
                                 storageService.deleteSpeakingCard(card.id);
                                 refreshCustomContent();
@@ -1493,10 +1505,15 @@ export const ProfileProgressView: React.FC = () => {
       {/* Modal Dialogs */}
       {showCreateCardModal && (
         <CreateSpeakingCardModal
-          onClose={() => setShowCreateCardModal(false)}
+          editingCard={editingCard}
+          onClose={() => {
+            setShowCreateCardModal(false);
+            setEditingCard(null);
+          }}
           onSuccess={() => {
             refreshCustomContent();
             setShowCreateCardModal(false);
+            setEditingCard(null);
           }}
         />
       )}

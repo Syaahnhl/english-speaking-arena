@@ -105,6 +105,19 @@ export const SpeakingArenaView: React.FC = () => {
     handleTurnTimesUp();
   };
 
+  const handleSwitchNextSpeaker = () => {
+    soundService.playNextSpeaker();
+    if (activeTurn === 1) {
+      setTurn1Finished(true);
+      setActiveTurn(2);
+      if (selectedBattle) setBattleTimeLeft(selectedBattle.timeLimit);
+    } else {
+      setBattleRunning(false);
+      setBattleFinished(true);
+      soundService.playSuccess();
+    }
+  };
+
   const handlePickRandomPair = () => {
     soundService.playClick();
     const idx1 = Math.floor(Math.random() * students.length);
@@ -461,12 +474,19 @@ export const SpeakingArenaView: React.FC = () => {
                   <span>{battleRunning ? 'Jeda Timer' : `Mulai Giliran Bicara: ${activeTurn === 1 ? player1 : player2}`}</span>
                 </button>
 
+                <button
+                  onClick={handleSwitchNextSpeaker}
+                  className="px-5 py-3 rounded-2xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-all flex items-center gap-1.5"
+                >
+                  <span>{activeTurn === 1 ? `Pindah ke Speaker Selanjutnya (${player2}) →` : 'Selesaikan & Nilai Duel →'}</span>
+                </button>
+
                 {battleRunning && (
                   <button
                     onClick={handleFinishTurnEarly}
                     className="px-5 py-3 rounded-2xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all"
                   >
-                    Selesai Lebih Awal
+                    Jeda & Selesai
                   </button>
                 )}
               </div>

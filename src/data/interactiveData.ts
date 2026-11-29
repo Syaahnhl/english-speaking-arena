@@ -1,4 +1,4 @@
-import { TabooCard, YesAndPrompt, FourThreeTwoTopic, SpeedTalkingTopic, ShadowingLesson, VisualStoryPrompt } from '../types';
+import { TabooCard, YesAndPrompt, FourThreeTwoTopic, SpeedTalkingTopic, ShadowingLesson, VisualStoryPrompt, TongueTwisterItem } from '../types';
 export type { FourThreeTwoTopic };
 
 // 1. TABOO / HOT SEAT
@@ -269,5 +269,63 @@ export const VISUAL_STORY_PROMPTS: VisualStoryPrompt[] = [
       'How could this scientific revelation destabilize global industries tomorrow?'
     ],
     suggestedVocab: ['Breakthrough discovery', 'Fluorescent luminescence', 'Ethical dilemma', 'Spectrometry reading', 'Irreversible consequences']
+  }
+];
+
+// 7. TONGUE TWISTERS
+export const TONGUE_TWISTERS: TongueTwisterItem[] = [
+  {
+    id: 'tt-1',
+    title: 'Seashells by the Seashore',
+    text: 'She sells seashells by the seashore. The shells she sells are surely seashells.',
+    level: 'beginner',
+    focusSound: '/s/ vs /ʃ/ (sh)',
+    targetSeconds: 10,
+    tips: 'Bedakan bunyi desis tipis "s" dan bunyi tebal "sh" secara jelas tanpa terburu-buru.'
+  },
+  {
+    id: 'tt-2',
+    title: 'Red Lorry, Yellow Lorry',
+    text: 'Red lorry, yellow lorry, red lorry, yellow lorry, red lorry, yellow lorry.',
+    level: 'beginner',
+    focusSound: '/r/ vs /l/',
+    targetSeconds: 8,
+    tips: 'Latih kelenturan lidah berpindah dari posisi "r" (lidah melengkung) ke "l" (ujung lidah menyentuh langit-langit).'
+  },
+  {
+    id: 'tt-3',
+    title: 'Peter Piper Picked',
+    text: 'Peter Piper picked a peck of pickled peppers. A peck of pickled peppers Peter Piper picked.',
+    level: 'intermediate',
+    focusSound: 'Aspirated /p/',
+    targetSeconds: 12,
+    tips: 'Berikan letupan udara ringan di setiap huruf "p" agar terdengar tajam dan natural.'
+  },
+  {
+    id: 'tt-4',
+    title: 'Betty Botter’s Bitter Butter',
+    text: 'Betty Botter bought some butter, but she said the butter’s bitter. If I put it in my batter, it will make my batter bitter.',
+    level: 'intermediate',
+    focusSound: '/b/ & /t/',
+    targetSeconds: 15,
+    tips: 'Jaga ritme tetap stabil dan perjelas vokal pendek pada "butter", "bitter", dan "batter".'
+  },
+  {
+    id: 'tt-5',
+    title: 'How Much Wood Would a Woodchuck Chuck',
+    text: 'How much wood would a woodchuck chuck if a woodchuck could chuck wood? He would chuck as much wood as a woodchuck could.',
+    level: 'advanced',
+    focusSound: '/w/ & /tʃ/ (ch)',
+    targetSeconds: 14,
+    tips: 'Bulatkan bibir saat mengucapkan "wood" dan "would", lalu hentakkan bunyi "ch" pada "chuck".'
+  },
+  {
+    id: 'tt-6',
+    title: 'Unique New York & Irish Wristwatch',
+    text: 'Unique New York, you know you need unique New York. Truly rural Irish wristwatch.',
+    level: 'advanced',
+    focusSound: 'Cluster /r/, /j/, & /ʃw/',
+    targetSeconds: 12,
+    tips: 'Fokus pada artikulasi suku kata akhir agar tidak melebur saat diucapkan cepat.'
   }
 ];

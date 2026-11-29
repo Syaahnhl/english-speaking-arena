@@ -35,7 +35,8 @@ export type SpeakingCardCategory =
   | 'daily-conversation'
   | 'critical-thinking'
   | 'random-challenge'
-  | 'professional';
+  | 'professional'
+  | 'vocabulary-review';
 
 export interface SpeakingCard {
   id: string;
@@ -43,6 +44,7 @@ export interface SpeakingCard {
   level: ProficiencyLevel;
   category: SpeakingCardCategory;
   question: string;
+  followUpQuestions?: string[];
   estimatedDuration: number; // in seconds (e.g. 60, 90, 120)
   suggestedDurationOptions?: number[]; // [30, 60, 90, 120, 180]
   vocabularySuggestions: string[];
@@ -253,6 +255,38 @@ export interface VisualStoryPrompt {
   level: ProficiencyLevel;
   promptQuestions: string[];
   suggestedVocab: string[];
+  isCustom?: boolean;
+  teacherId?: string;
+}
+
+export interface TongueTwisterItem {
+  id: string;
+  title: string;
+  text: string;
+  level: ProficiencyLevel;
+  focusSound: string;
+  targetSeconds: number;
+  tips?: string;
+  isCustom?: boolean;
+  teacherId?: string;
+}
+
+export interface ScriptedRoleplayLine {
+  speaker: 'A' | 'B' | 'C';
+  roleName: string;
+  text: string;
+  emotion?: string;
+}
+
+export interface ScriptedRoleplayDialog {
+  id: string;
+  title: string;
+  level: ProficiencyLevel;
+  participantsCount: 2 | 3;
+  context: string;
+  roles: { speaker: 'A' | 'B' | 'C'; name: string }[];
+  lines: ScriptedRoleplayLine[];
+  keyExpressions: string[];
   isCustom?: boolean;
   teacherId?: string;
 }

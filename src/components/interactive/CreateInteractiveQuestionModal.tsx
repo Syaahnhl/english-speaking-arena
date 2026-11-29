@@ -6,7 +6,8 @@ import {
   FourThreeTwoTopic, 
   SpeedTalkingTopic, 
   ShadowingLesson, 
-  VisualStoryPrompt 
+  VisualStoryPrompt,
+  TongueTwisterItem
 } from '../../types';
 import { storageService } from '../../services/storageService';
 import { soundService } from '../../services/soundService';
@@ -20,10 +21,11 @@ import {
   Radio, 
   Volume2, 
   Image as ImageIcon,
-  Check 
+  Check,
+  Zap
 } from 'lucide-react';
 
-export type InteractiveGameType = 'taboo' | 'yes-and' | '432' | 'speed-talk' | 'shadowing' | 'visual-story';
+export type InteractiveGameType = 'taboo' | 'yes-and' | '432' | 'speed-talk' | 'shadowing' | 'visual-story' | 'tongue-twister';
 
 interface CreateInteractiveQuestionModalProps {
   isOpen: boolean;
@@ -85,6 +87,13 @@ export const CreateInteractiveQuestionModal: React.FC<CreateInteractiveQuestionM
   const [visImageUrl, setVisImageUrl] = useState('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80');
   const [visQuestions, setVisQuestions] = useState('');
   const [visVocab, setVisVocab] = useState('');
+
+  // 7. Tongue Twister state
+  const [ttTitle, setTtTitle] = useState('');
+  const [ttText, setTtText] = useState('');
+  const [ttFocusSound, setTtFocusSound] = useState('');
+  const [ttTargetSeconds, setTtTargetSeconds] = useState(12);
+  const [ttTips, setTtTips] = useState('');
 
   if (!isOpen) return null;
 
@@ -212,6 +221,24 @@ export const CreateInteractiveQuestionModal: React.FC<CreateInteractiveQuestionM
       };
       storageService.saveCustomVisualStoryPrompt(newVisual);
       onCreated('visual-story', newVisual);
+    } else if (gameType === 'tongue-twister') {
+      if (!ttTitle.trim() || !ttText.trim()) {
+        addToast({ type: 'info', title: 'Form Belum Lengkap', message: 'Mohon isi judul dan kalimat tongue twister.' });
+        return;
+      }
+      const newTt: TongueTwisterItem = {
+        id: `tt-custom-${Date.now()}`,
+        title: ttTitle.trim(),
+        text: ttText.trim(),
+        level,
+        focusSound: ttFocusSound.trim() || 'Articulation & Speed',
+        targetSeconds: ttTargetSeconds || 12,
+        tips: ttTips.trim() || 'Ucapkan perlahan dulu dengan artikulasi jelas, lalu percepat bertahap.',
+        isCustom: true,
+        teacherId: activeTeacher?.id
+      };
+      storageService.saveCustomTongueTwister(newTt);
+      onCreated('tongue-twister', newTt);
     }
 
     soundService.playSuccess();
@@ -231,6 +258,7 @@ export const CreateInteractiveQuestionModal: React.FC<CreateInteractiveQuestionM
     { id: 'speed-talk', label: '4. Speed Talking', icon: Radio },
     { id: 'shadowing', label: '5. Shadowing Practice', icon: Volume2 },
     { id: 'visual-story', label: '6. Visual Storytelling', icon: ImageIcon },
+    { id: 'tongue-twister', label: '7. Tongue Twister', icon: Zap },
   ];
 
   return (
@@ -606,6 +634,71 @@ export const CreateInteractiveQuestionModal: React.FC<CreateInteractiveQuestionM
                   placeholder="Pisah koma: Overgrown ivy, Antique padlock, Whispering wind, Discovery"
                   className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-500"
                 />
+              </div>
+            </div>
+          )}
+
+          {/* 7. TONGUE TWISTER */}
+          {gameType === 'tongue-twister' && (
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 animate-fadeIn">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700">Judul Tongue Twister *</label>
+                  <input
+                    type="text"
+                    required
+                    value={ttTitle}
+                    onChange={e => setTtTitle(e.target.value)}
+                    placeholder="Contoh: Fuzzy Wuzzy Was a Bear"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700">Fokus Bunyi (Focus Sound)</label>
+                  <input
+                    type="text"
+                    value={ttFocusSound}
+                    onChange={e => setTtFocusSound(e.target.value)}
+                    placeholder="Contoh: /w/ & /z/"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-slate-700">Teks Kalimat Tongue Twister *</label>
+                <textarea
+                  required
+                  rows={2}
+                  value={ttText}
+                  onChange={e => setTtText(e.target.value)}
+                  placeholder="Contoh: Fuzzy Wuzzy was a bear. Fuzzy Wuzzy had no hair. Fuzzy Wuzzy wasn't very fuzzy, was he?"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-slate-700">Target Waktu (Detik)</label>
+                  <input
+                    type="number"
+                    min="5"
+                    max="60"
+                    value={ttTargetSeconds}
+                    onChange={e => setTtTargetSeconds(Number(e.target.value))}
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div className="sm:col-span-2 space-y-1">
+                  <label className="text-xs font-bold text-slate-700">Tips Pelafalan Guru</label>
+                  <input
+                    type="text"
+                    value={ttTips}
+                    onChange={e => setTtTips(e.target.value)}
+                    placeholder="Contoh: Getarkan bunyi 'z' dengan jelas di tiap kata."
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:border-blue-500"
+                  />
+                </div>
               </div>
             </div>
           )}

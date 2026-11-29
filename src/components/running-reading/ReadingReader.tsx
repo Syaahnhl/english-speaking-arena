@@ -501,12 +501,12 @@ export const ReadingReader: React.FC<Props> = ({ material, onBack }) => {
           </button>
         </div>
 
-        {/* Center: Velocity Buttons (0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 2.0x) */}
-        <div className="flex items-center gap-1 sm:gap-1.5">
+        {/* Center: Velocity Buttons (0.25x, 0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 2.0x) */}
+        <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 hidden md:inline">
             Kecepatan:
           </span>
-          {[0.5, 0.75, 1.0, 1.25, 1.5, 2.0].map((rate) => (
+          {[0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0].map((rate) => (
             <button
               key={rate}
               onClick={() => {

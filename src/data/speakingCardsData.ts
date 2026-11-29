@@ -1518,5 +1518,144 @@ export const SPEAKING_CARDS: SpeakingCard[] = [
       "Maintain unwavering executive composure while projecting financial prudence and strategic clarity"
     ],
     "targetTone": "Authoritative & Fiduciary"
+  },
+  {
+    "id": "sc-beg-voc-1",
+    "title": "Vocabulary Review: Animal Kingdom",
+    "level": "beginner",
+    "category": "vocabulary-review",
+    "question": "Mention at least 8 animal vocabularies in English! Group them into pets, wild animals, or sea animals, then describe your favorite animal in 2-3 simple sentences.",
+    "followUpQuestions": [
+      "What does your favorite animal eat and where does it live?",
+      "Have you ever visited a zoo or aquarium? What animals did you see?",
+      "Which animal do you think is the smartest or fastest?"
+    ],
+    "estimatedDuration": 60,
+    "suggestedDurationOptions": [45, 60, 90],
+    "vocabularySuggestions": ["Elephant", "Dolphin", "Giraffe", "Penguin", "Cheetah", "Habitat"],
+    "sentenceStarters": [
+      "Some wild animals I know are...",
+      "My favorite animal is... because...",
+      "It lives in... and usually eats..."
+    ],
+    "hints": [
+      "Ucapkan nama hewan dengan pelafalan yang jelas, lalu buat kalimat sederhana."
+    ],
+    "targetTone": "Cheerful & Clear"
+  },
+  {
+    "id": "sc-beg-voc-2",
+    "title": "Vocabulary Review: Food, Drinks & Kitchen",
+    "level": "beginner",
+    "category": "vocabulary-review",
+    "question": "Name 8 food, drink, or kitchen utensil vocabularies in English, then explain what you usually eat for breakfast or lunch.",
+    "followUpQuestions": [
+      "What is your favorite Indonesian dish and how would you describe its taste in English?",
+      "Can you name 3 fruits and 3 vegetables in English?"
+    ],
+    "estimatedDuration": 60,
+    "suggestedDurationOptions": [45, 60, 90],
+    "vocabularySuggestions": ["Delicious", "Spicy", "Savory", "Spoon & Fork", "Frying pan", "Ingredients"],
+    "sentenceStarters": [
+      "For breakfast, I usually have...",
+      "In the kitchen, we commonly use...",
+      "My favorite drink is... because..."
+    ],
+    "hints": [
+      "Gunakan kata sifat rasa seperti sweet, salty, spicy, atau sour."
+    ],
+    "targetTone": "Natural & Descriptive"
+  },
+  {
+    "id": "sc-int-voc-1",
+    "title": "Vocabulary Review: Daily Verbs & Past Actions",
+    "level": "intermediate",
+    "category": "vocabulary-review",
+    "question": "List 8 action verbs you did yesterday or this morning, and use at least 4 of them in Past Tense sentences to summarize your routine.",
+    "followUpQuestions": [
+      "What is one irregular verb you often forget and what is its V2/V3 form?",
+      "How does your weekend routine differ from your weekday routine?"
+    ],
+    "estimatedDuration": 90,
+    "suggestedDurationOptions": [60, 90, 120],
+    "vocabularySuggestions": ["Commuted", "Accomplished", "Prepared", "Organized", "Reviewed", "Relaxed"],
+    "sentenceStarters": [
+      "Yesterday morning, I woke up early and...",
+      "After that, I immediately...",
+      "Before going to bed, I made sure to..."
+    ],
+    "hints": [
+      "Perhatikan perubahan kata kerja ke bentuk lampau (Past Tense / Verb 2)."
+    ],
+    "targetTone": "Fluent & Structured"
+  },
+  {
+    "id": "sc-int-voc-2",
+    "title": "Vocabulary Review: Professions & Workplaces",
+    "level": "intermediate",
+    "category": "vocabulary-review",
+    "question": "Mention 8 different professions in English and explain the main responsibilities of two of them.",
+    "followUpQuestions": [
+      "Which profession do you think is the most challenging and why?",
+      "What job did you dream of having when you were a child?"
+    ],
+    "estimatedDuration": 90,
+    "suggestedDurationOptions": [60, 90, 120],
+    "vocabularySuggestions": ["Architect", "Surgeon", "Journalist", "Software Engineer", "Entrepreneur", "Responsibility"],
+    "sentenceStarters": [
+      "Eight professions that come to mind are...",
+      "A surgeon is responsible for...",
+      "In my opinion, an architect needs to..."
+    ],
+    "hints": [
+      "Gunakan frasa 'is responsible for...' atau 'works closely with...'."
+    ],
+    "targetTone": "Informative & Confident"
+  },
+  {
+    "id": "sc-adv-voc-1",
+    "title": "Vocabulary Review: Personality & Character Adjectives",
+    "level": "advanced",
+    "category": "vocabulary-review",
+    "question": "Recall 6 advanced adjectives describing human personality (both positive and negative), define 2 of them, and give real-life examples.",
+    "followUpQuestions": [
+      "How do you distinguish between being 'assertive' and being 'aggressive'?",
+      "Which personality trait do you value most in a teammate?"
+    ],
+    "estimatedDuration": 120,
+    "suggestedDurationOptions": [90, 120, 180],
+    "vocabularySuggestions": ["Resilient", "Meticulous", "Empathetic", "Pragmatic", "Cynical", "Charismatic"],
+    "sentenceStarters": [
+      "A few nuanced adjectives for personality include...",
+      "Someone who is meticulous tends to...",
+      "In a leadership context, being pragmatic means..."
+    ],
+    "hints": [
+      "Berikan contoh perilaku konkret untuk setiap kata sifat yang dipilih."
+    ],
+    "targetTone": "Articulate & Nuanced"
+  },
+  {
+    "id": "sc-adv-voc-2",
+    "title": "Vocabulary Review: Business & Everyday Idioms",
+    "level": "advanced",
+    "category": "vocabulary-review",
+    "question": "Share 4 English idioms or phrasal verbs you have learned, explain their figurative meanings, and use 2 of them in a short dialogue or story.",
+    "followUpQuestions": [
+      "Why do native speakers prefer idioms in casual and business conversations?",
+      "Can you think of an Indonesian idiom that has a similar meaning?"
+    ],
+    "estimatedDuration": 120,
+    "suggestedDurationOptions": [90, 120, 180],
+    "vocabularySuggestions": ["Break the ice", "Think outside the box", "Hit the nail on the head", "On the same page", "Bite the bullet"],
+    "sentenceStarters": [
+      "One common idiom I like to use is...",
+      "Figuratively speaking, it means...",
+      "For instance, during a team meeting we might say..."
+    ],
+    "hints": [
+      "Jelaskan makna kiasan dengan tepat sebelum memasukkannya ke dalam contoh kalimat."
+    ],
+    "targetTone": "Expressive & Natural"
   }
 ];

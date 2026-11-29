@@ -16,7 +16,8 @@ import {
   HelpCircle,
   ChevronDown,
   ChevronUp,
-  Trash2
+  Trash2,
+  Edit3
 } from 'lucide-react';
 import { soundService } from '../../services/soundService';
 
@@ -24,6 +25,7 @@ export const SpeakingCardsView: React.FC = () => {
   const { level, addToCart, cart } = useArena();
   const [selectedCard, setSelectedCard] = useState<SpeakingCard | null>(null);
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
+  const [editingCard, setEditingCard] = useState<SpeakingCard | null>(null);
   const [levelFilter, setLevelFilter] = useState<ProficiencyLevel | 'all'>(level);
   const [categoryFilter, setCategoryFilter] = useState<SpeakingCardCategory | 'all'>('all');
   const [onlyCustomFilter, setOnlyCustomFilter] = useState<boolean>(false);
@@ -44,6 +46,7 @@ export const SpeakingCardsView: React.FC = () => {
 
   const categories: { id: SpeakingCardCategory | 'all'; label: string }[] = [
     { id: 'all', label: 'Semua Kategori' },
+    { id: 'vocabulary-review', label: 'Vocabulary & Review' },
     { id: 'ice-breaker', label: 'Ice Breaker' },
     { id: 'opinion', label: 'Opini & Pendapat' },
     { id: 'would-you-rather', label: 'Would You Rather' },
@@ -249,13 +252,27 @@ export const SpeakingCardsView: React.FC = () => {
                     </span>
 
                     {card.isCustom && (
-                      <button
-                        onClick={(e) => handleDeleteCustomCard(e, card)}
-                        className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                        title="Hapus topik kustom ini"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            soundService.playClick();
+                            setEditingCard(card);
+                            setShowCreateModal(true);
+                          }}
+                          className="p-1 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                          title="Edit topik ini"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={(e) => handleDeleteCustomCard(e, card)}
+                          className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          title="Hapus topik kustom ini"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -348,13 +365,18 @@ export const SpeakingCardsView: React.FC = () => {
         />
       )}
 
-      {/* Create Speaking Card Modal */}
+      {/* Create / Edit Speaking Card Modal */}
       {showCreateModal && (
         <CreateSpeakingCardModal
-          onClose={() => setShowCreateModal(false)}
+          editingCard={editingCard}
+          onClose={() => {
+            setShowCreateModal(false);
+            setEditingCard(null);
+          }}
           onSuccess={() => {
             refreshCards();
             setShowCreateModal(false);
+            setEditingCard(null);
           }}
           initialLevel={levelFilter !== 'all' ? levelFilter : 'intermediate'}
           initialCategory={categoryFilter !== 'all' ? categoryFilter : 'opinion'}

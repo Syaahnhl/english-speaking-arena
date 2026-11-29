@@ -234,14 +234,28 @@ export const SpeakingPracticeModal: React.FC<Props> = ({ card, onClose }) => {
           </div>
 
           {students.length > 1 && (
-            <button
-              onClick={handlePickRandomStudent}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50 transition-all shadow-sm flex-shrink-0"
-              title="Pilih Siswa Secara Acak"
-            >
-              <Dices className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Undi Acak</span>
-            </button>
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <button
+                onClick={() => {
+                  soundService.playNextSpeaker();
+                  const currIdx = students.findIndex(s => s.name === selectedStudent);
+                  const nextIdx = (currIdx + 1) % students.length;
+                  setSelectedStudent(students[nextIdx].name);
+                }}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-sm"
+                title="Pindah langsung ke siswa berikutnya"
+              >
+                <span>Speaker Selanjutnya →</span>
+              </button>
+              <button
+                onClick={handlePickRandomStudent}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-50 transition-all shadow-sm"
+                title="Pilih Siswa Secara Acak"
+              >
+                <Dices className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Undi Acak</span>
+              </button>
+            </div>
           )}
         </div>
 
@@ -254,6 +268,30 @@ export const SpeakingPracticeModal: React.FC<Props> = ({ card, onClose }) => {
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-900 text-white text-base sm:text-lg font-medium leading-relaxed shadow-sm">
             "{card.question}"
           </div>
+
+          {card.followUpQuestions && card.followUpQuestions.length > 0 && (
+            <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 space-y-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-800 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                Pertanyaan Lanjutan (More Questions)
+              </span>
+              <div className="space-y-1.5">
+                {card.followUpQuestions.map((fq, idx) => (
+                  <div key={idx} className="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-white border border-blue-100/80 text-xs text-slate-700">
+                    <span><strong className="text-blue-700">{idx + 1}.</strong> {fq}</span>
+                    <button
+                      type="button"
+                      onClick={() => speechService.speak(fq)}
+                      className="p-1 rounded-lg text-blue-600 hover:bg-blue-50 flex-shrink-0"
+                      title="Dengarkan pengucapan"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Duration Selection (Before starting) */}

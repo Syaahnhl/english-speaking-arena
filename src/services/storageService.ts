@@ -16,19 +16,23 @@ import {
   FourThreeTwoTopic,
   SpeedTalkingTopic,
   ShadowingLesson,
-  VisualStoryPrompt
+  VisualStoryPrompt,
+  TongueTwisterItem,
+  ScriptedRoleplayDialog
 } from '../types';
 import { DEFAULT_TEACHER, INITIAL_CLASSROOMS, INITIAL_SUBMISSIONS, INITIAL_STUDENTS, SAMPLE_STUDENTS_PRESET, HEAD_TO_HEAD_BATTLES } from '../data/seedUsersData';
 import { SPEAKING_CARDS } from '../data/speakingCardsData';
 import { READING_MATERIALS } from '../data/readingMaterialsData';
 import { ROLEPLAY_SCENARIOS } from '../data/roleplayScenariosData';
+import { SCRIPTED_ROLEPLAY_DIALOGS } from '../data/scriptedRoleplayData';
 import { 
   TABOO_CARDS, 
   YES_AND_PROMPTS, 
   FOUR_THREE_TWO_TOPICS, 
   SPEED_TALKING_TOPICS, 
   SHADOWING_LESSONS, 
-  VISUAL_STORY_PROMPTS 
+  VISUAL_STORY_PROMPTS,
+  TONGUE_TWISTERS
 } from '../data/interactiveData';
 import { ACHIEVEMENTS_LIST } from '../data/achievementsData';
 import { getRankByXp } from './gamificationService';
@@ -54,6 +58,8 @@ const KEYS = {
   SPEED_TALKING_TOPICS: 'esa_speed_talking_topics',
   SHADOWING_LESSONS: 'esa_shadowing_lessons',
   VISUAL_STORY_PROMPTS: 'esa_visual_story_prompts',
+  TONGUE_TWISTERS: 'esa_tongue_twisters',
+  SCRIPTED_ROLEPLAYS: 'esa_scripted_roleplays',
 };
 
 class StorageService {
@@ -534,6 +540,13 @@ class StorageService {
     localStorage.setItem(KEYS.SPEAKING_CARDS, JSON.stringify(cards));
   }
 
+  public updateSpeakingCard(updatedCard: SpeakingCard) {
+    try {
+      const cards = this.getSpeakingCards().map(c => c.id === updatedCard.id ? updatedCard : c);
+      localStorage.setItem(KEYS.SPEAKING_CARDS, JSON.stringify(cards));
+    } catch {}
+  }
+
   public deleteSpeakingCard(id: string) {
     try {
       const cards = this.getSpeakingCards().filter(c => c.id !== id);
@@ -901,6 +914,80 @@ class StorageService {
     try {
       const list = this.getVisualStoryPrompts().filter(p => p.id !== id);
       localStorage.setItem(KEYS.VISUAL_STORY_PROMPTS, JSON.stringify(list));
+    } catch {}
+  }
+
+  // --- INTERACTIVE: TONGUE TWISTERS ---
+  public getTongueTwisters(): TongueTwisterItem[] {
+    try {
+      const data = localStorage.getItem(KEYS.TONGUE_TWISTERS);
+      if (data) {
+        const list: TongueTwisterItem[] = JSON.parse(data);
+        const existingIds = new Set(list.map(t => t.id));
+        let added = false;
+        for (const def of TONGUE_TWISTERS) {
+          if (!existingIds.has(def.id)) {
+            list.push(def);
+            existingIds.add(def.id);
+            added = true;
+          }
+        }
+        if (added) {
+          localStorage.setItem(KEYS.TONGUE_TWISTERS, JSON.stringify(list));
+        }
+        return list;
+      }
+    } catch {}
+    return TONGUE_TWISTERS;
+  }
+
+  public saveCustomTongueTwister(item: TongueTwisterItem) {
+    const list = this.getTongueTwisters();
+    list.unshift(item);
+    localStorage.setItem(KEYS.TONGUE_TWISTERS, JSON.stringify(list));
+  }
+
+  public deleteTongueTwister(id: string) {
+    try {
+      const list = this.getTongueTwisters().filter(t => t.id !== id);
+      localStorage.setItem(KEYS.TONGUE_TWISTERS, JSON.stringify(list));
+    } catch {}
+  }
+
+  // --- SCRIPTED ROLEPLAY DIALOGS (2 OR 3 SPEAKERS) ---
+  public getScriptedRoleplays(): ScriptedRoleplayDialog[] {
+    try {
+      const data = localStorage.getItem(KEYS.SCRIPTED_ROLEPLAYS);
+      if (data) {
+        const list: ScriptedRoleplayDialog[] = JSON.parse(data);
+        const existingIds = new Set(list.map(d => d.id));
+        let added = false;
+        for (const def of SCRIPTED_ROLEPLAY_DIALOGS) {
+          if (!existingIds.has(def.id)) {
+            list.push(def);
+            existingIds.add(def.id);
+            added = true;
+          }
+        }
+        if (added) {
+          localStorage.setItem(KEYS.SCRIPTED_ROLEPLAYS, JSON.stringify(list));
+        }
+        return list;
+      }
+    } catch {}
+    return SCRIPTED_ROLEPLAY_DIALOGS;
+  }
+
+  public saveCustomScriptedRoleplay(dialog: ScriptedRoleplayDialog) {
+    const list = this.getScriptedRoleplays();
+    list.unshift(dialog);
+    localStorage.setItem(KEYS.SCRIPTED_ROLEPLAYS, JSON.stringify(list));
+  }
+
+  public deleteScriptedRoleplay(id: string) {
+    try {
+      const list = this.getScriptedRoleplays().filter(d => d.id !== id);
+      localStorage.setItem(KEYS.SCRIPTED_ROLEPLAYS, JSON.stringify(list));
     } catch {}
   }
 

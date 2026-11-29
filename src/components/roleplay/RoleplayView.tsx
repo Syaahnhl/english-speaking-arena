@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useArena } from '../../context/ArenaContext';
-import { RoleplayScenario, SecretMission } from '../../types';
+import { RoleplayScenario, SecretMission, ScriptedRoleplayDialog } from '../../types';
 import { soundService } from '../../services/soundService';
 import { speechService } from '../../services/speechService';
 import { storageService } from '../../services/storageService';
 import { CreateRoleplayModal } from './CreateRoleplayModal';
+import { CreateScriptedDialogModal } from './CreateScriptedDialogModal';
 import { 
   Theater, 
   Sparkles, 
@@ -30,18 +31,26 @@ import {
   Send,
   UserCheck,
   Plus,
-  Trash2
+  Trash2,
+  MessageSquare
 } from 'lucide-react';
 
 export const RoleplayView: React.FC = () => {
-  const { addToast, activeClassStudents } = useArena();
+  const { addToast, activeClassStudents, awardXp } = useArena();
+  const [roleplayTab, setRoleplayTab] = useState<'secret' | 'scripted'>('secret');
   const [scenarios, setScenarios] = useState<RoleplayScenario[]>(() => storageService.getRoleplayScenarios());
+  const [scriptedDialogs, setScriptedDialogs] = useState<ScriptedRoleplayDialog[]>(() => storageService.getScriptedRoleplays());
+  const [dialogCountFilter, setDialogCountFilter] = useState<'all' | 2 | 3>('all');
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
+  const [showCreateDialogModal, setShowCreateDialogModal] = useState<boolean>(false);
   const students = activeClassStudents;
   
   const [selectedScenario, setSelectedScenario] = useState<RoleplayScenario | null>(null);
+  const [selectedDialog, setSelectedDialog] = useState<ScriptedRoleplayDialog | null>(null);
+  const [activeLineIndex, setActiveLineIndex] = useState<number>(0);
   const [studentA, setStudentA] = useState<string>(students[0]?.name || 'Siswa Peran A');
   const [studentB, setStudentB] = useState<string>(students[1]?.name || 'Siswa Peran B');
+  const [studentC, setStudentC] = useState<string>(students[2]?.name || 'Siswa Peran C');
 
   // View modes: 'projector' (hides secrets), 'teacher-console' (shows both), 'brief-a', 'brief-b'
   const [displayMode, setDisplayMode] = useState<'projector' | 'teacher-console' | 'brief-a' | 'brief-b'>('teacher-console');
@@ -595,20 +604,230 @@ export const RoleplayView: React.FC = () => {
     );
   }
 
+  if (selectedDialog) {
+    const activeLine = selectedDialog.lines[activeLineIndex];
+    const getSpeakerStudent = (sp: 'A' | 'B' | 'C') =>
+      sp === 'A' ? studentA : sp === 'B' ? studentB : studentC;
+
+    const speakerColor = (sp: 'A' | 'B' | 'C') =>
+      sp === 'A'
+        ? { badge: 'bg-sky-100 text-sky-800 border-sky-200', border: 'border-sky-500 bg-sky-50/70' }
+        : sp === 'B'
+        ? { badge: 'bg-indigo-100 text-indigo-800 border-indigo-200', border: 'border-indigo-500 bg-indigo-50/70' }
+        : { badge: 'bg-emerald-100 text-emerald-800 border-emerald-200', border: 'border-emerald-500 bg-emerald-50/70' };
+
+    return (
+      <div className="space-y-6 animate-fadeIn">
+        {/* Top Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            onClick={() => {
+              speechService.stop();
+              setSelectedDialog(null);
+            }}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold shadow-sm"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Kembali ke Daftar Dialog</span>
+          </button>
+
+          <div className="flex items-center gap-2">
+            <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
+              {selectedDialog.participantsCount === 2 ? 'Dialog Berdua (2 Orang)' : 'Dialog Bertiga (3 Orang)'}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold capitalize">
+              {selectedDialog.level}
+            </span>
+          </div>
+        </div>
+
+        {/* Assign Students Toolbar */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-soft space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-extrabold text-slate-900">{selectedDialog.title}</h2>
+              <p className="text-xs text-slate-500">{selectedDialog.context}</p>
+            </div>
+            {students.length >= selectedDialog.participantsCount && (
+              <button
+                onClick={() => {
+                  soundService.playPop();
+                  const shuffled = [...students].sort(() => Math.random() - 0.5);
+                  setStudentA(shuffled[0].name);
+                  setStudentB(shuffled[1].name);
+                  if (shuffled[2]) setStudentC(shuffled[2].name);
+                }}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition-all"
+              >
+                <Dices className="w-4 h-4" />
+                <span>Undi Pemeran Acak</span>
+              </button>
+            )}
+          </div>
+
+          <div className={`grid grid-cols-1 ${selectedDialog.participantsCount === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3`}>
+            {selectedDialog.roles.map(r => {
+              const val = r.speaker === 'A' ? studentA : r.speaker === 'B' ? studentB : studentC;
+              const setter = r.speaker === 'A' ? setStudentA : r.speaker === 'B' ? setStudentB : setStudentC;
+              const colors = speakerColor(r.speaker);
+              return (
+                <div key={r.speaker} className={`p-3 rounded-2xl border ${colors.badge}`}>
+                  <span className="text-[10px] font-extrabold uppercase block">
+                    Speaker {r.speaker} • {r.name}
+                  </span>
+                  {students.length > 0 ? (
+                    <select
+                      value={val}
+                      onChange={e => setter(e.target.value)}
+                      className="w-full bg-white/80 mt-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-900 border border-slate-200 focus:outline-none"
+                    >
+                      {students.map(s => (
+                        <option key={s.id} value={s.name}>{s.name}</option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      value={val}
+                      onChange={e => setter(e.target.value)}
+                      className="w-full bg-white/80 mt-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-900 border border-slate-200 focus:outline-none"
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Interactive Script Lines + Next Speaker Control */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-card space-y-5">
+          {/* Active Turn Banner */}
+          {activeLine && (
+            <div className="p-4 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-400 block">
+                  Giliran Membaca Saat Ini (Baris {activeLineIndex + 1} / {selectedDialog.lines.length})
+                </span>
+                <h3 className="text-base font-black mt-0.5">
+                  Speaker {activeLine.speaker}: {getSpeakerStudent(activeLine.speaker)} ({activeLine.roleName})
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => {
+                    soundService.playClick();
+                    speechService.speak(activeLine.text);
+                  }}
+                  className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all"
+                >
+                  <Volume2 className="w-4 h-4 text-sky-300" />
+                  <span>Dengar Pelafalan</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    if (activeLineIndex < selectedDialog.lines.length - 1) {
+                      soundService.playNextSpeaker();
+                      setActiveLineIndex(prev => prev + 1);
+                    } else {
+                      soundService.playWinFanfare();
+                      awardXp(30, `Menyelesaikan Dialog Roleplay: "${selectedDialog.title}"`);
+                      setSelectedDialog(null);
+                    }
+                  }}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-md transition-all"
+                >
+                  <span>
+                    {activeLineIndex < selectedDialog.lines.length - 1
+                      ? 'Pindah ke Speaker Selanjutnya →'
+                      : 'Selesaikan Dialog (+30 XP)'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Script Lines */}
+          <div className="space-y-3">
+            {selectedDialog.lines.map((line, idx) => {
+              const isCurrent = idx === activeLineIndex;
+              const colors = speakerColor(line.speaker);
+              return (
+                <div
+                  key={idx}
+                  onClick={() => {
+                    soundService.playClick();
+                    setActiveLineIndex(idx);
+                  }}
+                  className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex items-start justify-between gap-4 ${
+                    isCurrent
+                      ? `${colors.border} shadow-md scale-[1.01]`
+                      : 'border-slate-100 bg-slate-50/70 opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  <div className="space-y-1.5 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-lg border ${colors.badge}`}>
+                        Speaker {line.speaker} • {getSpeakerStudent(line.speaker)} ({line.roleName})
+                      </span>
+                      {line.emotion && (
+                        <span className="text-[10px] text-slate-400 italic">({line.emotion})</span>
+                      )}
+                    </div>
+                    <p className={`leading-relaxed ${isCurrent ? 'text-base sm:text-lg font-bold text-slate-900' : 'text-xs sm:text-sm font-medium text-slate-700'}`}>
+                      "{line.text}"
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      speechService.speak(line.text);
+                    }}
+                    className="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-blue-600 flex-shrink-0"
+                    title="Dengarkan baris ini"
+                  >
+                    <Volume2 className="w-4 h-4" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Key Expressions */}
+          {selectedDialog.keyExpressions.length > 0 && (
+            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold text-slate-500 mr-1">Ekspresi Penting:</span>
+              {selectedDialog.keyExpressions.map((exp, i) => (
+                <span key={i} className="text-xs font-semibold px-3 py-1 rounded-xl bg-blue-50 text-blue-700 border border-blue-100">
+                  {exp}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Hero Banner */}
       <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="max-w-xl space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
             <Theater className="w-3.5 h-3.5" />
             <span>Teacher Roleplay Lab</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Fasilitasi Roleplay Misi Rahasia
+            {roleplayTab === 'secret' ? 'Fasilitasi Roleplay Misi Rahasia' : 'Dialog Roleplay Berdua & Bertiga'}
           </h1>
           <p className="text-slate-600 text-sm leading-relaxed">
-            Bagi murid ke dalam pasangan (Peran A & Peran B). Setiap murid menerima misi tersembunyi dengan frasa wajib dan kata terlarang untuk memicu respon diplomatis nyata.
+            {roleplayTab === 'secret'
+              ? 'Bagi murid ke dalam pasangan (Peran A & Peran B). Setiap murid menerima misi tersembunyi dengan frasa wajib dan kata terlarang untuk memicu respon diplomatis nyata.'
+              : 'Naskah dialog percakapan sudah tersedia lengkap untuk 2 orang atau 3 orang siswa. Siswa tinggal membaca peran dan berpindah ke speaker selanjutnya secara bergiliran!'}
           </p>
         </div>
 
@@ -617,12 +836,16 @@ export const RoleplayView: React.FC = () => {
           <button
             onClick={() => {
               soundService.playClick();
-              setShowCreateModal(true);
+              if (roleplayTab === 'secret') {
+                setShowCreateModal(true);
+              } else {
+                setShowCreateDialogModal(true);
+              }
             }}
             className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all"
           >
             <Plus className="w-4 h-4" />
-            <span>Buat Skenario Sendiri</span>
+            <span>{roleplayTab === 'secret' ? 'Buat Skenario Sendiri' : 'Buat Dialog Baru'}</span>
           </button>
 
           <button
@@ -634,6 +857,63 @@ export const RoleplayView: React.FC = () => {
             {showHowToPlay ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
         </div>
+      </div>
+
+      {/* Mode Switcher Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 p-1.5 bg-white rounded-2xl border border-slate-200 shadow-xs">
+          <button
+            onClick={() => {
+              soundService.playClick();
+              setRoleplayTab('secret');
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              roleplayTab === 'secret'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'text-slate-600 hover:bg-slate-50'
+            }`}
+          >
+            <ShieldAlert className="w-4 h-4" />
+            <span>Misi Rahasia (Improvisasi)</span>
+          </button>
+
+          <button
+            onClick={() => {
+              soundService.playClick();
+              setRoleplayTab('scripted');
+            }}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              roleplayTab === 'scripted'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'text-slate-600 hover:bg-slate-50'
+            }`}
+          >
+            <MessageSquare className="w-4 h-4" />
+            <span>Dialog Roleplay (Berdua / Bertiga)</span>
+          </button>
+        </div>
+
+        {roleplayTab === 'scripted' && (
+          <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 text-xs font-bold">
+            {[
+              { id: 'all', label: 'Semua' },
+              { id: 2, label: 'Berdua (2 Orang)' },
+              { id: 3, label: 'Bertiga (3 Orang)' }
+            ].map(f => (
+              <button
+                key={String(f.id)}
+                onClick={() => setDialogCountFilter(f.id as 'all' | 2 | 3)}
+                className={`px-3 py-1.5 rounded-lg transition-all ${
+                  dialogCountFilter === f.id
+                    ? 'bg-blue-100 text-blue-700'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Expandable How to Play Card */}
@@ -665,7 +945,8 @@ export const RoleplayView: React.FC = () => {
         </div>
       )}
 
-      {/* Scenarios Grid */}
+      {/* Scenarios Grid (Secret Mission) vs Scripted Dialogs Grid */}
+      {roleplayTab === 'secret' ? (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {scenarios.map((scenario) => {
           return (
@@ -757,12 +1038,100 @@ export const RoleplayView: React.FC = () => {
           );
         })}
       </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {scriptedDialogs
+            .filter(d => dialogCountFilter === 'all' || d.participantsCount === dialogCountFilter)
+            .map(dialog => (
+              <div
+                key={dialog.id}
+                className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-soft hover:shadow-card hover:border-blue-300 transition-all flex flex-col justify-between group"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${
+                        dialog.participantsCount === 2
+                          ? 'bg-sky-50 text-sky-700 border border-sky-200'
+                          : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                      }`}>
+                        {dialog.participantsCount === 2 ? 'Berdua (2 Orang)' : 'Bertiga (3 Orang)'}
+                      </span>
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 capitalize">
+                        {dialog.level}
+                      </span>
+                      {dialog.isCustom && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-700">
+                          Buatan Guru
+                        </span>
+                      )}
+                    </div>
+
+                    {dialog.isCustom && (
+                      <button
+                        onClick={() => {
+                          if (confirm(`Hapus dialog "${dialog.title}"?`)) {
+                            storageService.deleteScriptedRoleplay(dialog.id);
+                            setScriptedDialogs(storageService.getScriptedRoleplays());
+                            soundService.playClick();
+                          }
+                        }}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  <h3 className="font-extrabold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
+                    {dialog.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{dialog.context}</p>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {dialog.roles.map(r => (
+                      <span key={r.speaker} className="text-[11px] px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-700">
+                        {r.speaker}: {r.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-xs text-slate-400 font-medium">
+                    {dialog.lines.length} baris dialog tersedia
+                  </span>
+
+                  <button
+                    onClick={() => {
+                      soundService.playClick();
+                      setSelectedDialog(dialog);
+                      setActiveLineIndex(0);
+                    }}
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition-all"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-white" />
+                    <span>Buka Naskah Dialog</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+        </div>
+      )}
 
       <CreateRoleplayModal
         isOpen={showCreateModal}
         onClose={() => setShowCreateModal(false)}
-        onCreated={(newScenario) => {
+        onCreated={() => {
           setScenarios(storageService.getRoleplayScenarios());
+        }}
+      />
+
+      <CreateScriptedDialogModal
+        isOpen={showCreateDialogModal}
+        onClose={() => setShowCreateDialogModal(false)}
+        onCreated={() => {
+          setScriptedDialogs(storageService.getScriptedRoleplays());
         }}
       />
     </div>

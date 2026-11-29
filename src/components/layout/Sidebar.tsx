@@ -10,7 +10,8 @@ import {
   GraduationCap, 
   Gauge,
   UserCheck,
-  ChevronDown
+  ChevronDown,
+  Disc
 } from 'lucide-react';
 
 interface NavItem {
@@ -68,8 +69,14 @@ export const Sidebar: React.FC = () => {
     { 
       id: 'interactive', 
       label: 'Studio Games Interaktif', 
-      sublabel: '6 Games & Pemanasan',
+      sublabel: '7 Games & Pemanasan',
       icon: Mic2 
+    },
+    { 
+      id: 'spin-wheel', 
+      label: 'Spin Wheel Undian', 
+      sublabel: 'Roda Acak Siswa & Topik',
+      icon: Disc 
     },
     { 
       id: 'teacher', 

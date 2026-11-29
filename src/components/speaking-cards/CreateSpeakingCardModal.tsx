@@ -13,7 +13,9 @@ import {
   MessageSquare, 
   Check, 
   Compass, 
-  Flame 
+  Flame,
+  Plus,
+  Trash2
 } from 'lucide-react';
 
 interface CreateSpeakingCardModalProps {
@@ -21,32 +23,44 @@ interface CreateSpeakingCardModalProps {
   onSuccess: (card: SpeakingCard) => void;
   initialCategory?: SpeakingCardCategory | 'all';
   initialLevel?: ProficiencyLevel | 'all';
+  editingCard?: SpeakingCard | null;
 }
 
 export const CreateSpeakingCardModal: React.FC<CreateSpeakingCardModalProps> = ({
   onClose,
   onSuccess,
   initialCategory = 'opinion',
-  initialLevel = 'intermediate'
+  initialLevel = 'intermediate',
+  editingCard = null
 }) => {
   const { activeTeacher, addToast, level: arenaLevel } = useArena();
 
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState(editingCard?.title || '');
   const [category, setCategory] = useState<SpeakingCardCategory>(
-    initialCategory !== 'all' ? initialCategory : 'opinion'
+    editingCard?.category || (initialCategory !== 'all' ? initialCategory : 'opinion')
   );
   const [level, setLevel] = useState<ProficiencyLevel>(
-    initialLevel !== 'all' ? initialLevel : arenaLevel || 'intermediate'
+    editingCard?.level || (initialLevel !== 'all' ? initialLevel : arenaLevel || 'intermediate')
   );
-  const [duration, setDuration] = useState<number>(60);
-  const [question, setQuestion] = useState('');
-  const [vocabInput, setVocabInput] = useState('');
-  const [starterInput, setStarterInput] = useState('');
-  const [hintInput, setHintInput] = useState('');
-  const [targetTone, setTargetTone] = useState('Percaya Diri & Terstruktur');
+  const [duration, setDuration] = useState<number>(editingCard?.estimatedDuration || 60);
+  const [question, setQuestion] = useState(editingCard?.question || '');
+  const [followUpQuestions, setFollowUpQuestions] = useState<string[]>(
+    editingCard?.followUpQuestions || []
+  );
+  const [vocabInput, setVocabInput] = useState(
+    editingCard?.vocabularySuggestions ? editingCard.vocabularySuggestions.join(', ') : ''
+  );
+  const [starterInput, setStarterInput] = useState(
+    editingCard?.sentenceStarters ? editingCard.sentenceStarters.join('\n') : ''
+  );
+  const [hintInput, setHintInput] = useState(
+    editingCard?.hints ? editingCard.hints.join('\n') : ''
+  );
+  const [targetTone, setTargetTone] = useState(editingCard?.targetTone || 'Percaya Diri & Terstruktur');
 
   const categoriesList: { id: SpeakingCardCategory; label: string }[] = [
     { id: 'opinion', label: 'Opini & Pendapat' },
+    { id: 'vocabulary-review', label: 'Vocabulary & Review' },
     { id: 'daily-conversation', label: 'Percakapan Harian' },
     { id: 'ice-breaker', label: 'Ice Breaker' },
     { id: 'debate', label: 'Debat Formal' },
@@ -56,6 +70,20 @@ export const CreateSpeakingCardModal: React.FC<CreateSpeakingCardModalProps> = (
     { id: 'random-challenge', label: 'Tantangan Acak' },
     { id: 'professional', label: 'Profesional & Pitch' }
   ];
+
+  const handleAddFollowUp = () => {
+    soundService.playPop();
+    setFollowUpQuestions(prev => [...prev, '']);
+  };
+
+  const handleUpdateFollowUp = (idx: number, val: string) => {
+    setFollowUpQuestions(prev => prev.map((q, i) => (i === idx ? val : q)));
+  };
+
+  const handleRemoveFollowUp = (idx: number) => {
+    soundService.playClick();
+    setFollowUpQuestions(prev => prev.filter((_, i) => i !== idx));
+  };
 
   const durationOptions = [30, 45, 60, 90, 120, 180];
 
@@ -85,12 +113,15 @@ export const CreateSpeakingCardModal: React.FC<CreateSpeakingCardModalProps> = (
       .map(h => h.trim())
       .filter(Boolean);
 
-    const newCard: SpeakingCard = {
-      id: `custom-card-${Date.now()}`,
+    const cleanFollowUps = followUpQuestions.map(q => q.trim()).filter(Boolean);
+
+    const cardData: SpeakingCard = {
+      id: editingCard ? editingCard.id : `custom-card-${Date.now()}`,
       title: title.trim(),
       level,
       category,
       question: question.trim(),
+      followUpQuestions: cleanFollowUps.length > 0 ? cleanFollowUps : undefined,
       estimatedDuration: duration,
       suggestedDurationOptions: [duration],
       vocabularySuggestions: vocabArray.length > 0 
@@ -104,19 +135,24 @@ export const CreateSpeakingCardModal: React.FC<CreateSpeakingCardModalProps> = (
         : ['Jaga kontak mata dengan teman sekelas', 'Bicara dengan intonasi jelas dan tenang'],
       targetTone: targetTone.trim() || 'Percaya Diri & Santun',
       isCustom: true,
-      teacherName: activeTeacher?.name || 'Guru',
-      createdAt: new Date().toISOString()
+      teacherName: editingCard?.teacherName || activeTeacher?.name || 'Guru',
+      createdAt: editingCard?.createdAt || new Date().toISOString()
     };
 
-    storageService.addSpeakingCard(newCard);
+    if (editingCard) {
+      storageService.updateSpeakingCard(cardData);
+    } else {
+      storageService.addSpeakingCard(cardData);
+    }
+
     soundService.playSuccess();
     addToast({
       type: 'success',
-      title: 'Topik Berhasil Disimpan',
-      message: `Topik "${newCard.title}" siap digunakan untuk latihan siswa di kelas.`
+      title: editingCard ? 'Perubahan Topik Disimpan' : 'Topik Berhasil Disimpan',
+      message: `Topik "${cardData.title}" siap digunakan untuk latihan siswa di kelas.`
     });
 
-    onSuccess(newCard);
+    onSuccess(cardData);
   };
 
   return (
@@ -129,7 +165,9 @@ export const CreateSpeakingCardModal: React.FC<CreateSpeakingCardModalProps> = (
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-slate-900 text-lg">Buat Topik Speaking Sendiri</h3>
+              <h3 className="font-extrabold text-slate-900 text-lg">
+                {editingCard ? 'Edit Topik Speaking' : 'Buat Topik Speaking Sendiri'}
+              </h3>
               <p className="text-xs text-slate-500">
                 Sesuaikan pertanyaan dan materi bicara dengan silabus atau tema ajar Anda hari ini.
               </p>
@@ -242,6 +280,55 @@ export const CreateSpeakingCardModal: React.FC<CreateSpeakingCardModalProps> = (
               />
             </div>
 
+            {/* More Questions / Pertanyaan Lanjutan */}
+            <div className="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <label className="block text-xs font-bold text-blue-900 uppercase tracking-wider">
+                    Pertanyaan Lanjutan / More Questions (Opsional)
+                  </label>
+                  <p className="text-[11px] text-slate-500">
+                    Tambahkan beberapa pertanyaan ekstra untuk memancing diskusi lebih dalam selain pertanyaan pemantik utama.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleAddFollowUp}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-all flex-shrink-0"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Tambah Pertanyaan</span>
+                </button>
+              </div>
+
+              {followUpQuestions.length > 0 && (
+                <div className="space-y-2">
+                  {followUpQuestions.map((fq, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                        {idx + 1}
+                      </span>
+                      <input
+                        type="text"
+                        value={fq}
+                        onChange={e => handleUpdateFollowUp(idx, e.target.value)}
+                        placeholder={`Pertanyaan lanjutan ${idx + 1}...`}
+                        className="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveFollowUp(idx)}
+                        className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                        title="Hapus pertanyaan"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Kosakata Panduan (Vocabulary) */}
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
@@ -336,7 +423,7 @@ export const CreateSpeakingCardModal: React.FC<CreateSpeakingCardModalProps> = (
               className="px-6 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 transition-all flex items-center gap-2"
             >
               <Check className="w-4 h-4" />
-              <span>Simpan Topik ke Bank Soal</span>
+              <span>{editingCard ? 'Simpan Perubahan Topik' : 'Simpan Topik ke Bank Soal'}</span>
             </button>
           </div>
         </form>
