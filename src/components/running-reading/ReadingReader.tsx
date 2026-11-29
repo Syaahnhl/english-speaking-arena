@@ -19,8 +19,22 @@ import {
   ChevronUp,
   Volume2,
   VolumeX,
-  Gauge
+  Gauge,
+  Disc,
+  Smile,
+  X
 } from 'lucide-react';
+
+const READING_EXPRESSIONS = [
+  { id: 'natural', label: 'Natural & Jelas', emoji: '🎙️', color: '#2563EB', hint: 'Baca dengan nada wajar dan artikulasi jelas.' },
+  { id: 'happy', label: 'Ceria & Antusias', emoji: '😊', color: '#0EA5E9', hint: 'Tersenyumlah dan gunakan nada naik yang bersemangat!' },
+  { id: 'sad', label: 'Sedih & Menghayati', emoji: '😢', color: '#4F46E5', hint: 'Pelankan tempo dan beri nada lembut penuh emosi.' },
+  { id: 'angry', label: 'Tegas & Berapi-api', emoji: '😠', color: '#DC2626', hint: 'Tekankan konsonan dengan suara kuat dan berwibawa.' },
+  { id: 'news', label: 'Pembawa Berita', emoji: '📺', color: '#0284C7', hint: 'Formal, berwibawa, dan stabil seperti reporter TV.' },
+  { id: 'whisper', label: 'Misterius / Berbisik', emoji: '🕵️', color: '#0D9488', hint: 'Suara pelan penuh ketegangan seolah membocorkan rahasia.' },
+  { id: 'robot', label: 'Robot Monoton', emoji: '🤖', color: '#6366F1', hint: 'Datar per suku kata tanpa naik-turun nada!' },
+  { id: 'theatrical', label: 'Dramatis Panggung', emoji: '🎭', color: '#7C3AED', hint: 'Ekspresif berlebihan seperti aktor teater!' }
+];
 
 interface Props {
   material: ReadingMaterial;
@@ -39,6 +53,45 @@ export const ReadingReader: React.FC<Props> = ({ material, onBack }) => {
   const [showSettings, setShowSettings] = useState<boolean>(false);
   const [showQuiz, setShowQuiz] = useState<boolean>(false);
   const [ttsEnabled, setTtsEnabled] = useState<boolean>(false);
+
+  // Reading Expression + Spin Wheel state
+  const [selectedExpression, setSelectedExpression] = useState(READING_EXPRESSIONS[0]);
+  const [showWheelModal, setShowWheelModal] = useState<boolean>(false);
+  const [wheelRotation, setWheelRotation] = useState<number>(0);
+  const [isSpinningWheel, setIsSpinningWheel] = useState<boolean>(false);
+  const wheelTickRef = useRef<any>(null);
+
+  const handleSpinExpressionWheel = () => {
+    if (isSpinningWheel) return;
+    setIsSpinningWheel(true);
+    soundService.playStart();
+
+    const extraSpins = 360 * (5 + Math.floor(Math.random() * 3));
+    const randomOffset = Math.floor(Math.random() * 360);
+    const nextRotation = wheelRotation + extraSpins + randomOffset;
+    setWheelRotation(nextRotation);
+
+    let ticks = 0;
+    if (wheelTickRef.current) clearInterval(wheelTickRef.current);
+    wheelTickRef.current = setInterval(() => {
+      ticks++;
+      if (ticks < 24) {
+        soundService.playWheelTick();
+      } else {
+        clearInterval(wheelTickRef.current);
+      }
+    }, 130);
+
+    setTimeout(() => {
+      if (wheelTickRef.current) clearInterval(wheelTickRef.current);
+      setIsSpinningWheel(false);
+      const normalized = (360 - (nextRotation % 360)) % 360;
+      const sliceAngle = 360 / READING_EXPRESSIONS.length;
+      const winIdx = Math.floor(normalized / sliceAngle) % READING_EXPRESSIONS.length;
+      setSelectedExpression(READING_EXPRESSIONS[winIdx]);
+      soundService.playWinFanfare();
+    }, 3600);
+  };
 
   // Time & scroll tracking
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
@@ -367,9 +420,21 @@ export const ReadingReader: React.FC<Props> = ({ material, onBack }) => {
             </span>
           </div>
 
-          {/* Active speed indicator */}
-          <div className="flex items-center gap-2 font-mono">
-            <span className="opacity-70">Kecepatan:</span>
+          {/* Active expression & speed indicator */}
+          <div className="flex flex-wrap items-center gap-2 font-mono">
+            <button
+              onClick={() => {
+                soundService.playClick();
+                setShowWheelModal(true);
+              }}
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-sans font-bold transition-colors border border-sky-400/30"
+              title="Pilih Ekspresi atau Putar Spin Wheel"
+            >
+              <span>{selectedExpression.emoji}</span>
+              <span>Ekspresi: {selectedExpression.label}</span>
+              <Disc className="w-3.5 h-3.5 ml-0.5 text-amber-300" />
+            </button>
+            <span className="opacity-70 hidden sm:inline">Kecepatan:</span>
             <span className="px-2 py-0.5 rounded bg-blue-500/20 font-bold text-sky-400">
               {speedMultiplier}x ({Math.round(160 * speedMultiplier)} WPM)
             </span>
@@ -525,14 +590,163 @@ export const ReadingReader: React.FC<Props> = ({ material, onBack }) => {
         </div>
 
         {/* Right: Quiz Trigger */}
-        <button
-          onClick={handleFinish}
-          className="flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition-all ml-auto sm:ml-0"
-        >
-          <CheckCircle className="w-4 h-4" />
-          <span>Selesai & Kuis Pemahaman</span>
-        </button>
+        <div className="flex items-center gap-2 ml-auto sm:ml-0">
+          <button
+            onClick={() => {
+              soundService.playClick();
+              setShowWheelModal(true);
+            }}
+            className="flex items-center gap-1.5 px-4 py-3 rounded-2xl font-bold text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-all"
+            title="Pilih atau Undi Ekspresi Membaca"
+          >
+            <Disc className="w-4 h-4 text-blue-600" />
+            <span>Ekspresi & Spin Wheel</span>
+          </button>
+
+          <button
+            onClick={handleFinish}
+            className="flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition-all"
+          >
+            <CheckCircle className="w-4 h-4" />
+            <span>Selesai & Kuis Pemahaman</span>
+          </button>
+        </div>
       </div>
+
+      {/* Expression Selector + Spin Wheel Modal */}
+      {showWheelModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 animate-scaleUp my-8">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                  <Smile className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-base text-slate-900">Pilih Ekspresi Membaca & Spin Wheel</h3>
+                  <p className="text-xs text-slate-500">Pilih manual atau putar roda untuk menantang siswa membaca dengan ekspresi acak!</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowWheelModal(false)}
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              {/* Left: Mini Spin Wheel */}
+              <div className="md:col-span-6 flex flex-col items-center space-y-4">
+                <div className="relative flex items-center justify-center">
+                  <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20">
+                    <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-amber-400" />
+                  </div>
+                  <div
+                    className="w-56 h-56 rounded-full border-4 border-slate-900 shadow-xl overflow-hidden bg-slate-900"
+                    style={{
+                      transform: `rotate(${wheelRotation}deg)`,
+                      transition: isSpinningWheel ? 'transform 3.6s cubic-bezier(0.12, 0.85, 0.15, 1)' : 'none'
+                    }}
+                  >
+                    <svg viewBox="0 0 200 200" className="w-full h-full">
+                      {READING_EXPRESSIONS.map((exp, idx) => {
+                        const count = READING_EXPRESSIONS.length;
+                        const slice = 360 / count;
+                        const startDeg = idx * slice - 90;
+                        const endDeg = (idx + 1) * slice - 90;
+                        const sRad = (startDeg * Math.PI) / 180;
+                        const eRad = (endDeg * Math.PI) / 180;
+                        const x1 = 100 + 95 * Math.cos(sRad);
+                        const y1 = 100 + 95 * Math.sin(sRad);
+                        const x2 = 100 + 95 * Math.cos(eRad);
+                        const y2 = 100 + 95 * Math.sin(eRad);
+                        const midDeg = startDeg + slice / 2;
+                        const mRad = (midDeg * Math.PI) / 180;
+                        const tx = 100 + 62 * Math.cos(mRad);
+                        const ty = 100 + 62 * Math.sin(mRad);
+                        return (
+                          <g key={exp.id}>
+                            <path
+                              d={`M 100 100 L ${x1} ${y1} A 95 95 0 0 1 ${x2} ${y2} Z`}
+                              fill={exp.color}
+                              stroke="#ffffff"
+                              strokeWidth="1.5"
+                            />
+                            <text
+                              x={tx}
+                              y={ty}
+                              fontSize="16"
+                              textAnchor="middle"
+                              dominantBaseline="middle"
+                              transform={`rotate(${midDeg + 90}, ${tx}, ${ty})`}
+                            >
+                              {exp.emoji}
+                            </text>
+                          </g>
+                        );
+                      })}
+                      <circle cx="100" cy="100" r="14" fill="#ffffff" stroke="#0f172a" strokeWidth="3" />
+                    </svg>
+                  </div>
+                </div>
+
+                <button
+                  onClick={handleSpinExpressionWheel}
+                  disabled={isSpinningWheel}
+                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white text-xs font-extrabold shadow-md transition-all flex items-center gap-2"
+                >
+                  <Disc className={`w-4 h-4 ${isSpinningWheel ? 'animate-spin' : ''}`} />
+                  <span>{isSpinningWheel ? 'Memutar...' : 'Putar Spin Wheel Ekspresi!'}</span>
+                </button>
+              </div>
+
+              {/* Right: Manual Expression Picker */}
+              <div className="md:col-span-6 space-y-2">
+                <span className="text-xs font-bold text-slate-700 block">Atau Pilih Ekspresi Manual:</span>
+                <div className="grid grid-cols-1 gap-1.5 max-h-64 overflow-y-auto pr-1">
+                  {READING_EXPRESSIONS.map(exp => {
+                    const active = selectedExpression.id === exp.id;
+                    return (
+                      <button
+                        key={exp.id}
+                        type="button"
+                        onClick={() => {
+                          soundService.playPop();
+                          setSelectedExpression(exp);
+                        }}
+                        className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2.5 ${
+                          active
+                            ? 'bg-blue-50 border-blue-500 ring-1 ring-blue-500'
+                            : 'bg-slate-50 border-slate-200 hover:bg-white'
+                        }`}
+                      >
+                        <span className="text-lg">{exp.emoji}</span>
+                        <div className="min-w-0">
+                          <span className="text-xs font-bold text-slate-900 block">{exp.label}</span>
+                          <span className="text-[10px] text-slate-500 block truncate">{exp.hint}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-between gap-3">
+              <div className="text-xs text-blue-900">
+                <strong>Ekspresi Terpilih:</strong> {selectedExpression.emoji} {selectedExpression.label} — <span className="text-blue-700">{selectedExpression.hint}</span>
+              </div>
+              <button
+                onClick={() => setShowWheelModal(false)}
+                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex-shrink-0"
+              >
+                Terapkan & Baca
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Vocabulary Glossary Drawer */}
       {material.vocabularyGlossary.length > 0 && (

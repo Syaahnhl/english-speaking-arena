@@ -32,14 +32,17 @@ export const TeacherDashboard: React.FC = () => {
   const currentClass = classrooms.find(c => c.id === activeClassId) || classrooms[0];
   const currentStudents = activeClassStudents;
 
-  // Real-time Class Rubric Evaluation State
+  // Real-time Customizable Class Rubric Evaluation State
   const [selectedStudentForEval, setSelectedStudentForEval] = useState<string>('');
   const [evalTopic, setEvalTopic] = useState<string>('Classroom Speaking Exercise');
-  const [fluencyScore, setFluencyScore] = useState<number>(85);
-  const [vocabScore, setVocabScore] = useState<number>(80);
-  const [grammarScore, setGrammarScore] = useState<number>(85);
-  const [pronunScore, setPronunScore] = useState<number>(80);
-  const [evalNotes, setEvalNotes] = useState<string>('Artikulasi jelas, pemakaian kosakata transisi cukup baik.');
+  const [evalCriteria, setEvalCriteria] = useState([
+    { id: 'grammar', label: 'Grammar (Tata Bahasa)', enabled: true, score: 17, max: 20 },
+    { id: 'fluency', label: 'Fluency (Kelancaran & Ritme)', enabled: true, score: 17, max: 20 },
+    { id: 'pronunciation', label: 'Pronunciation (Pelafalan)', enabled: true, score: 16, max: 20 },
+    { id: 'vocabulary', label: 'Vocabulary (Kosakata)', enabled: true, score: 17, max: 20 },
+    { id: 'intonation', label: 'Intonation (Intonasi & Ekspresi)', enabled: true, score: 17, max: 20 }
+  ]);
+  const [evalNotes, setEvalNotes] = useState<string>('Artikulasi jelas, intonasi natural, pemakaian kosakata transisi cukup baik.');
 
   // Form: Create Speaking Card
   const [newCardTitle, setNewCardTitle] = useState('');
@@ -48,7 +51,21 @@ export const TeacherDashboard: React.FC = () => {
   const [newCardVocab, setNewCardVocab] = useState('');
   const [newCardDuration, setNewCardDuration] = useState(90);
 
-  const overallScore = Math.round((fluencyScore + vocabScore + grammarScore + pronunScore) / 4);
+  const activeCriteria = evalCriteria.filter(c => c.enabled);
+  const rawTotalScore = activeCriteria.reduce((sum, c) => sum + c.score, 0);
+  const rawMaxScore = activeCriteria.reduce((sum, c) => sum + c.max, 0);
+  const overallScore = rawMaxScore > 0 ? Math.round((rawTotalScore / rawMaxScore) * 100) : 0;
+
+  const updateCriterion = (id: string, patch: Partial<{ enabled: boolean; score: number; max: number }>) => {
+    setEvalCriteria(prev =>
+      prev.map(c => {
+        if (c.id !== id) return c;
+        const nextMax = patch.max !== undefined ? Math.max(5, Math.min(100, patch.max)) : c.max;
+        const nextScore = patch.score !== undefined ? Math.max(0, Math.min(nextMax, patch.score)) : Math.min(c.score, nextMax);
+        return { ...c, ...patch, max: nextMax, score: nextScore };
+      })
+    );
+  };
 
   const handleAwardStudent = (studentId: string, points: number) => {
     storageService.addStudentPoints(studentId, points);
@@ -282,66 +299,65 @@ export const TeacherDashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Rubrik 4 Aspek */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-              <div className="space-y-1">
-                <div className="flex justify-between font-semibold">
-                  <span>1. Fluency (Kelancaran & Ritme)</span>
-                  <strong className="text-blue-600">{fluencyScore}</strong>
-                </div>
-                <input
-                  type="range"
-                  min="50"
-                  max="100"
-                  value={fluencyScore}
-                  onChange={(e) => setFluencyScore(Number(e.target.value))}
-                  className="w-full accent-blue-600"
-                />
+            {/* Customable 5-Aspect Speaking Assessment */}
+            <div className="space-y-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                <span className="font-bold text-slate-800">
+                  Aspek Penilaian (Centang untuk mengaktifkan & atur bobot maksimal tiap aspek):
+                </span>
+                <span className="text-[11px] font-mono font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-lg">
+                  Total: {rawTotalScore} / {rawMaxScore} ({overallScore}%)
+                </span>
               </div>
 
-              <div className="space-y-1">
-                <div className="flex justify-between font-semibold">
-                  <span>2. Vocabulary (Pilihan Kata)</span>
-                  <strong className="text-blue-600">{vocabScore}</strong>
-                </div>
-                <input
-                  type="range"
-                  min="50"
-                  max="100"
-                  value={vocabScore}
-                  onChange={(e) => setVocabScore(Number(e.target.value))}
-                  className="w-full accent-blue-600"
-                />
-              </div>
+              <div className="grid grid-cols-1 gap-3">
+                {evalCriteria.map(crit => (
+                  <div
+                    key={crit.id}
+                    className={`p-3 rounded-xl border transition-all ${
+                      crit.enabled ? 'bg-white border-slate-200 shadow-2xs' : 'bg-slate-100/70 border-slate-200/60 opacity-60'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <label className="flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={crit.enabled}
+                          onChange={e => updateCriterion(crit.id, { enabled: e.target.checked })}
+                          className="rounded text-blue-600 focus:ring-blue-500"
+                        />
+                        <span>{crit.label}</span>
+                      </label>
 
-              <div className="space-y-1">
-                <div className="flex justify-between font-semibold">
-                  <span>3. Grammar & Akurasi</span>
-                  <strong className="text-blue-600">{grammarScore}</strong>
-                </div>
-                <input
-                  type="range"
-                  min="50"
-                  max="100"
-                  value={grammarScore}
-                  onChange={(e) => setGrammarScore(Number(e.target.value))}
-                  className="w-full accent-blue-600"
-                />
-              </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] text-slate-400 font-semibold">Bobot Maks:</span>
+                        <input
+                          type="number"
+                          min="5"
+                          max="100"
+                          disabled={!crit.enabled}
+                          value={crit.max}
+                          onChange={e => updateCriterion(crit.id, { max: Number(e.target.value) || 20 })}
+                          className="w-14 px-2 py-0.5 rounded-lg border border-slate-200 text-center font-mono font-bold text-slate-700 bg-slate-50"
+                        />
+                        <span className="font-mono font-black text-sm text-blue-600 min-w-[54px] text-right">
+                          {crit.score}/{crit.max}
+                        </span>
+                      </div>
+                    </div>
 
-              <div className="space-y-1">
-                <div className="flex justify-between font-semibold">
-                  <span>4. Pronunciation & Artikulasi</span>
-                  <strong className="text-blue-600">{pronunScore}</strong>
-                </div>
-                <input
-                  type="range"
-                  min="50"
-                  max="100"
-                  value={pronunScore}
-                  onChange={(e) => setPronunScore(Number(e.target.value))}
-                  className="w-full accent-blue-600"
-                />
+                    {crit.enabled && (
+                      <input
+                        type="range"
+                        min="0"
+                        max={crit.max}
+                        value={crit.score}
+                        onChange={e => updateCriterion(crit.id, { score: Number(e.target.value) })}
+                        className="w-full accent-blue-600 cursor-pointer"
+                      />
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
 

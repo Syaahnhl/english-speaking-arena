@@ -44,6 +44,7 @@ export const SpeakingArenaView: React.FC = () => {
   // Battle session states
   const [activeTurn, setActiveTurn] = useState<1 | 2>(1);
   const [battleRunning, setBattleRunning] = useState<boolean>(false);
+  const [customTimeLimit, setCustomTimeLimit] = useState<number>(60);
   const [battleTimeLeft, setBattleTimeLeft] = useState<number>(60);
   const [turn1Finished, setTurn1Finished] = useState<boolean>(false);
   const [battleFinished, setBattleFinished] = useState<boolean>(false);
@@ -80,6 +81,7 @@ export const SpeakingArenaView: React.FC = () => {
 
   const handleStartBattleModal = (battle: HeadToHeadBattle) => {
     setSelectedBattle(battle);
+    setCustomTimeLimit(battle.timeLimit);
     setBattleTimeLeft(battle.timeLimit);
     setBattleRunning(false);
     setActiveTurn(1);
@@ -94,7 +96,7 @@ export const SpeakingArenaView: React.FC = () => {
     if (activeTurn === 1) {
       setTurn1Finished(true);
       setActiveTurn(2);
-      if (selectedBattle) setBattleTimeLeft(selectedBattle.timeLimit);
+      setBattleTimeLeft(customTimeLimit);
     } else {
       setBattleFinished(true);
       soundService.playSuccess();
@@ -110,7 +112,7 @@ export const SpeakingArenaView: React.FC = () => {
     if (activeTurn === 1) {
       setTurn1Finished(true);
       setActiveTurn(2);
-      if (selectedBattle) setBattleTimeLeft(selectedBattle.timeLimit);
+      setBattleTimeLeft(customTimeLimit);
     } else {
       setBattleRunning(false);
       setBattleFinished(true);
@@ -407,6 +409,50 @@ export const SpeakingArenaView: React.FC = () => {
               </p>
             </div>
 
+            {/* Custom Timer Bar for Two-Person Speaking */}
+            {!battleFinished && (
+              <div className="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="font-bold text-blue-900">Custom Timer Dua Orang (Per Siswa):</span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {[30, 60, 90, 120, 180].map(sec => (
+                    <button
+                      key={sec}
+                      type="button"
+                      disabled={battleRunning}
+                      onClick={() => {
+                        soundService.playClick();
+                        setCustomTimeLimit(sec);
+                        setBattleTimeLeft(sec);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg font-mono font-bold transition-all disabled:opacity-50 ${
+                        customTimeLimit === sec
+                          ? 'bg-blue-600 text-white shadow-2xs'
+                          : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {sec >= 60 ? `${sec / 60}m` : `${sec}s`}
+                    </button>
+                  ))}
+                  <div className="flex items-center gap-1 ml-1 bg-white px-2 py-1 rounded-lg border border-slate-200">
+                    <input
+                      type="number"
+                      min="10"
+                      max="600"
+                      disabled={battleRunning}
+                      value={customTimeLimit}
+                      onChange={e => {
+                        const val = Math.max(10, Math.min(600, Number(e.target.value) || 60));
+                        setCustomTimeLimit(val);
+                        setBattleTimeLeft(val);
+                      }}
+                      className="w-12 text-xs font-mono font-bold text-slate-800 focus:outline-none text-center"
+                    />
+                    <span className="text-[10px] text-slate-400 font-bold">dtk</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Turn Comparison Display */}
             <div className="grid grid-cols-2 gap-4">
               {/* Player 1 */}
@@ -426,7 +472,7 @@ export const SpeakingArenaView: React.FC = () => {
                       <CheckCircle className="w-4 h-4" /> Selesai
                     </span>
                   ) : (
-                    `${Math.floor(selectedBattle.timeLimit / 60)}:${(selectedBattle.timeLimit % 60).toString().padStart(2, '0')}`
+                    `${Math.floor(customTimeLimit / 60)}:${(customTimeLimit % 60).toString().padStart(2, '0')}`
                   )}
                 </div>
                 <span className="text-[11px] text-slate-500 block">
@@ -451,7 +497,7 @@ export const SpeakingArenaView: React.FC = () => {
                       <CheckCircle className="w-4 h-4" /> Selesai
                     </span>
                   ) : (
-                    `${Math.floor(selectedBattle.timeLimit / 60)}:${(selectedBattle.timeLimit % 60).toString().padStart(2, '0')}`
+                    `${Math.floor(customTimeLimit / 60)}:${(customTimeLimit % 60).toString().padStart(2, '0')}`
                   )}
                 </div>
                 <span className="text-[11px] text-slate-500 block">

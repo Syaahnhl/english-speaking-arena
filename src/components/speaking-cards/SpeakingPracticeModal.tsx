@@ -47,14 +47,32 @@ export const SpeakingPracticeModal: React.FC<Props> = ({ card, onClose }) => {
   const [showHowToPlay, setShowHowToPlay] = useState<boolean>(false);
   const [isFinished, setIsFinished] = useState<boolean>(false);
 
-  // Teacher evaluation states
-  const [fluencyScore, setFluencyScore] = useState<number>(28);
-  const [vocabScore, setVocabScore] = useState<number>(32);
-  const [fulfillmentScore, setFulfillmentScore] = useState<number>(33);
+  // Teacher customizable 5-aspect evaluation states
+  const [evalCriteria, setEvalCriteria] = useState([
+    { id: 'grammar', label: 'Grammar', enabled: true, score: 17, max: 20 },
+    { id: 'fluency', label: 'Fluency', enabled: true, score: 18, max: 20 },
+    { id: 'pronunciation', label: 'Pronunciation', enabled: true, score: 17, max: 20 },
+    { id: 'vocabulary', label: 'Vocabulary', enabled: true, score: 18, max: 20 },
+    { id: 'intonation', label: 'Intonation', enabled: true, score: 17, max: 20 }
+  ]);
   const [selectedTags, setSelectedTags] = useState<string[]>(['Pelafalan Jelas', 'Kosakata Tepat']);
   const [teacherNotes, setTeacherNotes] = useState<string>('Penyampaian argumen percaya diri dengan intonasi natural.');
 
-  const totalScore = fluencyScore + vocabScore + fulfillmentScore;
+  const activeCriteria = evalCriteria.filter(c => c.enabled);
+  const rawTotal = activeCriteria.reduce((acc, c) => acc + c.score, 0);
+  const rawMax = activeCriteria.reduce((acc, c) => acc + c.max, 0);
+  const totalScore = rawMax > 0 ? Math.round((rawTotal / rawMax) * 100) : 0;
+
+  const updateCriterion = (id: string, patch: Partial<{ enabled: boolean; score: number; max: number }>) => {
+    setEvalCriteria(prev =>
+      prev.map(c => {
+        if (c.id !== id) return c;
+        const nextMax = patch.max !== undefined ? Math.max(5, Math.min(100, patch.max)) : c.max;
+        const nextScore = patch.score !== undefined ? Math.max(0, Math.min(nextMax, patch.score)) : Math.min(c.score, nextMax);
+        return { ...c, ...patch, max: nextMax, score: nextScore };
+      })
+    );
+  };
 
   useEffect(() => {
     let interval: any = null;
@@ -506,52 +524,52 @@ export const SpeakingPracticeModal: React.FC<Props> = ({ card, onClose }) => {
               </div>
             </div>
 
-            {/* Rubric Sliders */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-3 bg-white rounded-2xl border border-slate-200 space-y-1">
-                <div className="flex justify-between text-xs font-bold">
-                  <span className="text-slate-700">Fluency</span>
-                  <span className="text-indigo-600 font-mono">{fluencyScore}/30</span>
+            {/* Customable 5-Aspect Rubric Sliders */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {evalCriteria.map(crit => (
+                <div
+                  key={crit.id}
+                  className={`p-3 rounded-2xl border space-y-1.5 transition-all ${
+                    crit.enabled ? 'bg-white border-slate-200' : 'bg-slate-100 border-slate-200 opacity-60'
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <label className="flex items-center gap-1.5 text-slate-700 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={crit.enabled}
+                        onChange={e => updateCriterion(crit.id, { enabled: e.target.checked })}
+                        className="rounded text-blue-600"
+                      />
+                      <span>{crit.label}</span>
+                    </label>
+                    <span className="text-blue-600 font-mono">{crit.score}/{crit.max}</span>
+                  </div>
+                  {crit.enabled && (
+                    <div className="space-y-1">
+                      <input
+                        type="range"
+                        min="0"
+                        max={crit.max}
+                        value={crit.score}
+                        onChange={(e) => updateCriterion(crit.id, { score: Number(e.target.value) })}
+                        className="w-full accent-blue-600 cursor-pointer"
+                      />
+                      <div className="flex items-center justify-end gap-1 text-[10px] text-slate-400">
+                        <span>Maks:</span>
+                        <input
+                          type="number"
+                          min="5"
+                          max="100"
+                          value={crit.max}
+                          onChange={e => updateCriterion(crit.id, { max: Number(e.target.value) || 20 })}
+                          className="w-10 px-1 py-0.2 rounded border border-slate-200 text-center font-mono text-slate-600"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <input
-                  type="range"
-                  min="15"
-                  max="30"
-                  value={fluencyScore}
-                  onChange={(e) => setFluencyScore(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer"
-                />
-              </div>
-
-              <div className="p-3 bg-white rounded-2xl border border-slate-200 space-y-1">
-                <div className="flex justify-between text-xs font-bold">
-                  <span className="text-slate-700">Vocabulary</span>
-                  <span className="text-indigo-600 font-mono">{vocabScore}/35</span>
-                </div>
-                <input
-                  type="range"
-                  min="20"
-                  max="35"
-                  value={vocabScore}
-                  onChange={(e) => setVocabScore(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer"
-                />
-              </div>
-
-              <div className="p-3 bg-white rounded-2xl border border-slate-200 space-y-1">
-                <div className="flex justify-between text-xs font-bold">
-                  <span className="text-slate-700">Fulfillment</span>
-                  <span className="text-indigo-600 font-mono">{fulfillmentScore}/35</span>
-                </div>
-                <input
-                  type="range"
-                  min="20"
-                  max="35"
-                  value={fulfillmentScore}
-                  onChange={(e) => setFulfillmentScore(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer"
-                />
-              </div>
+              ))}
             </div>
 
             {/* Quick Feedback Tags */}
