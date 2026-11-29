@@ -39,12 +39,13 @@ const READING_EXPRESSIONS = [
 interface Props {
   material: ReadingMaterial;
   onBack: () => void;
+  enableExpressionWheel?: boolean;
 }
 
 type ReadingTheme = 'dark' | 'light' | 'warm';
 type FontSize = 'sm' | 'md' | 'lg' | 'xl';
 
-export const ReadingReader: React.FC<Props> = ({ material, onBack }) => {
+export const ReadingReader: React.FC<Props> = ({ material, onBack, enableExpressionWheel = false }) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speedMultiplier, setSpeedMultiplier] = useState<number>(1.0);
   const [theme, setTheme] = useState<ReadingTheme>('dark'); // Teleprompter dark by default for optimal readability
@@ -56,7 +57,7 @@ export const ReadingReader: React.FC<Props> = ({ material, onBack }) => {
 
   // Reading Expression + Spin Wheel state
   const [selectedExpression, setSelectedExpression] = useState(READING_EXPRESSIONS[0]);
-  const [showWheelModal, setShowWheelModal] = useState<boolean>(false);
+  const [showWheelModal, setShowWheelModal] = useState<boolean>(enableExpressionWheel);
   const [wheelRotation, setWheelRotation] = useState<number>(0);
   const [isSpinningWheel, setIsSpinningWheel] = useState<boolean>(false);
   const wheelTickRef = useRef<any>(null);
@@ -422,18 +423,20 @@ export const ReadingReader: React.FC<Props> = ({ material, onBack }) => {
 
           {/* Active expression & speed indicator */}
           <div className="flex flex-wrap items-center gap-2 font-mono">
-            <button
-              onClick={() => {
-                soundService.playClick();
-                setShowWheelModal(true);
-              }}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-sans font-bold transition-colors border border-sky-400/30"
-              title="Pilih Ekspresi atau Putar Spin Wheel"
-            >
-              <span>{selectedExpression.emoji}</span>
-              <span>Ekspresi: {selectedExpression.label}</span>
-              <Disc className="w-3.5 h-3.5 ml-0.5 text-amber-300" />
-            </button>
+            {enableExpressionWheel && (
+              <button
+                onClick={() => {
+                  soundService.playClick();
+                  setShowWheelModal(true);
+                }}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-sans font-bold transition-colors border border-sky-400/30"
+                title="Pilih Ekspresi atau Putar Spin Wheel"
+              >
+                <span>{selectedExpression.emoji}</span>
+                <span>Ekspresi: {selectedExpression.label}</span>
+                <Disc className="w-3.5 h-3.5 ml-0.5 text-amber-300" />
+              </button>
+            )}
             <span className="opacity-70 hidden sm:inline">Kecepatan:</span>
             <span className="px-2 py-0.5 rounded bg-blue-500/20 font-bold text-sky-400">
               {speedMultiplier}x ({Math.round(160 * speedMultiplier)} WPM)
@@ -591,17 +594,19 @@ export const ReadingReader: React.FC<Props> = ({ material, onBack }) => {
 
         {/* Right: Quiz Trigger */}
         <div className="flex items-center gap-2 ml-auto sm:ml-0">
-          <button
-            onClick={() => {
-              soundService.playClick();
-              setShowWheelModal(true);
-            }}
-            className="flex items-center gap-1.5 px-4 py-3 rounded-2xl font-bold text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-all"
-            title="Pilih atau Undi Ekspresi Membaca"
-          >
-            <Disc className="w-4 h-4 text-blue-600" />
-            <span>Ekspresi & Spin Wheel</span>
-          </button>
+          {enableExpressionWheel && (
+            <button
+              onClick={() => {
+                soundService.playClick();
+                setShowWheelModal(true);
+              }}
+              className="flex items-center gap-1.5 px-4 py-3 rounded-2xl font-bold text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-all"
+              title="Pilih atau Undi Ekspresi Membaca"
+            >
+              <Disc className="w-4 h-4 text-blue-600" />
+              <span>Spin Wheel Ekspresi</span>
+            </button>
+          )}
 
           <button
             onClick={handleFinish}

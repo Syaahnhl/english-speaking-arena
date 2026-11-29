@@ -18,12 +18,15 @@ import {
   ChevronDown,
   ChevronUp,
   Plus,
-  Trash2
+  Trash2,
+  Smile,
+  Disc
 } from 'lucide-react';
 import { soundService } from '../../services/soundService';
 
 export const RunningReadingView: React.FC = () => {
   const { level, activeTeacher } = useArena();
+  const [readingSection, setReadingSection] = useState<'reading' | 'expression'>('reading');
   const [selectedMaterial, setSelectedMaterial] = useState<ReadingMaterial | null>(null);
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
   const [levelFilter, setLevelFilter] = useState<ProficiencyLevel | 'all'>(level);
@@ -69,6 +72,7 @@ export const RunningReadingView: React.FC = () => {
     return (
       <ReadingReader
         material={selectedMaterial}
+        enableExpressionWheel={readingSection === 'expression'}
         onBack={() => setSelectedMaterial(null)}
       />
     );
@@ -113,6 +117,48 @@ export const RunningReadingView: React.FC = () => {
             {showHowToPlay ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
         </div>
+      </div>
+
+      {/* 2-Section Switcher: Reading Section vs Reading with Expression */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => {
+              soundService.playClick();
+              setReadingSection('reading');
+            }}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              readingSection === 'reading'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'text-slate-600 hover:bg-slate-50'
+            }`}
+          >
+            <Gauge className="w-4 h-4" />
+            <span>1. Reading Section (Teleprompter)</span>
+          </button>
+
+          <button
+            onClick={() => {
+              soundService.playClick();
+              setReadingSection('expression');
+            }}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+              readingSection === 'expression'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'text-slate-600 hover:bg-slate-50'
+            }`}
+          >
+            <Smile className="w-4 h-4" />
+            <span>2. Reading with Expression (Spin Wheel Ekspresi)</span>
+          </button>
+        </div>
+
+        {readingSection === 'expression' && (
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-semibold">
+            <Disc className="w-3.5 h-3.5 text-blue-600" />
+            <span>Pilih teks di bawah untuk membuka Teleprompter + Spin Wheel Ekspresi!</span>
+          </div>
+        )}
       </div>
 
       {/* Expandable "Cara Main / How It Works" Card */}
@@ -293,7 +339,7 @@ export const RunningReadingView: React.FC = () => {
                   }}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 transition-all"
                 >
-                  <span>Mulai Teleprompter</span>
+                  <span>{readingSection === 'expression' ? 'Baca + Spin Ekspresi' : 'Mulai Teleprompter'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
