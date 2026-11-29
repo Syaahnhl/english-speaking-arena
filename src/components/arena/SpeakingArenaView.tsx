@@ -328,9 +328,9 @@ export const SpeakingArenaView: React.FC = () => {
               </span>
               <button
                 onClick={() => setSelectedBattle(null)}
-                className="text-slate-400 hover:text-slate-700 text-xs font-bold px-2 py-1"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
               >
-                Tutup
+                <span>← Kembali</span>
               </button>
             </div>
 

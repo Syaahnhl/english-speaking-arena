@@ -452,6 +452,20 @@ export const InteractiveHubView: React.FC = () => {
 
                 <button
                   type="button"
+                  onClick={() => {
+                    soundService.playClick();
+                    setTabooIndex((tabooIndex - 1 + tabooCards.length) % tabooCards.length);
+                    setTabooViolations({});
+                    setTabooTimeLeft(60);
+                    setTabooRunning(false);
+                  }}
+                  className="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all"
+                >
+                  ← Sebelumnya
+                </button>
+
+                <button
+                  type="button"
                   onClick={handleNextTabooCard}
                   className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all"
                 >
@@ -916,18 +930,29 @@ export const InteractiveHubView: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-slate-400">Bicaralah selama 90 detik menceritakan alur foto.</span>
-              <button
-                onClick={() => {
-                  soundService.playSuccess();
-                  awardXp(25, `Menyelesaikan Visual Storytelling: "${currentVisual.title}"`);
-                  setVisualIndex((visualIndex + 1) % visualPrompts.length);
-                }}
-                className="px-6 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all"
-              >
-                Selesaikan Cerita (+25 XP)
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    soundService.playClick();
+                    setVisualIndex((visualIndex - 1 + visualPrompts.length) % visualPrompts.length);
+                  }}
+                  className="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all"
+                >
+                  ← Sebelumnya
+                </button>
+                <button
+                  onClick={() => {
+                    soundService.playSuccess();
+                    awardXp(25, `Menyelesaikan Visual Storytelling: "${currentVisual.title}"`);
+                    setVisualIndex((visualIndex + 1) % visualPrompts.length);
+                  }}
+                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all"
+                >
+                  Selesaikan Cerita (+25 XP)
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1018,6 +1043,19 @@ export const InteractiveHubView: React.FC = () => {
                 >
                   {ttRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
                   <span>{ttRunning ? 'Jeda' : 'Mulai Tantangan'}</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    soundService.playClick();
+                    setTtRunning(false);
+                    const prevIdx = (ttIndex - 1 + tongueTwisters.length) % tongueTwisters.length;
+                    setTtIndex(prevIdx);
+                    setTtTimeLeft(tongueTwisters[prevIdx]?.targetSeconds || 12);
+                  }}
+                  className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all"
+                >
+                  ← Sebelumnya
                 </button>
 
                 <button

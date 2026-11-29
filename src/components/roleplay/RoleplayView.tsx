@@ -714,6 +714,19 @@ export const RoleplayView: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                {activeLineIndex > 0 && (
+                  <button
+                    onClick={() => {
+                      soundService.playClick();
+                      setActiveLineIndex(prev => Math.max(0, prev - 1));
+                    }}
+                    className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Baris Sebelumnya</span>
+                  </button>
+                )}
+
                 <button
                   onClick={() => {
                     soundService.playClick();
