@@ -331,7 +331,7 @@ export const StudentDashboard: React.FC = () => {
                 <Gauge className="w-5 h-5" />
               </div>
               <h4 className="font-bold text-sm text-slate-900 group-hover:text-blue-600 transition-colors">
-                Teleprompter Reading
+                Reading Section
               </h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Tampilkan teks bacaan berjalan naik secara kontinu. Guru memegang kendali kecepatan untuk melatih kelancaran membaca bersama.

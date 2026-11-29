@@ -88,7 +88,7 @@ export const RunningReadingView: React.FC = () => {
             <span>Classroom Teleprompter Suite</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Teleprompter Kecepatan Baca Kelas
+            Reading Section & Teleprompter Kelas
           </h1>
           <p className="text-slate-600 text-sm leading-relaxed">
             Pandu latihan membaca cepat dan fluency di depan kelas. Anda dapat menggunakan 35+ teks bawaan atau menambahkan materi bacaan/artikel Anda sendiri yang selaras dengan topik ajar kelas hari ini.
@@ -134,7 +134,7 @@ export const RunningReadingView: React.FC = () => {
             }`}
           >
             <Gauge className="w-4 h-4" />
-            <span>1. Reading Section (Teleprompter)</span>
+            <span>1. Running Reading (Teleprompter)</span>
           </button>
 
           <button

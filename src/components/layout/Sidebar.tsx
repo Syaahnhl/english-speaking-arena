@@ -49,8 +49,8 @@ export const Sidebar: React.FC = () => {
     },
     { 
       id: 'reading', 
-      label: 'Running Reading', 
-      sublabel: 'Teleprompter Kecepatan',
+      label: 'Reading Section', 
+      sublabel: 'Running Reading & Expression',
       icon: Gauge,
       highlight: true
     },

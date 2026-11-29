@@ -22,7 +22,7 @@ export const MobileNav: React.FC = () => {
   const primaryItems = [
     { id: 'dashboard', label: 'Dasbor', icon: LayoutDashboard },
     { id: 'cards', label: 'Cards', icon: Layers },
-    { id: 'reading', label: 'Reading', icon: Gauge },
+    { id: 'reading', label: 'Reading Section', icon: Gauge },
     { id: 'arena', label: 'Arena', icon: Trophy },
   ];
 
