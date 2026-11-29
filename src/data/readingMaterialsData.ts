@@ -60,6 +60,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. Mr. Henderson smiled and started placing sliced apples on a saucer for Milo."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Ordinary\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Showing or involving great activity and enthusiasm.",
+          "Normal or common; not special.",
+          "A place of safety, refuge, or protection.",
+          "Very clear, sharp, or sparkling like crystal."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Ordinary\" means: Normal or common; not special. (Example: \"It was just an ordinary school day.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"In a kind, soft, or careful manner.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Ordinary",
+          "Gently",
+          "Crisp",
+          "Saucer"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Gently\", which means: In a kind, soft, or careful manner."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Cat That Loved Green Apples\"?",
+        "type": "multiple-choice",
+        "options": [
+          "An expedition surveyor charting retreating subpolar glaciers confronts the epistemological limits of human cartography in an era of rapid planetary transformation.",
+          "A VP of Engineering and Head of Product debate architectural refactoring, customer churn, and roadmap pacing during quarterly planning.",
+          "A heartwarming story about a curious neighborhood cat named Milo who refused fish and preferred crunchy green fruit.",
+          "Cities from Paris to Milan transform vacant concrete thoroughfares into micro-forests to mitigate urban heat islands and restore biodiversity."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: A heartwarming story about a curious neighborhood cat named Milo who refused fish and preferred crunchy green fruit."
       }
     ]
   },
@@ -124,6 +163,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "Lily saw a golden sparkle under a broad green leaf in the sunflower garden."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Worried\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The art or science of measuring time and making clocks.",
+          "The use of infrared light to reveal drawing layers hidden beneath painted surfaces.",
+          "Feeling anxious or troubled about something.",
+          "An isolated peak of rock projecting above a surface of inland ice or snow."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Worried\" means: Feeling anxious or troubled about something. (Example: \"He was worried when he lost his house keys.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Showing or involving great activity and enthusiasm.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Energetic",
+          "Breeze",
+          "Carve",
+          "Worried"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Energetic\", which means: Showing or involving great activity and enthusiasm."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Lost Key in the Sunflower Bed\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Two friends discuss their weekend outdoor plans, snacks to bring, and checking the weather forecast.",
+          "General Counsel and Chief Communications Officer strategize public disclosures, regulatory notifications, and customer reassurance following a third-party vendor breach.",
+          "How extreme ultraviolet lithography, strategic silicon cartels, and state-subsidized foundries are reshaping 21st-century multilateral statecraft.",
+          "Young Lily helps her grandfather search for a vintage brass key hidden beneath tall yellow sunflowers."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: Young Lily helps her grandfather search for a vintage brass key hidden beneath tall yellow sunflowers."
       }
     ]
   },
@@ -186,6 +264,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The raptor sensed refuge, hopped calmly onto his canvas glove, and rested inside the tower."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Torrential\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The state or fact of lasting only for a short time.",
+          "Pleasantly windy.",
+          "A salad dressing of oil, wine vinegar, and seasoning.",
+          "Falling rapidly and in copious, heavy quantities."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Torrential\" means: Falling rapidly and in copious, heavy quantities. (Example: \"Torrential rain caused flash floods along the highway.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"With great determination and a firm grip.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Sanctuary",
+          "Dissipate",
+          "Torrential",
+          "Tenaciously"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Tenaciously\", which means: With great determination and a firm grip."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Lighthouse Keeper's Midnight Visitor\"?",
+        "type": "multiple-choice",
+        "options": [
+          "During a violent maritime gale, an isolated lighthouse operator shelters a rare peregrine falcon on the high lantern deck.",
+          "Two college freshmen choose healthy lunch options, check food allergy labels, and split the bill.",
+          "A major urban city turns an abandoned concrete rooftop into a vibrant community garden for local families.",
+          "Autonomous electric trucking platoons, digital dry ports, and sensor-fused transshipment hubs revolutionize intermodal supply chains."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: During a violent maritime gale, an isolated lighthouse operator shelters a rare peregrine falcon on the high lantern deck."
       }
     ]
   },
@@ -248,6 +365,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The text notes that the timepiece came from an anonymous estate sale."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Horology\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The art or science of measuring time and making clocks.",
+          "A prediction of future weather conditions.",
+          "A person who receives and pays out money in a store.",
+          "The development of agricultural ecosystems intended to be sustainable and self-sufficient."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Horology\" means: The art or science of measuring time and making clocks. (Example: \"He studied horology in Switzerland for four years.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Showing great attention to detail; very thoroughly.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Crystalline",
+          "Horology",
+          "Meticulously",
+          "Concealed"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Meticulously\", which means: Showing great attention to detail; very thoroughly."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Clockmaker's Secret Melody\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Team members resolve scheduling friction and draft a polite email to their lecturer requesting extra research time.",
+          "A quiet horologist in Vienna discovers a hidden musical cylinder inside a centuries-old grandfather clock.",
+          "Teenage engineering volunteers invent mobile libraries on electric bikes to share storybooks with rural villages.",
+          "Learn about the fascinating waggle dance honeybees perform to show their family where to find sweet flower nectar."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: A quiet horologist in Vienna discovers a hidden musical cylinder inside a centuries-old grandfather clock."
       }
     ]
   },
@@ -311,6 +467,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "The devotional image transformed into an allegorical treatise warning against the hubris of empire and dynastic transience."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Provenance\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "An agreement reached by each side making concessions, or to weaken standard.",
+          "The place of origin or earliest known history of something, especially art.",
+          "The impact or measure of resources used by a person or activity.",
+          "To separate, disengage, or dissociate elements from one another."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Provenance\" means: The place of origin or earliest known history of something, especially art. (Example: \"The museum traced the provenance of the painting back to 1540.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The use of infrared light to reveal drawing layers hidden beneath painted surfaces.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Provenance",
+          "Reflectography",
+          "Anamorphic",
+          "Transience"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Reflectography\", which means: The use of infrared light to reveal drawing layers hidden beneath painted surfaces."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Echoes in the Obsidian Gallery\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A conscious traveler inquires about solar energy, composting, and cultural cooking workshops with a local host.",
+          "Why modern cognitive scientists recommend short, consistent five-minute daily study sessions over weekend cramming marathons.",
+          "A conservator unearths enigmatic Renaissance tempera panels beneath a Florentine palazzo, deciphering optical illusions that challenge artistic dogma.",
+          "A simple, engaging explanation of evaporation, condensation, and precipitation in our planet's atmosphere."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: A conservator unearths enigmatic Renaissance tempera panels beneath a Florentine palazzo, deciphering optical illusions that challenge artistic dogma."
       }
     ]
   },
@@ -372,6 +567,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. He felt cartography in the Anthropocene felt like \"penning an ephemeral eulogy\" as landscapes dissolved rapidly."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Theodolite\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Restructuring existing computer code without changing its external behavior.",
+          "Wary and unwilling to take risks; prudence and caution.",
+          "A precision surveying instrument with a rotating telescope for measuring angles.",
+          "Lying or being all around something; encircling."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Theodolite\" means: A precision surveying instrument with a rotating telescope for measuring angles. (Example: \"The engineer aligned the theodolite to calibrate road elevation.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Lasting for a very short time; transient.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Ephemeral",
+          "Nunatak",
+          "Sublime",
+          "Theodolite"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Ephemeral\", which means: Lasting for a very short time; transient."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Solitary Cartographer of Novaya\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A VP of Engineering and Head of Product debate architectural refactoring, customer churn, and roadmap pacing during quarterly planning.",
+          "Cities from Paris to Milan transform vacant concrete thoroughfares into micro-forests to mitigate urban heat islands and restore biodiversity.",
+          "An exploration of bioluminescence in deep oceanic trenches and how marine animals turn chemical reactions into living light.",
+          "An expedition surveyor charting retreating subpolar glaciers confronts the epistemological limits of human cartography in an era of rapid planetary transformation."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: An expedition surveyor charting retreating subpolar glaciers confronts the epistemological limits of human cartography in an era of rapid planetary transformation."
       }
     ]
   },
@@ -435,6 +669,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. Daniel offered to make sandwiches and juice; Sarah offered chips, cookies, and badminton rackets."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Breezy\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Intended as a remedy or to correct a deficiency.",
+          "A vehicle similar to a bicycle, but having three wheels.",
+          "The cerebral cortex covering the front part of the frontal lobe, involved in decision making.",
+          "Pleasantly windy."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Breezy\" means: Pleasantly windy. (Example: \"It was a bright and breezy afternoon.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"With great excitement and eagerness.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Forecast",
+          "Sunscreen",
+          "Breezy",
+          "Enthusiastically"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Enthusiastically\", which means: With great excitement and eagerness."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Planning a Weekend Picnic at the Lakeside\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Two friends discuss their weekend outdoor plans, snacks to bring, and checking the weather forecast.",
+          "General Counsel and Chief Communications Officer strategize public disclosures, regulatory notifications, and customer reassurance following a third-party vendor breach.",
+          "How extreme ultraviolet lithography, strategic silicon cartels, and state-subsidized foundries are reshaping 21st-century multilateral statecraft.",
+          "How specialized ocular photoreceptors and the suprachiasmatic nucleus synchronize human hormones with planetary day-night cycles."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: Two friends discuss their weekend outdoor plans, snacks to bring, and checking the weather forecast."
       }
     ]
   },
@@ -500,6 +773,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 2,
         "explanation": "Kevin offers to pay with his student card and Maya will transfer her share to his mobile wallet."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Queue\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "A line of people waiting for their turn.",
+          "Situated far from the main centers of population; distant.",
+          "Occurring at irregular intervals or scattered instances.",
+          "An underlying substance or layer; the fundamental base upon which everything operates."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Queue\" means: A line of people waiting for their turn. (Example: \"We waited in a long queue at the cinema.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"A salad dressing of oil, wine vinegar, and seasoning.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Cashier",
+          "Queue",
+          "Vinaigrette",
+          "Dairy-free"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Vinaigrette\", which means: A salad dressing of oil, wine vinegar, and seasoning."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Ordering Lunch at the Campus Canteen\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A major urban city turns an abandoned concrete rooftop into a vibrant community garden for local families.",
+          "Two college freshmen choose healthy lunch options, check food allergy labels, and split the bill.",
+          "Autonomous electric trucking platoons, digital dry ports, and sensor-fused transshipment hubs revolutionize intermodal supply chains.",
+          "How catalytic dead Cas9 (dCas9) and transcriptional effector domains enable targeted gene modulation without double-stranded DNA breaks."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: Two college freshmen choose healthy lunch options, check food allergy labels, and split the bill."
       }
     ]
   },
@@ -565,6 +877,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "Clara suggests submitting their preliminary literature review on Friday to prove active progress."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Bottleneck\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Showing a willingness to take surprisingly bold risks.",
+          "A point of congestion or blockage that slows down a process.",
+          "A narrow or critical passage through which traffic or resources must pass, creating vulnerability.",
+          "Fair, just, and impartial to all parties."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Bottleneck\" means: A point of congestion or blockage that slows down a process. (Example: \"Supply chain delays caused a major production bottleneck.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"An agreement reached by each side making concessions, or to weaken standard.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Bottleneck",
+          "Compromise",
+          "Preliminary",
+          "Milestone"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Compromise\", which means: An agreement reached by each side making concessions, or to weaken standard."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Negotiating a Group Project Extension\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Teenage engineering volunteers invent mobile libraries on electric bikes to share storybooks with rural villages.",
+          "Learn about the fascinating waggle dance honeybees perform to show their family where to find sweet flower nectar.",
+          "Team members resolve scheduling friction and draft a polite email to their lecturer requesting extra research time.",
+          "Bridging statistical mechanics, Maxwell's thought experiment, and Landauer's principle to establish the physical nature of digital computation."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: Team members resolve scheduling friction and draft a polite email to their lecturer requesting extra research time."
       }
     ]
   },
@@ -629,6 +980,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 0,
         "explanation": "True. Wayan mentions that his mother leads a market visit at 6:30 AM to choose fresh spices."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Permaculture\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "A distinct set of concepts, thought patterns, or standard framework.",
+          "The rear part of an insect's body that contains digestive and reproductive organs.",
+          "The development of agricultural ecosystems intended to be sustainable and self-sufficient.",
+          "The force that attracts a body toward the center of the earth."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Permaculture\" means: The development of agricultural ecosystems intended to be sustainable and self-sufficient. (Example: \"Their permaculture farm produces organic herbs year-round.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Relating to the production of electric current at the junction of two substances exposed to light.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Photovoltaic",
+          "Footprint",
+          "Complimentary",
+          "Permaculture"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Photovoltaic\", which means: Relating to the production of electric current at the junction of two substances exposed to light."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Booking a Sustainable Homestay in Bali\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Why modern cognitive scientists recommend short, consistent five-minute daily study sessions over weekend cramming marathons.",
+          "A simple, engaging explanation of evaporation, condensation, and precipitation in our planet's atmosphere.",
+          "Discover unusual biological wonders of octopuses, from blue copper blood to their ability to squeeze through coin-sized holes.",
+          "A conscious traveler inquires about solar energy, composting, and cultural cooking workshops with a local host."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: A conscious traveler inquires about solar energy, composting, and cultural cooking workshops with a local host."
       }
     ]
   },
@@ -693,6 +1083,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "Priya proposed decoupling the compliance engine with serverless hooks while caching the legacy database."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Refactoring\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "A sweet sugary liquid produced by flowers to attract pollinators.",
+          "Too deep to be measured or understood.",
+          "A region of the forebrain that coordinates both the autonomic nervous system and pituitary gland.",
+          "Restructuring existing computer code without changing its external behavior."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Refactoring\" means: Restructuring existing computer code without changing its external behavior. (Example: \"Refactoring the backend improved query latency significantly.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The quality of being easily broken, damaged, or vulnerable to unexpected shocks.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Mitigation",
+          "Decouple",
+          "Refactoring",
+          "Fragility"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Fragility\", which means: The quality of being easily broken, damaged, or vulnerable to unexpected shocks."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Cross-Functional Strategy Alignment: Tech Debt vs Feature Velocity\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A VP of Engineering and Head of Product debate architectural refactoring, customer churn, and roadmap pacing during quarterly planning.",
+          "Cities from Paris to Milan transform vacant concrete thoroughfares into micro-forests to mitigate urban heat islands and restore biodiversity.",
+          "An exploration of bioluminescence in deep oceanic trenches and how marine animals turn chemical reactions into living light.",
+          "How ancient trees share carbon, water, and emergency warning signals through fungal underground networks."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: A VP of Engineering and Head of Product debate architectural refactoring, customer churn, and roadmap pacing during quarterly planning."
       }
     ]
   },
@@ -757,6 +1186,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "Elena emphasized that silence creates a vacuum colonized by panic and misinformation, causing severe brand attrition."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Intrusion\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The act of wrongfully entering or gaining unauthorized access to a system.",
+          "An animal hunted and killed by another for food.",
+          "To forcibly put an end to or inhibit the development of something.",
+          "A thermodynamic quantity representing the unavailability of a system's thermal energy for mechanical work."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Intrusion\" means: The act of wrongfully entering or gaining unauthorized access to a system. (Example: \"The firewall detected an unauthorized network intrusion.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Wary and unwilling to take risks; prudence and caution.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Remedial",
+          "Intrusion",
+          "Circumspection",
+          "Attrition"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Circumspection\", which means: Wary and unwilling to take risks; prudence and caution."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Executive Debrief on Crisis Communication & Data Privacy\"?",
+        "type": "multiple-choice",
+        "options": [
+          "How extreme ultraviolet lithography, strategic silicon cartels, and state-subsidized foundries are reshaping 21st-century multilateral statecraft.",
+          "General Counsel and Chief Communications Officer strategize public disclosures, regulatory notifications, and customer reassurance following a third-party vendor breach.",
+          "How specialized ocular photoreceptors and the suprachiasmatic nucleus synchronize human hormones with planetary day-night cycles.",
+          "A 600-year-old illustrated codex written in an unknown alphabet that has baffled Alan Turing, the FBI, and modern AI."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: General Counsel and Chief Communications Officer strategize public disclosures, regulatory notifications, and customer reassurance following a third-party vendor breach."
       }
     ]
   },
@@ -819,6 +1287,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The article notes that families living in surrounding apartments can reserve a planting box for free."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Ribbon\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Damaging to the genetic information within a cell causing mutations, which may lead to cancer.",
+          "A long, narrow strip of fabric used for decoration or ceremonial opening.",
+          "To cause to disappear; in physics, to waste or convert energy into thermal dispersion.",
+          "Achieving maximum productivity with minimum wasted effort or expense."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Ribbon\" means: A long, narrow strip of fabric used for decoration or ceremonial opening. (Example: \"The governor cut the golden ribbon at the new hospital.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Produced without the use of chemical fertilizers or pesticides.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Ribbon",
+          "Organic",
+          "Surrounding",
+          "Civic"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Organic\", which means: Produced without the use of chemical fertilizers or pesticides."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"City Council Opens First Public Rooftop Farm\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Autonomous electric trucking platoons, digital dry ports, and sensor-fused transshipment hubs revolutionize intermodal supply chains.",
+          "How catalytic dead Cas9 (dCas9) and transcriptional effector domains enable targeted gene modulation without double-stranded DNA breaks.",
+          "A major urban city turns an abandoned concrete rooftop into a vibrant community garden for local families.",
+          "At Orfield Laboratories in Minnesota, an acoustic chamber measures negative decibels—driving human perception to surreal sensory limits."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: A major urban city turns an abandoned concrete rooftop into a vibrant community garden for local families."
       }
     ]
   },
@@ -883,6 +1390,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "The text mentions: \"Every Saturday, the team pedals out to three remote mountain villages.\""
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Tricycle\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The respiratory organs of aquatic animals that extract oxygen from water.",
+          "A young plant, especially one raised from seed and not from a cutting.",
+          "A vehicle similar to a bicycle, but having three wheels.",
+          "A specialist in breaking secret codes and ciphers."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Tricycle\" means: A vehicle similar to a bicycle, but having three wheels. (Example: \"The mail carrier rode a cargo tricycle.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Goods or materials carried on a vehicle or ship.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Cargo",
+          "Remote",
+          "Generate",
+          "Tricycle"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Cargo\", which means: Goods or materials carried on a vehicle or ship."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"High Schoolers Build Solar-Powered Book Tricycles\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Learn about the fascinating waggle dance honeybees perform to show their family where to find sweet flower nectar.",
+          "Bridging statistical mechanics, Maxwell's thought experiment, and Landauer's principle to establish the physical nature of digital computation.",
+          "The race to harvest polymetallic nodules from the abyssal Clarion-Clipperton Zone to power electric vehicles, set against catastrophic benthic ecosystem risks.",
+          "Teenage engineering volunteers invent mobile libraries on electric bikes to share storybooks with rural villages."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: Teenage engineering volunteers invent mobile libraries on electric bikes to share storybooks with rural villages."
       }
     ]
   },
@@ -947,6 +1493,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "Ten minutes daily builds durable neural pathways and aggregates into dozens of hours without burnout."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Consolidation\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Involving mutual assistance in working toward a common goal.",
+          "Free from echoes and reverberations.",
+          "A temporary prohibition or suspension of an activity.",
+          "The process where short-term memories transform into stable long-term memories."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Consolidation\" means: The process where short-term memories transform into stable long-term memories. (Example: \"Deep sleep is essential for memory consolidation.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The cerebral cortex covering the front part of the frontal lobe, involved in decision making.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Compounding",
+          "Sporadic",
+          "Consolidation",
+          "Prefrontal Cortex"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Prefrontal Cortex\", which means: The cerebral cortex covering the front part of the frontal lobe, involved in decision making."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Global Rise of Smart Micro-Habits in Education\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Why modern cognitive scientists recommend short, consistent five-minute daily study sessions over weekend cramming marathons.",
+          "A simple, engaging explanation of evaporation, condensation, and precipitation in our planet's atmosphere.",
+          "Discover unusual biological wonders of octopuses, from blue copper blood to their ability to squeeze through coin-sized holes.",
+          "Why our universe is populated by stars, galaxies, and living observers rather than a sterile vacuum of pure annihilated radiation."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: Why modern cognitive scientists recommend short, consistent five-minute daily study sessions over weekend cramming marathons."
       }
     ]
   },
@@ -1009,6 +1594,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 0,
         "explanation": "True. The article explicitly notes ambient temperatures drop by as much as 3 to 4 degrees Celsius."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Rewilding\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Restoring an area of land to its natural uncultivated state.",
+          "Relating to the inner ear system that controls balance and spatial orientation.",
+          "A state of perplexity or uncertainty over what to do in a difficult situation.",
+          "Done without delay; immediately."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Rewilding\" means: Restoring an area of land to its natural uncultivated state. (Example: \"Urban rewilding brings wildlife back into metropolitan centers.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Showing a willingness to take surprisingly bold risks.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Indispensable",
+          "Rewilding",
+          "Audacious",
+          "Indigenous"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Audacious\", which means: Showing a willingness to take surprisingly bold risks."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Urban Rewilding: European Metropolises Welcome Native Forests\"?",
+        "type": "multiple-choice",
+        "options": [
+          "An exploration of bioluminescence in deep oceanic trenches and how marine animals turn chemical reactions into living light.",
+          "Cities from Paris to Milan transform vacant concrete thoroughfares into micro-forests to mitigate urban heat islands and restore biodiversity.",
+          "How ancient trees share carbon, water, and emergency warning signals through fungal underground networks.",
+          "A clear guide on how students and interns can write polite, impactful follow-up emails after an interview or meeting."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: Cities from Paris to Milan transform vacant concrete thoroughfares into micro-forests to mitigate urban heat islands and restore biodiversity."
       }
     ]
   },
@@ -1071,6 +1695,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The article notes that capital liquidity cannot synthesize decades of tacit engineering wisdom and supplier networks overnight."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Substrate\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Existing at or from the beginning of time; primeval.",
+          "An underlying substance or layer; the fundamental base upon which everything operates.",
+          "With great attention or close observation.",
+          "In a way that is brief but comprehensive; clearly."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Substrate\" means: An underlying substance or layer; the fundamental base upon which everything operates. (Example: \"High-speed internet is the digital substrate of the modern economy.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"A connection or central link in a complex system or network.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Substrate",
+          "Nexus",
+          "Chokepoint",
+          "Weaponize"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Nexus\", which means: A connection or central link in a complex system or network."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Geopolitics of Sub-Nanometer Semiconductor Sovereignty\"?",
+        "type": "multiple-choice",
+        "options": [
+          "How specialized ocular photoreceptors and the suprachiasmatic nucleus synchronize human hormones with planetary day-night cycles.",
+          "A 600-year-old illustrated codex written in an unknown alphabet that has baffled Alan Turing, the FBI, and modern AI.",
+          "How extreme ultraviolet lithography, strategic silicon cartels, and state-subsidized foundries are reshaping 21st-century multilateral statecraft.",
+          "Key habits for succeeding in internships: arriving early, bringing a notepad, and reviewing meeting agendas."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: How extreme ultraviolet lithography, strategic silicon cartels, and state-subsidized foundries are reshaping 21st-century multilateral statecraft."
       }
     ]
   },
@@ -1135,6 +1798,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "The article warns that hundreds of thousands of drivers face professional displacement unless equitable retraining is organized."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Paradigm\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The fact or quality of being on time.",
+          "A detailed evaluation or assessment of something.",
+          "A distinct set of concepts, thought patterns, or standard framework.",
+          "A half of the earth, usually divided into northern and southern or eastern and western."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Paradigm\" means: A distinct set of concepts, thought patterns, or standard framework. (Example: \"Quantum mechanics established a new scientific paradigm.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Automated data recording and wireless transmission from remote apparatus.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Telemetry",
+          "Obsolescence",
+          "Equitable",
+          "Paradigm"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Telemetry\", which means: Automated data recording and wireless transmission from remote apparatus."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Autonomous Freight Corridors and the Remaking of Global Logistics\"?",
+        "type": "multiple-choice",
+        "options": [
+          "How catalytic dead Cas9 (dCas9) and transcriptional effector domains enable targeted gene modulation without double-stranded DNA breaks.",
+          "At Orfield Laboratories in Minnesota, an acoustic chamber measures negative decibels—driving human perception to surreal sensory limits.",
+          "How modern agile teams deliver actionable, non-defensive critique using the Situation-Behavior-Impact framework.",
+          "Autonomous electric trucking platoons, digital dry ports, and sensor-fused transshipment hubs revolutionize intermodal supply chains."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: Autonomous electric trucking platoons, digital dry ports, and sensor-fused transshipment hubs revolutionize intermodal supply chains."
       }
     ]
   },
@@ -1197,6 +1899,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The text states she flies back to the dark hive and dances on the honeycomb."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Scout\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "To express an idea or feeling fluently and coherently.",
+          "The automated gathering and transmission of real-time data from remote sources.",
+          "The minimum rate of return on a project or investment required by a manager or investor.",
+          "A member sent ahead to gather information or search for resources."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Scout\" means: A member sent ahead to gather information or search for resources. (Example: \"The scout bee flew across the meadow to find clover.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The rear part of an insect's body that contains digestive and reproductive organs.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Relative to",
+          "Nectar",
+          "Scout",
+          "Abdomen"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Abdomen\", which means: The rear part of an insect's body that contains digestive and reproductive organs."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Why Do Honeybees Dance in Their Hives?\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Learn about the fascinating waggle dance honeybees perform to show their family where to find sweet flower nectar.",
+          "Bridging statistical mechanics, Maxwell's thought experiment, and Landauer's principle to establish the physical nature of digital computation.",
+          "The race to harvest polymetallic nodules from the abyssal Clarion-Clipperton Zone to power electric vehicles, set against catastrophic benthic ecosystem risks.",
+          "Why documentation-first cultures, asynchronous video briefings, and timezone etiquette outperform constant synchronous meetings."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: Learn about the fascinating waggle dance honeybees perform to show their family where to find sweet flower nectar."
       }
     ]
   },
@@ -1259,6 +2000,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 0,
         "explanation": "True. When billions of droplets combine and become too heavy, gravity pulls them down as rain."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Vapor\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "A substance diffused or suspended in the air, especially one normally liquid.",
+          "Inevitably determined by preceding conditions rather than choice or chance.",
+          "Making an investment to reduce the risk of adverse price movements in an asset.",
+          "Feeling anxious or troubled about something."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Vapor\" means: A substance diffused or suspended in the air, especially one normally liquid. (Example: \"Steam is the visible vapor of boiling water.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The conversion of a vapor or gas to a liquid.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Replenish",
+          "Vapor",
+          "Condensation",
+          "Gravity"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Condensation\", which means: The conversion of a vapor or gas to a liquid."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"How Clouds Make Rain: The Water Cycle\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Discover unusual biological wonders of octopuses, from blue copper blood to their ability to squeeze through coin-sized holes.",
+          "A simple, engaging explanation of evaporation, condensation, and precipitation in our planet's atmosphere.",
+          "Why our universe is populated by stars, galaxies, and living observers rather than a sterile vacuum of pure annihilated radiation.",
+          "A critical analysis of automated workplace monitoring, generative enterprise AI, and the legal implications for white-collar employment."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: A simple, engaging explanation of evaporation, condensation, and precipitation in our planet's atmosphere."
       }
     ]
   },
@@ -1321,6 +2101,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The text explicitly notes that the energy is released \"almost entirely as cold visible light rather than heat.\""
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Fathomless\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "In a kind, soft, or careful manner.",
+          "Too deep to be measured or understood.",
+          "A light and pleasant wind.",
+          "To disappear or scatter gradually."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Fathomless\" means: Too deep to be measured or understood. (Example: \"The mysteries of the fathomless ocean remain partly unsolved.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The biochemical emission of light by living organisms.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Fathomless",
+          "Bioluminescence",
+          "Prey",
+          "Catalyze"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Bioluminescence\", which means: The biochemical emission of light by living organisms."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"How Deep-Sea Creatures Glow in the Pitch Dark\"?",
+        "type": "multiple-choice",
+        "options": [
+          "How ancient trees share carbon, water, and emergency warning signals through fungal underground networks.",
+          "A clear guide on how students and interns can write polite, impactful follow-up emails after an interview or meeting.",
+          "An exploration of bioluminescence in deep oceanic trenches and how marine animals turn chemical reactions into living light.",
+          "Evaluating treasury optimization, cross-currency hedging, and risk-adjusted hurdle rates for corporate enterprise resilience."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: An exploration of bioluminescence in deep oceanic trenches and how marine animals turn chemical reactions into living light."
       }
     ]
   },
@@ -1383,6 +2202,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. Morning light stimulates cortisol for alertness and suppresses melatonin production."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Circadian\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Falling rapidly and in copious, heavy quantities.",
+          "Showing great attention to detail; very thoroughly.",
+          "Recurring naturally on a twenty-four-hour cycle, even in the absence of light.",
+          "Producing an image that appears distorted unless viewed from a particular angle."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Circadian\" means: Recurring naturally on a twenty-four-hour cycle, even in the absence of light. (Example: \"Jet lag disrupts your body's natural circadian clock.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"A region of the forebrain that coordinates both the autonomic nervous system and pituitary gland.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Hypothalamus",
+          "Melatonin",
+          "Suppress",
+          "Circadian"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Hypothalamus\", which means: A region of the forebrain that coordinates both the autonomic nervous system and pituitary gland."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Circadian Rhythm: Why Morning Sunlight Awakens the Brain\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A 600-year-old illustrated codex written in an unknown alphabet that has baffled Alan Turing, the FBI, and modern AI.",
+          "Key habits for succeeding in internships: arriving early, bringing a notepad, and reviewing meeting agendas.",
+          "A heartwarming story about a curious neighborhood cat named Milo who refused fish and preferred crunchy green fruit.",
+          "How specialized ocular photoreceptors and the suprachiasmatic nucleus synchronize human hormones with planetary day-night cycles."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: How specialized ocular photoreceptors and the suprachiasmatic nucleus synchronize human hormones with planetary day-night cycles."
       }
     ]
   },
@@ -1444,6 +2302,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. Epigenome editing reversibly modulates gene expression via chromatin remodeling without altering DNA nucleotide sequences."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Endonuclease\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Very clear, sharp, or sparkling like crystal.",
+          "A precision surveying instrument with a rotating telescope for measuring angles.",
+          "With great excitement and eagerness.",
+          "An enzyme that cleaves a polynucleotide chain by separating nucleotides other than the two end ones."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Endonuclease\" means: An enzyme that cleaves a polynucleotide chain by separating nucleotides other than the two end ones. (Example: \"Cas9 is an RNA-guided endonuclease.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Damaging to the genetic information within a cell causing mutations, which may lead to cancer.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Scaffold",
+          "Chromatin",
+          "Endonuclease",
+          "Genotoxic"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Genotoxic\", which means: Damaging to the genetic information within a cell causing mutations, which may lead to cancer."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"CRISPR Epigenetic Editing: Beyond Genetic Scissors\"?",
+        "type": "multiple-choice",
+        "options": [
+          "How catalytic dead Cas9 (dCas9) and transcriptional effector domains enable targeted gene modulation without double-stranded DNA breaks.",
+          "At Orfield Laboratories in Minnesota, an acoustic chamber measures negative decibels—driving human perception to surreal sensory limits.",
+          "How modern agile teams deliver actionable, non-defensive critique using the Situation-Behavior-Impact framework.",
+          "Young Lily helps her grandfather search for a vintage brass key hidden beneath tall yellow sunflowers."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: How catalytic dead Cas9 (dCas9) and transcriptional effector domains enable targeted gene modulation without double-stranded DNA breaks."
       }
     ]
   },
@@ -1505,6 +2402,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The paradox was resolved when Bennett and Landauer proved the demon must reset its memory, dissipating entropy."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Entropy\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "A thermodynamic quantity representing the unavailability of a system's thermal energy for mechanical work.",
+          "An isolated peak of rock projecting above a surface of inland ice or snow.",
+          "A lotion applied to skin to protect from sun damage.",
+          "A point of congestion or blockage that slows down a process."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Entropy\" means: A thermodynamic quantity representing the unavailability of a system's thermal energy for mechanical work. (Example: \"Entropy in an isolated system never decreases over time.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"A way, especially one of several possible variations, in which a set of things can be ordered or arranged.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Ledger",
+          "Entropy",
+          "Permutation",
+          "Dissipate"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Permutation\", which means: A way, especially one of several possible variations, in which a set of things can be ordered or arranged."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Thermodynamic Entropy and the Information Theory Paradox\"?",
+        "type": "multiple-choice",
+        "options": [
+          "The race to harvest polymetallic nodules from the abyssal Clarion-Clipperton Zone to power electric vehicles, set against catastrophic benthic ecosystem risks.",
+          "Bridging statistical mechanics, Maxwell's thought experiment, and Landauer's principle to establish the physical nature of digital computation.",
+          "Why documentation-first cultures, asynchronous video briefings, and timezone etiquette outperform constant synchronous meetings.",
+          "During a violent maritime gale, an isolated lighthouse operator shelters a rare peregrine falcon on the high lantern deck."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: Bridging statistical mechanics, Maxwell's thought experiment, and Landauer's principle to establish the physical nature of digital computation."
       }
     ]
   },
@@ -1569,6 +2505,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 2,
         "explanation": "The text highlights that an octopus has three separate hearts working together."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Gills\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "A salad dressing of oil, wine vinegar, and seasoning.",
+          "The respiratory organs of aquatic animals that extract oxygen from water.",
+          "Preceding or done in preparation for something fuller or more important.",
+          "Given or supplied free of charge."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Gills\" means: The respiratory organs of aquatic animals that extract oxygen from water. (Example: \"Fish breathe by passing water over their gills.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"To move continuously through a closed system or circuit.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Gills",
+          "Circulate",
+          "Rigid",
+          "Efficient"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Circulate\", which means: To move continuously through a closed system or circuit."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Three Hearts and Blue Blood: The Amazing Octopus\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Why our universe is populated by stars, galaxies, and living observers rather than a sterile vacuum of pure annihilated radiation.",
+          "A critical analysis of automated workplace monitoring, generative enterprise AI, and the legal implications for white-collar employment.",
+          "Discover unusual biological wonders of octopuses, from blue copper blood to their ability to squeeze through coin-sized holes.",
+          "A quiet horologist in Vienna discovers a hidden musical cylinder inside a centuries-old grandfather clock."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: Discover unusual biological wonders of octopuses, from blue copper blood to their ability to squeeze through coin-sized holes."
       }
     ]
   },
@@ -1631,6 +2606,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 0,
         "explanation": "True. Trees transmit chemical alarm signals to neighboring trees to help them produce defense toxins."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Fungal\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The development of agricultural ecosystems intended to be sustainable and self-sufficient.",
+          "The quality of being easily broken, damaged, or vulnerable to unexpected shocks.",
+          "Relating to or caused by fungi (such as mushrooms and molds).",
+          "The gradual reduction or erosion of strength, value, or numbers."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Fungal\" means: Relating to or caused by fungi (such as mushrooms and molds). (Example: \"Fungal networks thrive in moist forest soil.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"A young plant, especially one raised from seed and not from a cutting.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Seedling",
+          "Toxin",
+          "Cooperative",
+          "Fungal"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Seedling\", which means: A young plant, especially one raised from seed and not from a cutting."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Secret Underground Internet of Forest Trees\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A clear guide on how students and interns can write polite, impactful follow-up emails after an interview or meeting.",
+          "Evaluating treasury optimization, cross-currency hedging, and risk-adjusted hurdle rates for corporate enterprise resilience.",
+          "A conservator unearths enigmatic Renaissance tempera panels beneath a Florentine palazzo, deciphering optical illusions that challenge artistic dogma.",
+          "How ancient trees share carbon, water, and emergency warning signals through fungal underground networks."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: How ancient trees share carbon, water, and emergency warning signals through fungal underground networks."
       }
     ]
   },
@@ -1692,6 +2706,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The article notes that elite Allied codebreakers failed to decode a single sentence."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Vellum\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "To separate, disengage, or dissociate elements from one another.",
+          "A long, narrow strip of fabric used for decoration or ceremonial opening.",
+          "Goods or materials carried on a vehicle or ship.",
+          "Fine parchment made originally from the skin of a calf."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Vellum\" means: Fine parchment made originally from the skin of a calf. (Example: \"Medieval monks transcribed sacred texts onto durable vellum.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Impossible to understand, enter, or pierce.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Cryptanalyst",
+          "Opaque",
+          "Vellum",
+          "Impenetrable"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Impenetrable\", which means: Impossible to understand, enter, or pierce."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Voynich Manuscript: History's Unsolved Cipher\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A 600-year-old illustrated codex written in an unknown alphabet that has baffled Alan Turing, the FBI, and modern AI.",
+          "Key habits for succeeding in internships: arriving early, bringing a notepad, and reviewing meeting agendas.",
+          "A heartwarming story about a curious neighborhood cat named Milo who refused fish and preferred crunchy green fruit.",
+          "An expedition surveyor charting retreating subpolar glaciers confronts the epistemological limits of human cartography in an era of rapid planetary transformation."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: A 600-year-old illustrated codex written in an unknown alphabet that has baffled Alan Turing, the FBI, and modern AI."
       }
     ]
   },
@@ -1754,6 +2807,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 0,
         "explanation": "True. Humans rely on subtle sound reverberations to balance, so total silence causes disorientation."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Anechoic\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Free from echoes and reverberations.",
+          "Lying or being all around something; encircling.",
+          "To produce or create energy or electricity.",
+          "Restoring an area of land to its natural uncultivated state."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Anechoic\" means: Free from echoes and reverberations. (Example: \"Acoustic engineers test studio microphones in an anechoic chamber.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The damaging lack of material benefits or sensory input considered to be basic necessities.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Reverberation",
+          "Anechoic",
+          "Deprivation",
+          "Vestibular"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Deprivation\", which means: The damaging lack of material benefits or sensory input considered to be basic necessities."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Anechoic Chamber: Inside the Quietest Room on Earth\"?",
+        "type": "multiple-choice",
+        "options": [
+          "How modern agile teams deliver actionable, non-defensive critique using the Situation-Behavior-Impact framework.",
+          "At Orfield Laboratories in Minnesota, an acoustic chamber measures negative decibels—driving human perception to surreal sensory limits.",
+          "Young Lily helps her grandfather search for a vintage brass key hidden beneath tall yellow sunflowers.",
+          "Two friends discuss their weekend outdoor plans, snacks to bring, and checking the weather forecast."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: At Orfield Laboratories in Minnesota, an acoustic chamber measures negative decibels—driving human perception to surreal sensory limits."
       }
     ]
   },
@@ -1816,6 +2908,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. Sediment plumes can choke filter-feeding organisms and disrupt communication across hundreds of nautical leagues."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Abyssal\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The cerebral cortex covering the front part of the frontal lobe, involved in decision making.",
+          "Relating to or denoting the depths or bed of the ocean between 3,000 and 6,000 meters down.",
+          "Originating or occurring naturally in a particular place; native.",
+          "To exploit something as a tool or weapon of aggression or leverage."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Abyssal\" means: Relating to or denoting the depths or bed of the ocean between 3,000 and 6,000 meters down. (Example: \"Abyssal trenches harbor undiscovered microbial life.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"A temporary prohibition or suspension of an activity.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Abyssal",
+          "Moratorium",
+          "Precipitate",
+          "Quandary"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Moratorium\", which means: A temporary prohibition or suspension of an activity."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"The Geopolitics of Deep-Sea Mining and Ecological Sovereignty\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Why documentation-first cultures, asynchronous video briefings, and timezone etiquette outperform constant synchronous meetings.",
+          "During a violent maritime gale, an isolated lighthouse operator shelters a rare peregrine falcon on the high lantern deck.",
+          "The race to harvest polymetallic nodules from the abyssal Clarion-Clipperton Zone to power electric vehicles, set against catastrophic benthic ecosystem risks.",
+          "Two college freshmen choose healthy lunch options, check food allergy labels, and split the bill."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: The race to harvest polymetallic nodules from the abyssal Clarion-Clipperton Zone to power electric vehicles, set against catastrophic benthic ecosystem risks."
       }
     ]
   },
@@ -1877,6 +3008,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The text explicitly states that known CP-violation is vastly insufficient to account for the observable surplus."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Annihilation\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "An underlying substance or layer; the fundamental base upon which everything operates.",
+          "Automated data recording and wireless transmission from remote apparatus.",
+          "The total destruction of something; in physics, the conversion of a particle and antiparticle into electromagnetic radiation.",
+          "Considered in relation or proportion to something else."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Annihilation\" means: The total destruction of something; in physics, the conversion of a particle and antiparticle into electromagnetic radiation. (Example: \"Positron-electron annihilation produces gamma rays.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"Existing at or from the beginning of time; primeval.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Primordial",
+          "Isotropic",
+          "Lacuna",
+          "Annihilation"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Primordial\", which means: Existing at or from the beginning of time; primeval."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Baryon Asymmetry: The Cosmological Mystery of Matter's Survival\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A critical analysis of automated workplace monitoring, generative enterprise AI, and the legal implications for white-collar employment.",
+          "A quiet horologist in Vienna discovers a hidden musical cylinder inside a centuries-old grandfather clock.",
+          "Team members resolve scheduling friction and draft a polite email to their lecturer requesting extra research time.",
+          "Why our universe is populated by stars, galaxies, and living observers rather than a sterile vacuum of pure annihilated radiation."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: Why our universe is populated by stars, galaxies, and living observers rather than a sterile vacuum of pure annihilated radiation."
       }
     ]
   },
@@ -1939,6 +3109,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 0,
         "explanation": "True. Mentioning a specific topic proves you listened attentively during the meeting."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Prompt\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Fair, just, and impartial to all parties.",
+          "A substance diffused or suspended in the air, especially one normally liquid.",
+          "The biochemical emission of light by living organisms.",
+          "Done without delay; immediately."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Prompt\" means: Done without delay; immediately. (Example: \"Thank you for your prompt response to my inquiry.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The quality of being thankful; readiness to show appreciation.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Attentively",
+          "Proofread",
+          "Prompt",
+          "Gratitude"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Gratitude\", which means: The quality of being thankful; readiness to show appreciation."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Writing Your First Professional Thank-You Email\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A clear guide on how students and interns can write polite, impactful follow-up emails after an interview or meeting.",
+          "Evaluating treasury optimization, cross-currency hedging, and risk-adjusted hurdle rates for corporate enterprise resilience.",
+          "A conservator unearths enigmatic Renaissance tempera panels beneath a Florentine palazzo, deciphering optical illusions that challenge artistic dogma.",
+          "A conscious traveler inquires about solar energy, composting, and cultural cooking workshops with a local host."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: A clear guide on how students and interns can write polite, impactful follow-up emails after an interview or meeting."
       }
     ]
   },
@@ -2001,6 +3210,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The article warns: \"Never rely entirely on your memory when receiving detailed instructions.\""
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Punctuality\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "The fact or quality of being on time.",
+          "The force that attracts a body toward the center of the earth.",
+          "To cause or accelerate a chemical reaction.",
+          "An enzyme that cleaves a polynucleotide chain by separating nucleotides other than the two end ones."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Punctuality\" means: The fact or quality of being on time. (Example: \"The company values punctuality and reliability.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"More important than anything else; supreme.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Concisely",
+          "Punctuality",
+          "Paramount",
+          "Supervisor"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Paramount\", which means: More important than anything else; supreme."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Basics of Workplace Punctuality and Agenda Preparation\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A heartwarming story about a curious neighborhood cat named Milo who refused fish and preferred crunchy green fruit.",
+          "Key habits for succeeding in internships: arriving early, bringing a notepad, and reviewing meeting agendas.",
+          "An expedition surveyor charting retreating subpolar glaciers confronts the epistemological limits of human cartography in an era of rapid planetary transformation.",
+          "A VP of Engineering and Head of Product debate architectural refactoring, customer churn, and roadmap pacing during quarterly planning."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: Key habits for succeeding in internships: arriving early, bringing a notepad, and reviewing meeting agendas."
       }
     ]
   },
@@ -2063,6 +3311,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. The text emphasizes anchoring critique in observable behaviors and empirical facts, not subjective personality judgments."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Constructive\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "A region of the forebrain that coordinates both the autonomic nervous system and pituitary gland.",
+          "Serving a useful purpose; tending to build up or improve.",
+          "A supporting framework or structure upon which other components assemble.",
+          "A principal book or record for recording and balancing transactions or conservation laws."
+        ],
+        "correctAnswer": 1,
+        "explanation": "\"Constructive\" means: Serving a useful purpose; tending to build up or improve. (Example: \"She offered constructive suggestions to enhance the proposal.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"A detailed evaluation or assessment of something.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Constructive",
+          "Critique",
+          "Posture",
+          "Articulate"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The correct word is \"Critique\", which means: A detailed evaluation or assessment of something."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Mastering Constructive Peer Feedback with the SBI Model\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Young Lily helps her grandfather search for a vintage brass key hidden beneath tall yellow sunflowers.",
+          "Two friends discuss their weekend outdoor plans, snacks to bring, and checking the weather forecast.",
+          "How modern agile teams deliver actionable, non-defensive critique using the Situation-Behavior-Impact framework.",
+          "General Counsel and Chief Communications Officer strategize public disclosures, regulatory notifications, and customer reassurance following a third-party vendor breach."
+        ],
+        "correctAnswer": 2,
+        "explanation": "The main idea of this reading is: How modern agile teams deliver actionable, non-defensive critique using the Situation-Behavior-Impact framework."
       }
     ]
   },
@@ -2125,6 +3412,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 0,
         "explanation": "True. The text explains that contributors record short screencasts and maintain wikis instead of convening hour-long meetings."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Asynchronous\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "A thermodynamic quantity representing the unavailability of a system's thermal energy for mechanical work.",
+          "To move continuously through a closed system or circuit.",
+          "Not occurring at the same time or requiring simultaneous presence.",
+          "A poisonous substance produced within living cells or organisms."
+        ],
+        "correctAnswer": 2,
+        "explanation": "\"Asynchronous\" means: Not occurring at the same time or requiring simultaneous presence. (Example: \"Asynchronous messaging allows team members to reply at their own pace.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"No longer produced or used; out of date.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Obsolete",
+          "Hemisphere",
+          "Hygiene",
+          "Asynchronous"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The correct word is \"Obsolete\", which means: No longer produced or used; out of date."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Asynchronous Collaboration in Globally Distributed Teams\"?",
+        "type": "multiple-choice",
+        "options": [
+          "During a violent maritime gale, an isolated lighthouse operator shelters a rare peregrine falcon on the high lantern deck.",
+          "Two college freshmen choose healthy lunch options, check food allergy labels, and split the bill.",
+          "A major urban city turns an abandoned concrete rooftop into a vibrant community garden for local families.",
+          "Why documentation-first cultures, asynchronous video briefings, and timezone etiquette outperform constant synchronous meetings."
+        ],
+        "correctAnswer": 3,
+        "explanation": "The main idea of this reading is: Why documentation-first cultures, asynchronous video briefings, and timezone etiquette outperform constant synchronous meetings."
       }
     ]
   },
@@ -2187,6 +3513,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 1,
         "explanation": "False. Proponents claim it reduces human bias; sociologists warn it significantly intensifies surveillance anxiety."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Telemetry\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Achieving maximum productivity with minimum wasted effort or expense.",
+          "Fine parchment made originally from the skin of a calf.",
+          "The damaging lack of material benefits or sensory input considered to be basic necessities.",
+          "The automated gathering and transmission of real-time data from remote sources."
+        ],
+        "correctAnswer": 3,
+        "explanation": "\"Telemetry\" means: The automated gathering and transmission of real-time data from remote sources. (Example: \"Telemetry data showed high server engagement.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"To mark the beginning of a significant new era or enterprise.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Deterministic",
+          "Crucible",
+          "Telemetry",
+          "Inaugurate"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The correct word is \"Inaugurate\", which means: To mark the beginning of a significant new era or enterprise."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Algorithmic Governance and the Future of Sovereign Labor Markets\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A critical analysis of automated workplace monitoring, generative enterprise AI, and the legal implications for white-collar employment.",
+          "A quiet horologist in Vienna discovers a hidden musical cylinder inside a centuries-old grandfather clock.",
+          "Team members resolve scheduling friction and draft a polite email to their lecturer requesting extra research time.",
+          "Teenage engineering volunteers invent mobile libraries on electric bikes to share storybooks with rural villages."
+        ],
+        "correctAnswer": 0,
+        "explanation": "The main idea of this reading is: A critical analysis of automated workplace monitoring, generative enterprise AI, and the legal implications for white-collar employment."
       }
     ]
   },
@@ -2248,6 +3613,45 @@ export const READING_MATERIALS: ReadingMaterial[] = [
         ],
         "correctAnswer": 0,
         "explanation": "True. Working capital risks are driving transitions toward resilient \"just-in-case\" inventory and solvency buffers."
+      },
+      {
+        "id": "q3",
+        "question": "In the context of this passage, what does the word \"Stagflationary\" mean?",
+        "type": "multiple-choice",
+        "options": [
+          "Characterized by slow economic growth, high unemployment, and rising inflation.",
+          "A specialist in breaking secret codes and ciphers.",
+          "Prolongation of a sound; resonance.",
+          "The total destruction of something; in physics, the conversion of a particle and antiparticle into electromagnetic radiation."
+        ],
+        "correctAnswer": 0,
+        "explanation": "\"Stagflationary\" means: Characterized by slow economic growth, high unemployment, and rising inflation. (Example: \"Stagflationary conditions squeezed household purchasing power.\")"
+      },
+      {
+        "id": "q4",
+        "question": "Which vocabulary word from this reading means: \"The minimum rate of return on a project or investment required by a manager or investor.\"?",
+        "type": "multiple-choice",
+        "options": [
+          "Hedging",
+          "Stagflationary",
+          "Hurdle Rate",
+          "Solvency"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The correct word is \"Hurdle Rate\", which means: The minimum rate of return on a project or investment required by a manager or investor."
+      },
+      {
+        "id": "q5",
+        "question": "Which statement best summarizes the main idea of \"Capital Allocation Frameworks in Volatile Macroeconomic Regimes\"?",
+        "type": "multiple-choice",
+        "options": [
+          "A conservator unearths enigmatic Renaissance tempera panels beneath a Florentine palazzo, deciphering optical illusions that challenge artistic dogma.",
+          "Evaluating treasury optimization, cross-currency hedging, and risk-adjusted hurdle rates for corporate enterprise resilience.",
+          "A conscious traveler inquires about solar energy, composting, and cultural cooking workshops with a local host.",
+          "Why modern cognitive scientists recommend short, consistent five-minute daily study sessions over weekend cramming marathons."
+        ],
+        "correctAnswer": 1,
+        "explanation": "The main idea of this reading is: Evaluating treasury optimization, cross-currency hedging, and risk-adjusted hurdle rates for corporate enterprise resilience."
       }
     ]
   }

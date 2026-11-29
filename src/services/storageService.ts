@@ -563,9 +563,13 @@ class StorageService {
         const existingIds = new Set(list.map(m => m.id));
         let added = false;
         for (const defaultMat of READING_MATERIALS) {
-          if (!existingIds.has(defaultMat.id)) {
+          const existingIdx = list.findIndex(m => m.id === defaultMat.id);
+          if (existingIdx === -1) {
             list.push(defaultMat);
             existingIds.add(defaultMat.id);
+            added = true;
+          } else if (!list[existingIdx].isCustom && list[existingIdx].questions.length < defaultMat.questions.length) {
+            list[existingIdx] = { ...list[existingIdx], questions: defaultMat.questions };
             added = true;
           }
         }
