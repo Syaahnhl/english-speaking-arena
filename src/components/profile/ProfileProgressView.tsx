@@ -255,7 +255,7 @@ export const ProfileProgressView: React.FC = () => {
               <span>Pengaturan Guru, Kelas & Siswa</span>
             </h1>
             <p className="text-xs text-slate-500 mt-1">
-              Panduan 3 langkah mudah untuk menyiapkan sesi belajar Anda di kelas.
+              Panduan 4 langkah mudah untuk menyiapkan sesi belajar dan materi ajar Anda di kelas.
             </p>
           </div>
 
@@ -1087,8 +1087,8 @@ export const ProfileProgressView: React.FC = () => {
       {activeStep === 'materials' && (
         <div className="space-y-6 animate-fadeIn">
           {/* Header Action Banner */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-            <div className="space-y-1">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-5">
+            <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-blue-100 text-blue-700 text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Materi & Topik Silabus Pengajar</span>
@@ -1101,7 +1101,7 @@ export const ProfileProgressView: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
               <button
                 onClick={() => {
                   soundService.playClick();
