@@ -291,6 +291,123 @@ export interface ScriptedRoleplayDialog {
   teacherId?: string;
 }
 
+// --- ENGLISH QUEST BOARD GAME TYPES ---
+export type QuestSkillCategory =
+  | 'speaking'
+  | 'reading'
+  | 'listening'
+  | 'writing'
+  | 'grammar'
+  | 'vocabulary'
+  | 'mixed';
+
+export type QuestSpecialTileType =
+  | 'start'
+  | 'chance'
+  | 'bonus'
+  | 'challenge'
+  | 'rest'
+  | 'mystery';
+
+export type QuestTileType = QuestSkillCategory | QuestSpecialTileType;
+
+export type QuestQuestionType =
+  | 'multiple-choice'
+  | 'fill-blank'
+  | 'true-false'
+  | 'matching'
+  | 'rearrange'
+  | 'text-input'
+  | 'audio'
+  | 'speaking'
+  | 'reading-passage'
+  | 'writing';
+
+export interface QuestQuestion {
+  id: string;
+  category: QuestSkillCategory;
+  difficulty: ProficiencyLevel;
+  type: QuestQuestionType;
+  prompt: string;
+  passage?: string;
+  audioText?: string;
+  options?: string[];
+  matchingPairs?: { left: string; right: string }[];
+  rearrangeWords?: string[];
+  correctAnswer?: number | string | string[];
+  explanation: string;
+  xpReward: number;
+  estimatedSeconds: number;
+  tags: string[];
+}
+
+export interface QuestTile {
+  index: number;
+  label: string;
+  shortLabel: string;
+  type: QuestTileType;
+  isSpecial: boolean;
+  description: string;
+}
+
+export interface QuestCategoryStat {
+  attempted: number;
+  correct: number;
+}
+
+export interface QuestPlayer {
+  id: string;
+  name: string;
+  studentId?: string;
+  avatar: string;
+  color: string;
+  position: number;
+  score: number;
+  xp: number;
+  coins: number;
+  correctCount: number;
+  incorrectCount: number;
+  streak: number;
+  bestStreak: number;
+  skipNextTurn: boolean;
+  doubleXpTurns: number;
+  freeRetry: boolean;
+  categoryStats: Record<QuestSkillCategory, QuestCategoryStat>;
+}
+
+export interface QuestTurnHistoryItem {
+  id: string;
+  round: number;
+  playerId: string;
+  playerName: string;
+  playerColor: string;
+  dice: number;
+  tileLabel: string;
+  tileType: QuestTileType;
+  questionId?: string;
+  questionPrompt?: string;
+  isCorrect?: boolean;
+  xpEarned: number;
+  summary: string;
+}
+
+export interface QuestGameState {
+  gameId: string;
+  mode: 'solo' | 'local';
+  difficulty: ProficiencyLevel;
+  completionRule: 'rounds' | 'target-score' | 'questions';
+  targetValue: number;
+  currentRound: number;
+  totalQuestionsAnswered: number;
+  currentPlayerIndex: number;
+  players: QuestPlayer[];
+  usedQuestionIds: string[];
+  turnHistory: QuestTurnHistoryItem[];
+  status: 'setup' | 'playing' | 'finished';
+  startedAt: number;
+  lastDiceRoll: number | null;
+}
+
 export interface StudentSubmission {
   id: string;
   studentId: string;

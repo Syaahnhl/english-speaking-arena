@@ -14,6 +14,7 @@ import { RunningReadingView } from './components/running-reading/RunningReadingV
 import { SpeakingArenaView } from './components/arena/SpeakingArenaView';
 import { InteractiveHubView } from './components/interactive/InteractiveHubView';
 import { SpinWheelView } from './components/spin-wheel/SpinWheelView';
+import { EnglishQuestView } from './components/english-quest/EnglishQuestView';
 import { TeacherDashboard } from './components/teacher/TeacherDashboard';
 import { ProfileProgressView } from './components/profile/ProfileProgressView';
 
@@ -38,6 +39,8 @@ const MainContent: React.FC = () => {
         return <InteractiveHubView />;
       case 'spin-wheel':
         return <SpinWheelView />;
+      case 'quest':
+        return <EnglishQuestView />;
       case 'teacher':
         return <TeacherDashboard />;
       case 'progress':

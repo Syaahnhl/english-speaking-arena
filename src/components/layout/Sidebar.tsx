@@ -11,7 +11,8 @@ import {
   Gauge,
   UserCheck,
   ChevronDown,
-  Disc
+  Disc,
+  Dices
 } from 'lucide-react';
 
 interface NavItem {
@@ -77,6 +78,13 @@ export const Sidebar: React.FC = () => {
       label: 'Spin Wheel Undian', 
       sublabel: 'Roda Acak Siswa & Topik',
       icon: Disc 
+    },
+    { 
+      id: 'quest', 
+      label: 'English Quest', 
+      sublabel: 'Board Game Monopoly',
+      icon: Dices,
+      badge: 'GAME'
     },
     { 
       id: 'teacher', 

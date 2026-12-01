@@ -409,6 +409,28 @@ export const StudentDashboard: React.FC = () => {
             </div>
           </div>
 
+          {/* English Quest Board Game */}
+          <div
+            onClick={() => setActiveTab('quest')}
+            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-sm transition-all cursor-pointer group flex flex-col justify-between"
+          >
+            <div className="space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <Dices className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-sm text-slate-900 group-hover:text-blue-600 transition-colors">
+                English Quest (Board Game)
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Permainan papan Monopoly Bahasa Inggris! Lempar dadu, taklukkan 7 kategori skill, dan raih hadiah XP bersama kelas.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-600">
+              <span>Mainkan English Quest</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+
           {/* Studio Games */}
           <div
             onClick={() => setActiveTab('interactive')}

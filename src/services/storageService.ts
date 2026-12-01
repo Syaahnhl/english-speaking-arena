@@ -18,7 +18,8 @@ import {
   ShadowingLesson,
   VisualStoryPrompt,
   TongueTwisterItem,
-  ScriptedRoleplayDialog
+  ScriptedRoleplayDialog,
+  QuestGameState
 } from '../types';
 import { DEFAULT_TEACHER, INITIAL_CLASSROOMS, INITIAL_SUBMISSIONS, INITIAL_STUDENTS, SAMPLE_STUDENTS_PRESET, HEAD_TO_HEAD_BATTLES } from '../data/seedUsersData';
 import { SPEAKING_CARDS } from '../data/speakingCardsData';
@@ -60,6 +61,7 @@ const KEYS = {
   VISUAL_STORY_PROMPTS: 'esa_visual_story_prompts',
   TONGUE_TWISTERS: 'esa_tongue_twisters',
   SCRIPTED_ROLEPLAYS: 'esa_scripted_roleplays',
+  ENGLISH_QUEST_STATE: 'esa_english_quest_state',
 };
 
 class StorageService {
@@ -992,6 +994,32 @@ class StorageService {
     try {
       const list = this.getScriptedRoleplays().filter(d => d.id !== id);
       localStorage.setItem(KEYS.SCRIPTED_ROLEPLAYS, JSON.stringify(list));
+    } catch {}
+  }
+
+  // --- ENGLISH QUEST BOARD GAME STATE ---
+  public getQuestState(): QuestGameState | null {
+    try {
+      const data = localStorage.getItem(KEYS.ENGLISH_QUEST_STATE);
+      if (data) {
+        const parsed = JSON.parse(data) as QuestGameState;
+        if (parsed && Array.isArray(parsed.players) && parsed.players.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {}
+    return null;
+  }
+
+  public saveQuestState(state: QuestGameState) {
+    try {
+      localStorage.setItem(KEYS.ENGLISH_QUEST_STATE, JSON.stringify(state));
+    } catch {}
+  }
+
+  public clearQuestState() {
+    try {
+      localStorage.removeItem(KEYS.ENGLISH_QUEST_STATE);
     } catch {}
   }
 
