@@ -219,7 +219,7 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
       {/* Illustrated Treasure & Ular Tangga Adventure Map (Square Aspect Tiles) */}
       <div className="w-full overflow-x-auto pb-2">
         <div
-          className="relative max-w-[660px] mx-auto min-w-[480px] rounded-3xl border-[6px] border-amber-900/90 shadow-2xl p-3 sm:p-4 overflow-hidden select-none"
+          className="relative w-full max-w-[920px] xl:max-w-full mx-auto min-w-[320px] sm:min-w-[480px] rounded-3xl border-[6px] border-amber-900/90 shadow-2xl p-2.5 sm:p-4 lg:p-5 overflow-hidden select-none"
           style={{
             background: 'radial-gradient(circle at 20% 20%, #FEF3C7 0%, #FDE68A 35%, #D9F99D 75%, #BAE6FD 100%)'
           }}
@@ -267,7 +267,7 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
             </svg>
 
             {/* 6x5 Adventure Map Nodes */}
-            <div className="relative z-10 grid grid-cols-6 grid-rows-5 gap-2 sm:gap-2.5">
+            <div className="relative z-10 grid grid-cols-6 grid-rows-5 gap-1.5 sm:gap-2.5 lg:gap-3">
               {QUEST_BOARD_TILES.map((tile) => {
                 const pos = getSnakeLadderGridPos(tile.index);
                 const theme = QUEST_TILE_THEMES[tile.type];
@@ -281,7 +281,7 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
                     key={tile.index}
                     style={{ gridColumn: pos.gridColumn, gridRow: pos.gridRow }}
                     title={`#${tile.index} ${tile.label}: ${tile.description}`}
-                    className={`relative aspect-square rounded-2xl border-2 backdrop-blur-xs flex flex-col justify-between p-1.5 transition-all duration-300 shadow-md ${
+                    className={`relative aspect-square rounded-xl sm:rounded-2xl border-2 backdrop-blur-xs flex flex-col justify-between p-1.5 sm:p-2 transition-all duration-300 shadow-md ${
                       isFinish
                         ? 'bg-gradient-to-br from-amber-300 via-yellow-200 to-amber-400 border-amber-700 ring-4 ring-amber-400/50'
                         : isStart
@@ -294,36 +294,36 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
                     {/* Top Row: Number Coin + Skill Icon */}
                     <div className="flex items-center justify-between gap-1">
                       <span
-                        className={`w-5 h-5 rounded-full text-white text-[10px] font-black flex items-center justify-center shadow-xs ${
+                        className={`w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 rounded-full text-white text-[10px] sm:text-xs font-black flex items-center justify-center shadow-xs ${
                           isFinish ? 'bg-amber-700' : theme.headerBg
                         }`}
                       >
                         {tile.index}
                       </span>
 
-                      <div className={`p-1 rounded-lg ${theme.bg} ${theme.text}`}>
-                        <TileIcon type={tile.type} className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                      <div className={`p-1 sm:p-1.5 rounded-lg ${theme.bg} ${theme.text}`}>
+                        <TileIcon type={tile.type} className="w-3 h-3 sm:w-4 sm:h-4" />
                       </div>
                     </div>
 
                     {/* Center Label */}
                     <div className="text-center my-auto px-0.5">
-                      {isStart && <span className="text-xs block">🚩</span>}
-                      {isFinish && <span className="text-sm block">💎🏆</span>}
-                      <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-tight text-slate-800 leading-tight block line-clamp-1">
+                      {isStart && <span className="text-xs sm:text-sm lg:text-base block">🚩</span>}
+                      {isFinish && <span className="text-sm sm:text-base lg:text-lg block">💎🏆</span>}
+                      <span className="text-[8px] sm:text-[10px] lg:text-[11px] font-black uppercase tracking-tight text-slate-800 leading-tight block line-clamp-1">
                         {tile.shortLabel}
                       </span>
                     </div>
 
                     {/* Player Pawns on this Landmark */}
-                    <div className="min-h-[22px] flex flex-wrap items-center justify-center gap-1">
+                    <div className="min-h-[22px] sm:min-h-[28px] flex flex-wrap items-center justify-center gap-1">
                       {pawnsHere.map(p => {
                         const isTurn = p.id === currentPlayer?.id;
                         return (
                           <div
                             key={`${p.id}-${p.position}`}
                             style={{ backgroundColor: p.color }}
-                            className={`relative w-6 h-6 sm:w-7 sm:h-7 rounded-full border-2 border-white shadow-lg flex items-center justify-center text-xs transition-all duration-300 z-30 ${
+                            className={`relative w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-full border-2 border-white shadow-lg flex items-center justify-center text-xs sm:text-sm lg:text-base transition-all duration-300 z-30 ${
                               isTurn ? 'animate-pawn-hop ring-2 ring-slate-900 scale-110' : ''
                             }`}
                             title={`${p.name}${p.lockedOnTile ? ' (Menunggu menjawab benar)' : ''}`}

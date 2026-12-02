@@ -620,9 +620,9 @@ export const EnglishQuestView: React.FC = () => {
       </div>
 
       {/* Main Layout */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 xl:gap-5 items-start">
         {/* LEFT: Players Scoreboard & Legend */}
-        <div className="xl:col-span-3 space-y-4">
+        <div className="order-2 xl:order-1 xl:col-span-3 space-y-4">
           <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-soft space-y-3">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <Trophy className="w-4 h-4 text-amber-500" />
@@ -696,7 +696,7 @@ export const EnglishQuestView: React.FC = () => {
         </div>
 
         {/* CENTER: 1-30 Ular Tangga Board */}
-        <div className="xl:col-span-6">
+        <div className="order-1 xl:order-2 xl:col-span-7">
           <QuestBoard
             players={gameState.players}
             currentPlayerIndex={gameState.currentPlayerIndex}
@@ -713,7 +713,7 @@ export const EnglishQuestView: React.FC = () => {
         </div>
 
         {/* RIGHT: Turn History Log */}
-        <div className="xl:col-span-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-soft space-y-3">
+        <div className="order-3 xl:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-soft space-y-3">
           <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
             <History className="w-4 h-4 text-blue-600" />
             <span>Riwayat Giliran</span>
