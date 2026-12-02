@@ -33,7 +33,10 @@ interface NavItem {
 
 export const Sidebar: React.FC = () => {
   const { activeTab, setActiveTab, activeSubTab, navigateTo, cart, activeClassId, setActiveClassId, classrooms, activeTeacher } = useArena();
-  const [hoveredMenuId, setHoveredMenuId] = useState<string | null>(null);
+  const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({
+    reading: true,
+    roleplay: true
+  });
   const currentClass = classrooms.find(c => c.id === activeClassId) || classrooms[0];
 
   const teacherNavItems: NavItem[] = [
@@ -180,17 +183,25 @@ export const Sidebar: React.FC = () => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
           const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
-          const isExpanded = hasSubItems && (isActive || hoveredMenuId === item.id);
+          const isExpanded = hasSubItems && (isActive || Boolean(openMenus[item.id]));
 
           return (
             <div
               key={item.id}
-              onMouseEnter={() => hasSubItems && setHoveredMenuId(item.id)}
-              onMouseLeave={() => hasSubItems && setHoveredMenuId(null)}
+              onMouseEnter={() => {
+                if (hasSubItems && !openMenus[item.id]) {
+                  setOpenMenus(prev => ({ ...prev, [item.id]: true }));
+                }
+              }}
               className="space-y-1"
             >
               <button
-                onClick={() => navigateTo(item.id, item.subItems?.[0]?.id || null)}
+                onClick={() => {
+                  if (hasSubItems) {
+                    setOpenMenus(prev => ({ ...prev, [item.id]: true }));
+                  }
+                  navigateTo(item.id, item.subItems?.[0]?.id || null);
+                }}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-150 text-left ${
                   isActive
                     ? 'bg-blue-600 text-white font-semibold shadow-sm'
