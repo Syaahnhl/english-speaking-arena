@@ -19,6 +19,7 @@ import { soundService } from '../../services/soundService';
 import { celebrateReward } from '../../services/gamificationService';
 import { QuestSetupScreen } from './QuestSetupScreen';
 import { QuestBoard } from './QuestBoard';
+import { QuestDiceModal } from './QuestDiceModal';
 import { QuestCardPickerModal } from './QuestCardPickerModal';
 import { QuestQuestionCardModal } from './QuestQuestionCardModal';
 import { QuestSpecialTileModal } from './QuestSpecialTileModal';
@@ -45,6 +46,8 @@ export const EnglishQuestView: React.FC = () => {
 
   const [isRolling, setIsRolling] = useState(false);
   const [isMoving, setIsMoving] = useState(false);
+  const [showDiceModal, setShowDiceModal] = useState(false);
+  const [rolledNumber, setRolledNumber] = useState<number | null>(null);
   const [statusMessage, setStatusMessage] = useState('Klik "Buka 4 Kartu Soal" untuk memulai giliran!');
 
   const [cardPickerState, setCardPickerState] = useState<{
@@ -289,9 +292,11 @@ export const EnglishQuestView: React.FC = () => {
       };
 
       if (result.isCorrect) {
-        // Player answered correctly -> now gets 1x Dice Roll!
+        // Player answered correctly -> now gets 1x Dice Roll in centered window!
         soundService.playSuccess();
-        setStatusMessage(`Benar ${curr.name}! (+${result.xpEarned} XP) Sekarang klik LEMPAR DADU 1x!`);
+        setStatusMessage(`Benar ${curr.name}! (+${result.xpEarned} XP) Silakan lempar dadu 1x!`);
+        setRolledNumber(null);
+        setShowDiceModal(true);
         return { ...nextState, turnPhase: 'can-roll' };
       }
 
@@ -381,46 +386,54 @@ export const EnglishQuestView: React.FC = () => {
 
     const currentP = gameState.players[gameState.currentPlayerIndex];
     setIsRolling(true);
+    setRolledNumber(null);
     soundService.playDiceRoll();
     const diceResult = Math.floor(Math.random() * 6) + 1;
     setStatusMessage(`${currentP.name} melempar dadu 3D...`);
 
     setTimeout(() => {
       setIsRolling(false);
-      setIsMoving(true);
+      setRolledNumber(diceResult);
+      soundService.playPop();
       setGameState(prev => (prev ? { ...prev, lastDiceRoll: diceResult } : null));
       setStatusMessage(`Dadu keluar angka ${diceResult}! ${currentP.name} melangkah...`);
 
-      let stepsMoved = 0;
-      if (moveTimerRef.current) clearInterval(moveTimerRef.current);
+      setTimeout(() => {
+        setShowDiceModal(false);
+        setRolledNumber(null);
+        setIsMoving(true);
 
-      moveTimerRef.current = setInterval(() => {
-        stepsMoved += 1;
-        soundService.playTick();
+        let stepsMoved = 0;
+        if (moveTimerRef.current) clearInterval(moveTimerRef.current);
 
-        setGameState(prev => {
-          if (!prev) return null;
-          const pIdx = prev.currentPlayerIndex;
-          const players = [...prev.players];
-          const curr = players[pIdx];
-          const nextPos = Math.min(30, curr.position + 1);
+        moveTimerRef.current = setInterval(() => {
+          stepsMoved += 1;
+          soundService.playTick();
 
-          players[pIdx] = {
-            ...curr,
-            position: nextPos
-          };
+          setGameState(prev => {
+            if (!prev) return null;
+            const pIdx = prev.currentPlayerIndex;
+            const players = [...prev.players];
+            const curr = players[pIdx];
+            const nextPos = Math.min(30, curr.position + 1);
 
-          const updated: QuestGameState = { ...prev, players };
+            players[pIdx] = {
+              ...curr,
+              position: nextPos
+            };
 
-          if (stepsMoved >= diceResult || nextPos >= 30) {
-            clearInterval(moveTimerRef.current);
-            setIsMoving(false);
-            setTimeout(() => finishMovementAndAdvanceTurn(updated, diceResult), 260);
-          }
+            const updated: QuestGameState = { ...prev, players };
 
-          return updated;
-        });
-      }, 200);
+            if (stepsMoved >= diceResult || nextPos >= 30) {
+              clearInterval(moveTimerRef.current);
+              setIsMoving(false);
+              setTimeout(() => finishMovementAndAdvanceTurn(updated, diceResult), 260);
+            }
+
+            return updated;
+          });
+        }, 200);
+      }, 750);
     }, 750);
   };
 
@@ -688,11 +701,13 @@ export const EnglishQuestView: React.FC = () => {
             players={gameState.players}
             currentPlayerIndex={gameState.currentPlayerIndex}
             turnPhase={turnPhase}
-            lastDiceRoll={gameState.lastDiceRoll}
             isRolling={isRolling}
             isMoving={isMoving}
             statusMessage={statusMessage}
-            onRollDice={handleRollDice}
+            onOpenDiceWindow={() => {
+              soundService.playClick();
+              setShowDiceModal(true);
+            }}
             onOpenQuestionCards={handleOpenQuestionCards}
           />
         </div>
@@ -726,6 +741,18 @@ export const EnglishQuestView: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Centered 3D Dice Roll Window */}
+      {currentPlayer && (
+        <QuestDiceModal
+          isOpen={showDiceModal}
+          player={currentPlayer}
+          value={gameState.lastDiceRoll}
+          isRolling={isRolling}
+          rolledNumber={rolledNumber}
+          onRoll={handleRollDice}
+        />
+      )}
 
       {/* 4-Card Picker Modal */}
       {cardPickerState && currentPlayer && (

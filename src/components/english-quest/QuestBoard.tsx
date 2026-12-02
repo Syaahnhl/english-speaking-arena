@@ -1,7 +1,6 @@
 import React from 'react';
 import { QuestTile, QuestPlayer } from '../../types';
 import { QUEST_BOARD_TILES, QUEST_TILE_THEMES } from '../../data/englishQuestData';
-import { QuestDice } from './QuestDice';
 import {
   Mic,
   BookOpen,
@@ -23,11 +22,10 @@ interface QuestBoardProps {
   players: QuestPlayer[];
   currentPlayerIndex: number;
   turnPhase: 'question' | 'can-roll';
-  lastDiceRoll: number | null;
   isRolling: boolean;
   isMoving: boolean;
   statusMessage: string;
-  onRollDice: () => void;
+  onOpenDiceWindow: () => void;
   onOpenQuestionCards: () => void;
 }
 
@@ -148,11 +146,10 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
   players,
   currentPlayerIndex,
   turnPhase,
-  lastDiceRoll,
   isRolling,
   isMoving,
   statusMessage,
-  onRollDice,
+  onOpenDiceWindow,
   onOpenQuestionCards
 }) => {
   const currentPlayer = players[currentPlayerIndex] || players[0];
@@ -205,22 +202,24 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
-            <QuestDice
-              value={lastDiceRoll}
-              isRolling={isRolling}
-              disabled={isMoving}
-              playerName={currentPlayer?.name || 'Player'}
-              playerColor={currentPlayer?.color || '#2563EB'}
-              onRoll={onRollDice}
-            />
+            <button
+              type="button"
+              disabled={isMoving || isRolling}
+              onClick={onOpenDiceWindow}
+              style={{ backgroundColor: currentPlayer?.color || '#2563EB' }}
+              className="flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-white font-black text-xs sm:text-sm shadow-lg hover:brightness-110 active:scale-95 transition-all ring-4 ring-amber-300/40 animate-pulse"
+            >
+              <span>🎲 Buka Window Dadu ({currentPlayer?.name})</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           )}
         </div>
       </div>
 
-      {/* Illustrated Treasure & Ular Tangga Adventure Map */}
+      {/* Illustrated Treasure & Ular Tangga Adventure Map (Square Aspect Tiles) */}
       <div className="w-full overflow-x-auto pb-2">
         <div
-          className="relative min-w-[580px] rounded-3xl border-[6px] border-amber-900/90 shadow-2xl p-3 sm:p-4 overflow-hidden select-none"
+          className="relative max-w-[660px] mx-auto min-w-[480px] rounded-3xl border-[6px] border-amber-900/90 shadow-2xl p-3 sm:p-4 overflow-hidden select-none"
           style={{
             background: 'radial-gradient(circle at 20% 20%, #FEF3C7 0%, #FDE68A 35%, #D9F99D 75%, #BAE6FD 100%)'
           }}
@@ -282,7 +281,7 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
                     key={tile.index}
                     style={{ gridColumn: pos.gridColumn, gridRow: pos.gridRow }}
                     title={`#${tile.index} ${tile.label}: ${tile.description}`}
-                    className={`relative min-h-[82px] sm:min-h-[92px] rounded-2xl border-2 backdrop-blur-xs flex flex-col justify-between p-1.5 transition-all duration-300 shadow-md ${
+                    className={`relative aspect-square rounded-2xl border-2 backdrop-blur-xs flex flex-col justify-between p-1.5 transition-all duration-300 shadow-md ${
                       isFinish
                         ? 'bg-gradient-to-br from-amber-300 via-yellow-200 to-amber-400 border-amber-700 ring-4 ring-amber-400/50'
                         : isStart
