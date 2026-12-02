@@ -24,6 +24,7 @@ import { QuestCardPickerModal } from './QuestCardPickerModal';
 import { QuestQuestionCardModal } from './QuestQuestionCardModal';
 import { QuestSpecialTileModal } from './QuestSpecialTileModal';
 import { QuestResultsScreen } from './QuestResultsScreen';
+import { QuestSkillPreviewModal } from './QuestSkillPreviewModal';
 import {
   Trophy,
   Volume2,
@@ -72,6 +73,7 @@ export const EnglishQuestView: React.FC = () => {
   const moveTimerRef = useRef<any>(null);
   const questContainerRef = useRef<HTMLDivElement>(null);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [previewCategory, setPreviewCategory] = useState<QuestSkillCategory | null>(null);
 
   useEffect(() => {
     const handleFsChange = () => {
@@ -678,18 +680,30 @@ export const EnglishQuestView: React.FC = () => {
             </div>
           </div>
 
-          {/* Category Color Legend */}
+          {/* Category Color Legend (Clickable to preview sample questions) */}
           <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-soft space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-blue-600" />
-              <span>Legenda Warna Skill</span>
-            </h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-blue-600" />
+                <span>Legenda Warna Skill</span>
+              </h3>
+              <span className="text-[10px] font-semibold text-blue-600">Klik untuk cek soal</span>
+            </div>
             <div className="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
               {(['speaking', 'reading', 'listening', 'writing', 'grammar', 'vocabulary', 'mixed'] as QuestSkillCategory[]).map(cat => (
-                <div key={cat} className={`px-2.5 py-1.5 rounded-xl border flex items-center gap-1.5 ${QUEST_TILE_THEMES[cat].badge}`}>
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    soundService.playClick();
+                    setPreviewCategory(cat);
+                  }}
+                  title={`Klik untuk melihat contoh soal ${QUEST_TILE_THEMES[cat].label}`}
+                  className={`px-2.5 py-1.5 rounded-xl border flex items-center gap-1.5 text-left cursor-pointer hover:brightness-95 active:scale-95 transition-all ${QUEST_TILE_THEMES[cat].badge}`}
+                >
                   <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: QUEST_TILE_THEMES[cat].hex }} />
                   <span className="truncate">{QUEST_TILE_THEMES[cat].label}</span>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -784,6 +798,15 @@ export const EnglishQuestView: React.FC = () => {
           event={activeSpecialTile.event}
           playerName={currentPlayer.name}
           onContinue={handleSpecialTileContinue}
+        />
+      )}
+
+      {/* Skill Question Preview Modal for Teachers & New Users */}
+      {previewCategory && (
+        <QuestSkillPreviewModal
+          category={previewCategory}
+          currentDifficulty={gameState.difficulty}
+          onClose={() => setPreviewCategory(null)}
         />
       )}
     </div>
