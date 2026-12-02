@@ -40,6 +40,7 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
   const [timeLeft, setTimeLeft] = useState<number>(question.estimatedSeconds || 45);
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [isCorrect, setIsCorrect] = useState<boolean>(false);
+  const [timedOut, setTimedOut] = useState<boolean>(false);
   const [usedFreeRetry, setUsedFreeRetry] = useState<boolean>(false);
   const [shieldSavedMsg, setShieldSavedMsg] = useState<boolean>(false);
   const [voiceAccent, setVoiceAccent] = useState<SpeechAccent>(() => speechService.getAccent());
@@ -88,6 +89,16 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
     }, 1000);
     return () => clearInterval(t);
   }, [submitted]);
+
+  // Auto-fail when timer reaches 0
+  useEffect(() => {
+    if (timeLeft === 0 && !submitted) {
+      setTimedOut(true);
+      setIsCorrect(false);
+      setSubmitted(true);
+      soundService.playBuzzer();
+    }
+  }, [timeLeft, submitted]);
 
   // Play card draw sound on appear
   useEffect(() => {
@@ -200,6 +211,8 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
       usedFreeRetry,
       summary: isCorrect
         ? `Benar (+${xpEarned} XP): ${question.explanation}`
+        : timedOut
+        ? `Waktu habis (Salah): ${question.explanation}`
         : `Salah: ${question.explanation}`
     });
   };
@@ -585,7 +598,11 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
                   ) : (
                     <>
                       <XCircle className="w-5 h-5 text-rose-600" />
-                      <span className="text-rose-900">Kurang Tepat! Diam & Tunggu Giliran Berikutnya.</span>
+                      <span className="text-rose-900">
+                        {timedOut
+                          ? 'Waktu Habis! Otomatis Salah — Diam & Tunggu Giliran Berikutnya.'
+                          : 'Kurang Tepat! Diam & Tunggu Giliran Berikutnya.'}
+                      </span>
                     </>
                   )}
                 </div>

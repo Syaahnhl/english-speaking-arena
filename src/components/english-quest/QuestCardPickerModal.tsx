@@ -63,21 +63,28 @@ export const QuestCardPickerModal: React.FC<QuestCardPickerModalProps> = ({
                   type="button"
                   disabled={flippedIdx !== null}
                   onClick={() => handlePick(idx)}
-                  style={{
-                    animationDelay: `${idx * 70}ms`,
-                    transform: isFlipped ? 'rotateY(180deg) scale(1.08)' : undefined,
-                    transition: 'transform 0.55s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.3s, box-shadow 0.3s'
-                  }}
-                  className={`animate-card-pop group relative h-36 sm:h-44 rounded-2xl border-2 shadow-lg flex flex-col items-center justify-center gap-2 p-3 cursor-pointer overflow-hidden ${
-                    isFlipped
-                      ? `${theme.border} bg-white ring-4 ring-amber-300/80`
-                      : isDimmed
-                      ? 'opacity-35 scale-95 border-slate-200 bg-slate-100'
-                      : `${theme.border} ${theme.headerBg} text-white hover:-translate-y-2 hover:shadow-2xl active:scale-95`
+                  style={{ animationDelay: `${idx * 70}ms`, perspective: '1000px' }}
+                  className={`animate-card-pop group relative h-36 sm:h-44 rounded-2xl cursor-pointer transition-opacity duration-300 ${
+                    isDimmed ? 'opacity-35 scale-95' : 'hover:-translate-y-2 active:scale-95'
                   }`}
                 >
-                  {!isFlipped ? (
-                    <>
+                  <div
+                    className="relative w-full h-full"
+                    style={{
+                      transformStyle: 'preserve-3d',
+                      transform: isFlipped ? 'rotateY(180deg) scale(1.06)' : 'rotateY(0deg)',
+                      transition: 'transform 0.55s cubic-bezier(0.22, 1.28, 0.36, 1)'
+                    }}
+                  >
+                    {/* Front Face (Mystery Card) */}
+                    <div
+                      style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                      className={`absolute inset-0 rounded-2xl border-2 shadow-lg flex flex-col items-center justify-center gap-2 p-3 overflow-hidden ${
+                        isDimmed
+                          ? 'border-slate-200 bg-slate-100 text-slate-400'
+                          : `${theme.border} ${theme.headerBg} text-white group-hover:shadow-2xl`
+                      }`}
+                    >
                       <div className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <HelpCircle className="w-6 h-6 text-white" />
                       </div>
@@ -87,13 +94,21 @@ export const QuestCardPickerModal: React.FC<QuestCardPickerModalProps> = ({
                       <span className="text-[10px] text-white/80 font-semibold">
                         Klik untuk buka
                       </span>
-                    </>
-                  ) : (
-                    <div style={{ transform: 'rotateY(180deg)' }} className="flex flex-col items-center gap-1.5 text-slate-800">
+                    </div>
+
+                    {/* Back Face (Revealed) */}
+                    <div
+                      style={{
+                        transform: 'rotateY(180deg)',
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden'
+                      }}
+                      className={`absolute inset-0 rounded-2xl border-2 shadow-lg flex flex-col items-center justify-center gap-1.5 p-3 bg-white text-slate-800 overflow-hidden ${theme.border} ring-4 ring-amber-300/80`}
+                    >
                       <Sparkles className={`w-7 h-7 ${theme.text} animate-spin`} />
                       <span className="text-xs font-black">Membuka...</span>
                     </div>
-                  )}
+                  </div>
                 </button>
               );
             })}
