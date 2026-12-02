@@ -251,39 +251,6 @@ export const InteractiveHubView: React.FC = () => {
         </div>
       </div>
 
-      {/* Sub-tab Navigation */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        {[
-          { id: 'taboo', label: '1. Taboo / Hot Seat', icon: AlertOctagon },
-          { id: 'yes-and', label: '2. Yes, And... Improv', icon: Sparkles },
-          { id: '432', label: '3. Teknik 4/3/2', icon: Clock },
-          { id: 'speed-talk', label: '4. Speed Talking', icon: Radio },
-          { id: 'shadowing', label: '5. Shadowing Studio', icon: Volume2 },
-          { id: 'visual-story', label: '6. Visual Storytelling', icon: ImageIcon },
-          { id: 'tongue-twister', label: '7. Tongue Twister', icon: Zap },
-        ].map(tab => {
-          const Icon = tab.icon;
-          const isActive = activeSubTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => {
-                setActiveSubTab(tab.id as typeof activeSubTab);
-                soundService.playClick();
-              }}
-              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all ${
-                isActive
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
-                  : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
       {/* ============================================================== */}
       {/* METHOD 1: TABOO / HOT SEAT */}
       {/* ============================================================== */}

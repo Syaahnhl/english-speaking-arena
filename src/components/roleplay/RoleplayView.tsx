@@ -882,42 +882,10 @@ export const RoleplayView: React.FC = () => {
         </div>
       </div>
 
-      {/* Mode Switcher Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 p-1.5 bg-white rounded-2xl border border-slate-200 shadow-xs">
-          <button
-            onClick={() => {
-              soundService.playClick();
-              setRoleplayTab('secret');
-            }}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-              roleplayTab === 'secret'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <ShieldAlert className="w-4 h-4" />
-            <span>Misi Rahasia (Improvisasi)</span>
-          </button>
-
-          <button
-            onClick={() => {
-              soundService.playClick();
-              setRoleplayTab('scripted');
-            }}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-              roleplayTab === 'scripted'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <MessageSquare className="w-4 h-4" />
-            <span>Dialog Roleplay (Berdua / Bertiga)</span>
-          </button>
-        </div>
-
-        {roleplayTab === 'scripted' && (
-          <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 text-xs font-bold">
+      {/* Filter for Scripted Dialogs */}
+      {roleplayTab === 'scripted' && (
+        <div className="flex justify-end">
+          <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 text-xs font-bold shadow-xs">
             {[
               { id: 'all', label: 'Semua' },
               { id: 2, label: 'Berdua (2 Orang)' },
@@ -936,8 +904,8 @@ export const RoleplayView: React.FC = () => {
               </button>
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Expandable How to Play Card */}
       {showHowToPlay && (

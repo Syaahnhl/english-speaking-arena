@@ -128,48 +128,6 @@ export const RunningReadingView: React.FC = () => {
         </div>
       </div>
 
-      {/* 2-Section Switcher: Reading Section vs Reading with Expression */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => {
-              soundService.playClick();
-              setReadingSection('reading');
-            }}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
-              readingSection === 'reading'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <Gauge className="w-4 h-4" />
-            <span>1. Running Reading (Teleprompter)</span>
-          </button>
-
-          <button
-            onClick={() => {
-              soundService.playClick();
-              setReadingSection('expression');
-            }}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
-              readingSection === 'expression'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-slate-50'
-            }`}
-          >
-            <Smile className="w-4 h-4" />
-            <span>2. Reading with Expression (Spin Wheel Ekspresi)</span>
-          </button>
-        </div>
-
-        {readingSection === 'expression' && (
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-semibold">
-            <Disc className="w-3.5 h-3.5 text-blue-600" />
-            <span>Pilih teks di bawah untuk membuka Teleprompter + Spin Wheel Ekspresi!</span>
-          </div>
-        )}
-      </div>
-
       {/* Expandable "Cara Main / How It Works" Card */}
       {showHowToPlay && (
         <div className="bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 rounded-3xl border border-indigo-100 p-6 shadow-soft animate-slide-up space-y-4">
