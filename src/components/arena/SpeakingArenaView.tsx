@@ -337,8 +337,8 @@ export const SpeakingArenaView: React.FC = () => {
             </div>
 
             {/* Student Pair Picker Toolbar */}
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex flex-wrap items-center gap-4">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-center gap-3 text-xs">
+              <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8">
                 <div className="flex items-center gap-2">
                   <span className="w-5 h-5 rounded-md bg-indigo-600 text-white font-bold flex items-center justify-center text-[10px]">1</span>
                   <div>
