@@ -46,14 +46,14 @@
   0% {
     transform: translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
   }
-  25% {
-    transform: translateY(-22px) rotateX(180deg) rotateY(140deg) rotateZ(60deg) scale(1.16);
+  20% {
+    transform: translateY(-28px) rotateX(190deg) rotateY(150deg) rotateZ(70deg) scale(1.18);
   }
-  50% {
-    transform: translateY(-8px) rotateX(360deg) rotateY(320deg) rotateZ(150deg) scale(1.12);
+  45% {
+    transform: translateY(-10px) rotateX(380deg) rotateY(340deg) rotateZ(160deg) scale(1.12);
   }
-  75% {
-    transform: translateY(-16px) rotateX(540deg) rotateY(480deg) rotateZ(240deg) scale(1.15);
+  70% {
+    transform: translateY(-22px) rotateX(560deg) rotateY(510deg) rotateZ(250deg) scale(1.16);
   }
   100% {
     transform: translateY(0) rotateX(720deg) rotateY(720deg) rotateZ(360deg) scale(1);
@@ -61,5 +61,37 @@
 }
 
 .animate-dice-3d {
-  animation: dice-tumble-3d 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+  animation: dice-tumble-3d 0.72s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+/* Smooth Pawn Hop & Tile Pop */
+@keyframes pawn-hop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-10px) scale(1.22);
+  }
+  100% {
+    transform: translateY(0) scale(1.1);
+  }
+}
+
+.animate-pawn-hop {
+  animation: pawn-hop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes card-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-pop {
+  animation: card-pop-in 0.35s cubic-bezier(0.22, 1.28, 0.36, 1) both;
 }

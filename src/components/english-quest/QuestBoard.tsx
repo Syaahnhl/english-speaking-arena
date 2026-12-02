@@ -169,10 +169,10 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
                       const isTurn = p.id === currentPlayer?.id;
                       return (
                         <div
-                          key={p.id}
+                          key={`${p.id}-${p.position}`}
                           style={{ backgroundColor: p.color }}
-                          className={`relative w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-white shadow-md flex items-center justify-center text-[10px] sm:text-xs transition-transform ${
-                            isTurn ? 'animate-bounce ring-2 ring-slate-900 scale-110' : ''
+                          className={`relative w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 border-white shadow-md flex items-center justify-center text-[10px] sm:text-xs transition-all duration-300 ${
+                            isTurn ? 'animate-pawn-hop ring-2 ring-slate-900 scale-110' : ''
                           }`}
                           title={`${p.name}${p.lockedOnTile ? ' (Menunggu menjawab benar)' : ''}`}
                         >

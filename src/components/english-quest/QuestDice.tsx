@@ -86,10 +86,10 @@ export const QuestDice: React.FC<QuestDiceProps> = ({
           style={{
             transformStyle: 'preserve-3d',
             transform: isRolling ? undefined : cubeTransform,
-            transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)'
+            transition: 'transform 0.65s cubic-bezier(0.22, 1.28, 0.36, 1)'
           }}
           className={`relative w-14 h-14 sm:w-16 sm:h-16 ${
-            isRolling ? 'animate-dice-3d' : 'group-hover:scale-105'
+            isRolling ? 'animate-dice-3d' : 'group-hover:scale-110 transition-transform duration-200'
           }`}
         >
           {/* Face 1 (Front) */}

@@ -64,15 +64,16 @@ export const QuestCardPickerModal: React.FC<QuestCardPickerModalProps> = ({
                   disabled={flippedIdx !== null}
                   onClick={() => handlePick(idx)}
                   style={{
-                    transform: isFlipped ? 'rotateY(180deg) scale(1.06)' : undefined,
-                    transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s'
+                    animationDelay: `${idx * 70}ms`,
+                    transform: isFlipped ? 'rotateY(180deg) scale(1.08)' : undefined,
+                    transition: 'transform 0.55s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.3s, box-shadow 0.3s'
                   }}
-                  className={`group relative h-36 sm:h-44 rounded-2xl border-2 shadow-lg flex flex-col items-center justify-center gap-2 p-3 cursor-pointer ${
+                  className={`animate-card-pop group relative h-36 sm:h-44 rounded-2xl border-2 shadow-lg flex flex-col items-center justify-center gap-2 p-3 cursor-pointer overflow-hidden ${
                     isFlipped
-                      ? `${theme.border} bg-white ring-4 ring-amber-300/60`
+                      ? `${theme.border} bg-white ring-4 ring-amber-300/80`
                       : isDimmed
-                      ? 'opacity-40 scale-95 border-slate-200 bg-slate-100'
-                      : `${theme.border} ${theme.headerBg} text-white hover:-translate-y-1.5 hover:shadow-xl`
+                      ? 'opacity-35 scale-95 border-slate-200 bg-slate-100'
+                      : `${theme.border} ${theme.headerBg} text-white hover:-translate-y-2 hover:shadow-2xl active:scale-95`
                   }`}
                 >
                   {!isFlipped ? (

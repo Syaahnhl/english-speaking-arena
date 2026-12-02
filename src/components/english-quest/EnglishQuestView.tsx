@@ -32,7 +32,9 @@ import {
   Sparkles,
   Coins,
   Flame,
-  ArrowLeft
+  ArrowLeft,
+  Maximize2,
+  Minimize2
 } from 'lucide-react';
 
 export const EnglishQuestView: React.FC = () => {
@@ -65,6 +67,27 @@ export const EnglishQuestView: React.FC = () => {
   } | null>(null);
 
   const moveTimerRef = useRef<any>(null);
+  const questContainerRef = useRef<HTMLDivElement>(null);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+
+  useEffect(() => {
+    const handleFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', handleFsChange);
+    return () => document.removeEventListener('fullscreenchange', handleFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    soundService.playClick();
+    try {
+      if (!document.fullscreenElement && questContainerRef.current) {
+        await questContainerRef.current.requestFullscreen();
+      } else if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {}
+  };
 
   // Persist game state safely on every update
   useEffect(() => {
@@ -515,7 +538,12 @@ export const EnglishQuestView: React.FC = () => {
   const turnPhase = gameState.turnPhase || 'question';
 
   return (
-    <div className="space-y-5 animate-fadeIn">
+    <div
+      ref={questContainerRef}
+      className={`space-y-5 animate-fadeIn ${
+        isFullscreen ? 'bg-slate-50 p-4 sm:p-6 overflow-y-auto h-screen w-screen' : ''
+      }`}
+    >
       {/* Top Game Control Bar */}
       <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -545,6 +573,15 @@ export const EnglishQuestView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            onClick={toggleFullscreen}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition-colors"
+            title={isFullscreen ? 'Keluar Mode Layar Penuh' : 'Mode Layar Penuh (Fullscreen)'}
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            <span className="hidden sm:inline">{isFullscreen ? 'Keluar Fullscreen' : 'Layar Penuh'}</span>
+          </button>
+
           <button
             onClick={toggleSound}
             className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
