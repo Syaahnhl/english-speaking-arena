@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useArena } from '../../context/ArenaContext';
 import { storageService } from '../../services/storageService';
 import { ReadingMaterial, ReadingGenre, ProficiencyLevel } from '../../types';
@@ -25,8 +25,17 @@ import {
 import { soundService } from '../../services/soundService';
 
 export const RunningReadingView: React.FC = () => {
-  const { level, activeTeacher } = useArena();
-  const [readingSection, setReadingSection] = useState<'reading' | 'expression'>('reading');
+  const { level, activeSubTab } = useArena();
+  const [readingSection, setReadingSection] = useState<'reading' | 'expression'>(
+    activeSubTab === 'expression' ? 'expression' : 'reading'
+  );
+
+  useEffect(() => {
+    if (activeSubTab === 'reading' || activeSubTab === 'expression') {
+      setReadingSection(activeSubTab);
+      setSelectedMaterial(null);
+    }
+  }, [activeSubTab]);
   const [selectedMaterial, setSelectedMaterial] = useState<ReadingMaterial | null>(null);
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
   const [levelFilter, setLevelFilter] = useState<ProficiencyLevel | 'all'>(level);

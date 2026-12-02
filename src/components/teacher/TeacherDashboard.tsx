@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useArena } from '../../context/ArenaContext';
 import { storageService } from '../../services/storageService';
 import { SpeakingCard, ProficiencyLevel, Student } from '../../types';
@@ -24,10 +24,19 @@ export const TeacherDashboard: React.FC = () => {
     classrooms, 
     setActiveClassId,
     setActiveTab: setGlobalTab,
+    activeSubTab,
     activeTeacher
   } = useArena();
   
-  const [activeTab, setActiveTab] = useState<'roster' | 'rubric' | 'create-card'>('roster');
+  const [activeTab, setActiveTab] = useState<'roster' | 'rubric' | 'create-card'>(
+    activeSubTab === 'rubric' ? 'rubric' : 'roster'
+  );
+
+  useEffect(() => {
+    if (activeSubTab === 'roster' || activeSubTab === 'rubric') {
+      setActiveTab(activeSubTab);
+    }
+  }, [activeSubTab]);
   
   const currentClass = classrooms.find(c => c.id === activeClassId) || classrooms[0];
   const currentStudents = activeClassStudents;

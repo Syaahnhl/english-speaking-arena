@@ -27,6 +27,9 @@ interface ArenaContextType {
   toasts: ToastMessage[];
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  activeSubTab: string | null;
+  setActiveSubTab: (subTab: string | null) => void;
+  navigateTo: (tab: string, subTab?: string | null) => void;
   setLevel: (level: ProficiencyLevel) => void;
   setRole: (role: UserRole) => void;
   toggleSound: () => void;
@@ -74,6 +77,12 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(true);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [activeSubTab, setActiveSubTab] = useState<string | null>(null);
+
+  const navigateTo = (tab: string, subTab: string | null = null) => {
+    setActiveTab(tab);
+    setActiveSubTab(subTab);
+  };
 
   const refreshState = () => {
     const updatedTeachers = storageService.getTeachers();
@@ -393,6 +402,9 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         toasts,
         activeTab,
         setActiveTab,
+        activeSubTab,
+        setActiveSubTab,
+        navigateTo,
         setLevel,
         setRole,
         toggleSound,

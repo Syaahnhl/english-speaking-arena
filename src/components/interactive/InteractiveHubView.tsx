@@ -34,8 +34,15 @@ import {
 } from 'lucide-react';
 
 export const InteractiveHubView: React.FC = () => {
-  const { awardXp } = useArena();
+  const { awardXp, activeSubTab: globalSubTab } = useArena();
   const [activeSubTab, setActiveSubTab] = useState<'taboo' | 'yes-and' | '432' | 'speed-talk' | 'shadowing' | 'visual-story' | 'tongue-twister'>('taboo');
+
+  useEffect(() => {
+    const valid = ['taboo', 'yes-and', '432', 'speed-talk', 'shadowing', 'visual-story', 'tongue-twister'];
+    if (globalSubTab && valid.includes(globalSubTab)) {
+      setActiveSubTab(globalSubTab as typeof activeSubTab);
+    }
+  }, [globalSubTab]);
   const [showHowToPlay, setShowHowToPlay] = useState<boolean>(true);
   const [showCreateModal, setShowCreateModal] = useState<boolean>(false);
 

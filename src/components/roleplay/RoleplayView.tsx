@@ -36,8 +36,18 @@ import {
 } from 'lucide-react';
 
 export const RoleplayView: React.FC = () => {
-  const { addToast, activeClassStudents, awardXp } = useArena();
-  const [roleplayTab, setRoleplayTab] = useState<'secret' | 'scripted'>('secret');
+  const { addToast, activeClassStudents, awardXp, activeSubTab } = useArena();
+  const [roleplayTab, setRoleplayTab] = useState<'secret' | 'scripted'>(
+    activeSubTab === 'scripted' ? 'scripted' : 'secret'
+  );
+
+  useEffect(() => {
+    if (activeSubTab === 'secret' || activeSubTab === 'scripted') {
+      setRoleplayTab(activeSubTab);
+      setSelectedScenario(null);
+      setSelectedDialog(null);
+    }
+  }, [activeSubTab]);
   const [scenarios, setScenarios] = useState<RoleplayScenario[]>(() => storageService.getRoleplayScenarios());
   const [scriptedDialogs, setScriptedDialogs] = useState<ScriptedRoleplayDialog[]>(() => storageService.getScriptedRoleplays());
   const [dialogCountFilter, setDialogCountFilter] = useState<'all' | 2 | 3>('all');

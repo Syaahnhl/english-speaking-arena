@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useArena } from '../../context/ArenaContext';
 import { 
   LayoutDashboard, 
@@ -11,9 +11,15 @@ import {
   Gauge,
   UserCheck,
   ChevronDown,
+  ChevronRight,
   Disc,
   Dices
 } from 'lucide-react';
+
+interface SubNavItem {
+  id: string;
+  label: string;
+}
 
 interface NavItem {
   id: string;
@@ -22,10 +28,12 @@ interface NavItem {
   icon: React.ComponentType<{ className?: string }>;
   badge?: string;
   highlight?: boolean;
+  subItems?: SubNavItem[];
 }
 
 export const Sidebar: React.FC = () => {
-  const { activeTab, setActiveTab, cart, activeClassId, setActiveClassId, classrooms, activeTeacher } = useArena();
+  const { activeTab, setActiveTab, activeSubTab, navigateTo, cart, activeClassId, setActiveClassId, classrooms, activeTeacher } = useArena();
+  const [hoveredMenuId, setHoveredMenuId] = useState<string | null>(null);
   const currentClass = classrooms.find(c => c.id === activeClassId) || classrooms[0];
 
   const teacherNavItems: NavItem[] = [
@@ -53,13 +61,21 @@ export const Sidebar: React.FC = () => {
       label: 'Reading Section', 
       sublabel: 'Running Reading & Expression',
       icon: Gauge,
-      highlight: true
+      highlight: true,
+      subItems: [
+        { id: 'reading', label: '1. Running Reading' },
+        { id: 'expression', label: '2. Reading with Expression' }
+      ]
     },
     { 
       id: 'roleplay', 
       label: 'Roleplay Misi Rahasia', 
-      sublabel: 'Simulasi Konflik Berpasangan',
-      icon: Theater 
+      sublabel: 'Misi Rahasia & Dialog 2-3 Org',
+      icon: Theater,
+      subItems: [
+        { id: 'secret', label: '1. Misi Rahasia (Improvisasi)' },
+        { id: 'scripted', label: '2. Dialog Roleplay (2–3 Orang)' }
+      ]
     },
     { 
       id: 'arena', 
@@ -71,7 +87,16 @@ export const Sidebar: React.FC = () => {
       id: 'interactive', 
       label: 'Studio Games Interaktif', 
       sublabel: '7 Games & Pemanasan',
-      icon: Mic2 
+      icon: Mic2,
+      subItems: [
+        { id: 'taboo', label: 'Taboo / Hot Seat' },
+        { id: 'yes-and', label: 'Yes, And... Improv' },
+        { id: '432', label: 'Teknik 4/3/2' },
+        { id: 'speed-talk', label: 'Speed Talking' },
+        { id: 'shadowing', label: 'Shadowing Studio' },
+        { id: 'visual-story', label: 'Visual Storytelling' },
+        { id: 'tongue-twister', label: 'Tongue Twister' }
+      ]
     },
     { 
       id: 'spin-wheel', 
@@ -90,7 +115,11 @@ export const Sidebar: React.FC = () => {
       id: 'teacher', 
       label: 'Roster & Nilai Murid', 
       sublabel: 'Catat Poin & Partisipasi',
-      icon: GraduationCap 
+      icon: GraduationCap,
+      subItems: [
+        { id: 'roster', label: 'Daftar Murid' },
+        { id: 'rubric', label: 'Rubrik Nilai Langsung' }
+      ]
     },
     { 
       id: 'progress', 
@@ -150,46 +179,90 @@ export const Sidebar: React.FC = () => {
         {teacherNavItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
+          const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
+          const isExpanded = hasSubItems && (isActive || hoveredMenuId === item.id);
+
           return (
-            <button
+            <div
               key={item.id}
-              onClick={() => setActiveTab(item.id)}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-150 text-left ${
-                isActive
-                  ? 'bg-blue-600 text-white font-semibold shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-              }`}
+              onMouseEnter={() => hasSubItems && setHoveredMenuId(item.id)}
+              onMouseLeave={() => hasSubItems && setHoveredMenuId(null)}
+              className="space-y-1"
             >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className={`p-1.5 rounded-lg flex-shrink-0 ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
-                }`}>
-                  <Icon className="w-4 h-4" />
+              <button
+                onClick={() => navigateTo(item.id, item.subItems?.[0]?.id || null)}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-150 text-left ${
+                  isActive
+                    ? 'bg-blue-600 text-white font-semibold shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className={`p-1.5 rounded-lg flex-shrink-0 ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                  }`}>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-xs font-semibold truncate leading-tight">{item.label}</span>
+                    {item.sublabel && (
+                      <span className={`block text-[10px] truncate leading-tight mt-0.5 ${
+                        isActive ? 'text-blue-100' : 'text-slate-400'
+                      }`}>
+                        {item.sublabel}
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <span className="block text-xs font-semibold truncate leading-tight">{item.label}</span>
-                  {item.sublabel && (
-                    <span className={`block text-[10px] truncate leading-tight mt-0.5 ${
-                      isActive ? 'text-blue-100' : 'text-slate-400'
+
+                <div className="flex items-center gap-1 flex-shrink-0">
+                  {item.badge && (
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      isActive ? 'bg-white text-blue-700' : 'bg-blue-100 text-blue-700'
                     }`}>
-                      {item.sublabel}
+                      {item.badge}
                     </span>
                   )}
+
+                  {item.highlight && !isActive && !hasSubItems && (
+                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                  )}
+
+                  {hasSubItems && (
+                    <ChevronRight
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        isExpanded ? 'rotate-90' : ''
+                      } ${isActive ? 'text-blue-100' : 'text-slate-400'}`}
+                    />
+                  )}
                 </div>
-              </div>
+              </button>
 
-              {item.badge && (
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                  isActive ? 'bg-white text-blue-700' : 'bg-blue-100 text-blue-700'
-                }`}>
-                  {item.badge}
-                </span>
+              {/* Expandable Sub-options on Hover or Active */}
+              {isExpanded && item.subItems && (
+                <div className="ml-5 pl-3 border-l-2 border-blue-200 space-y-0.5 py-0.5 animate-fadeIn">
+                  {item.subItems.map((sub, idx) => {
+                    const isSubActive = isActive && (activeSubTab === sub.id || (!activeSubTab && idx === 0));
+                    return (
+                      <button
+                        key={sub.id}
+                        onClick={() => navigateTo(item.id, sub.id)}
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all flex items-center gap-1.5 ${
+                          isSubActive
+                            ? 'bg-blue-50 text-blue-700 font-bold'
+                            : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+                        }`}
+                      >
+                        <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                          isSubActive ? 'bg-blue-600' : 'bg-slate-300'
+                        }`} />
+                        <span className="truncate">{sub.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               )}
-
-              {item.highlight && !isActive && (
-                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-              )}
-            </button>
+            </div>
           );
         })}
       </nav>
