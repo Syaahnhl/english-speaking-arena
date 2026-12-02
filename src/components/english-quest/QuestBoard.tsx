@@ -169,9 +169,9 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
   }).join(' ');
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-2.5">
       {/* Turn & Dice Control Console */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 shadow-lg border border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="space-y-1.5 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold">
             <span
@@ -216,11 +216,12 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
         </div>
       </div>
 
-      {/* Illustrated Treasure & Ular Tangga Adventure Map (Square Aspect Tiles) */}
-      <div className="w-full overflow-x-auto pb-2">
+      {/* Illustrated Treasure & Ular Tangga Adventure Map (Square Aspect Tiles, Viewport Fit) */}
+      <div className="w-full">
         <div
-          className="relative w-full max-w-[920px] xl:max-w-full mx-auto min-w-[320px] sm:min-w-[480px] rounded-3xl border-[6px] border-amber-900/90 shadow-2xl p-2.5 sm:p-4 lg:p-5 overflow-hidden select-none"
+          className="relative w-full mx-auto rounded-3xl border-[5px] border-amber-900/90 shadow-2xl p-2 sm:p-3 overflow-hidden select-none"
           style={{
+            maxWidth: 'min(100%, max(320px, calc((100dvh - 250px) * 1.2)))',
             background: 'radial-gradient(circle at 20% 20%, #FEF3C7 0%, #FDE68A 35%, #D9F99D 75%, #BAE6FD 100%)'
           }}
         >
@@ -267,7 +268,7 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
             </svg>
 
             {/* 6x5 Adventure Map Nodes */}
-            <div className="relative z-10 grid grid-cols-6 grid-rows-5 gap-1.5 sm:gap-2.5 lg:gap-3">
+            <div className="relative z-10 grid grid-cols-6 grid-rows-5 gap-1.5 sm:gap-2">
               {QUEST_BOARD_TILES.map((tile) => {
                 const pos = getSnakeLadderGridPos(tile.index);
                 const theme = QUEST_TILE_THEMES[tile.type];

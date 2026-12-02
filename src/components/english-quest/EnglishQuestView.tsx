@@ -553,12 +553,12 @@ export const EnglishQuestView: React.FC = () => {
   return (
     <div
       ref={questContainerRef}
-      className={`space-y-5 animate-fadeIn ${
-        isFullscreen ? 'bg-slate-50 p-4 sm:p-6 overflow-y-auto h-screen w-screen' : ''
+      className={`space-y-3 animate-fadeIn ${
+        isFullscreen ? 'bg-slate-50 p-3 sm:p-4 overflow-y-auto h-screen w-screen' : ''
       }`}
     >
       {/* Top Game Control Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-slate-200 px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-3">
           <button
             onClick={() => {
