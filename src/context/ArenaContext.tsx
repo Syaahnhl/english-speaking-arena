@@ -30,6 +30,8 @@ interface ArenaContextType {
   activeSubTab: string | null;
   setActiveSubTab: (subTab: string | null) => void;
   navigateTo: (tab: string, subTab?: string | null) => void;
+  goBack: () => void;
+  previousTabLabel: string;
   setLevel: (level: ProficiencyLevel) => void;
   setRole: (role: UserRole) => void;
   toggleSound: () => void;
@@ -76,13 +78,53 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [dailyChallenges, setDailyChallenges] = useState<DailyChallenge[]>(storageService.getDailyChallenges());
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(true);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [activeTab, setActiveTabState] = useState<string>('dashboard');
   const [activeSubTab, setActiveSubTab] = useState<string | null>(null);
+  const [tabHistory, setTabHistory] = useState<{ tab: string; subTab: string | null }[]>([]);
+
+  const TAB_LABELS: Record<string, string> = {
+    dashboard: 'Dasbor Pengajar',
+    cards: 'Bank Speaking Cards',
+    cart: 'Rangkaian Sesi',
+    reading: 'Reading Section',
+    roleplay: 'Roleplay Misi Bahasa',
+    arena: 'Arena & Turnamen',
+    interactive: 'Studio Games Interaktif',
+    'spin-wheel': 'Spin Wheel Undian',
+    quest: 'English Quest',
+    teacher: 'Roster & Nilai Murid',
+    progress: 'Profil Guru & Kelas'
+  };
+
+  const setActiveTab = (tab: string) => {
+    if (tab !== activeTab) {
+      setTabHistory(prev => [...prev.slice(-9), { tab: activeTab, subTab: activeSubTab }]);
+    }
+    setActiveTabState(tab);
+  };
 
   const navigateTo = (tab: string, subTab: string | null = null) => {
-    setActiveTab(tab);
+    if (tab !== activeTab) {
+      setTabHistory(prev => [...prev.slice(-9), { tab: activeTab, subTab: activeSubTab }]);
+    }
+    setActiveTabState(tab);
     setActiveSubTab(subTab);
   };
+
+  const goBack = () => {
+    if (tabHistory.length > 0) {
+      const last = tabHistory[tabHistory.length - 1];
+      setTabHistory(prev => prev.slice(0, -1));
+      setActiveTabState(last.tab);
+      setActiveSubTab(last.subTab);
+    } else {
+      setActiveTabState('dashboard');
+      setActiveSubTab(null);
+    }
+  };
+
+  const previousTab = tabHistory.length > 0 ? tabHistory[tabHistory.length - 1].tab : 'dashboard';
+  const previousTabLabel = TAB_LABELS[previousTab] || 'Dasbor Pengajar';
 
   const refreshState = () => {
     const updatedTeachers = storageService.getTeachers();
@@ -405,6 +447,8 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         activeSubTab,
         setActiveSubTab,
         navigateTo,
+        goBack,
+        previousTabLabel,
         setLevel,
         setRole,
         toggleSound,
