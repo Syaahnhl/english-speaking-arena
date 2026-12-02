@@ -76,7 +76,7 @@ export const QuestSetupScreen: React.FC<QuestSetupScreenProps> = ({
       studentId: cfg.studentId,
       avatar: cfg.avatar,
       color: cfg.color,
-      position: 0,
+      position: 1,
       score: 0,
       xp: 0,
       coins: 50,
@@ -85,6 +85,7 @@ export const QuestSetupScreen: React.FC<QuestSetupScreenProps> = ({
       streak: 0,
       bestStreak: 0,
       skipNextTurn: false,
+      lockedOnTile: false,
       doubleXpTurns: 0,
       freeRetry: false,
       categoryStats: createEmptyCategoryStats()
@@ -127,7 +128,7 @@ export const QuestSetupScreen: React.FC<QuestSetupScreenProps> = ({
               Roll the Dice. Explore. Learn. Master English!
             </p>
             <p className="text-slate-300 text-xs leading-relaxed">
-              Permainan papan interaktif bergaya Monopoly! Lempar dadu, gerakkan pion, tarik kartu tantangan 7 skill Bahasa Inggris (Speaking, Reading, Listening, Writing, Grammar, Vocabulary, Mixed), dan menangkan hadiah XP & Koin!
+              Permainan papan Ular Tangga (1–30) berbahasa Inggris! Lempar dadu, pilih 1 dari 4 kartu berwarna, jawab tantangannya untuk mendapat dadu lempar lagi—atau bertahan di kotak jika salah sampai giliran berikutnya!
             </p>
           </div>
 

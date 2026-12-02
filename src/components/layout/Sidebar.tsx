@@ -82,7 +82,7 @@ export const Sidebar: React.FC = () => {
     { 
       id: 'quest', 
       label: 'English Quest', 
-      sublabel: 'Board Game Monopoly',
+      sublabel: 'Ular Tangga 1–30',
       icon: Dices,
       badge: 'GAME'
     },

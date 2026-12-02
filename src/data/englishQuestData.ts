@@ -144,47 +144,38 @@ export const QUEST_TILE_THEMES: Record<QuestTileType, QuestCategoryTheme> = {
   }
 };
 
-// 36 Tiles arranged around a 10x10 Monopoly perimeter
+// 30 Tiles arranged in a Snakes & Ladders (Ular Tangga) path from 1 to 30
 export const QUEST_BOARD_TILES: QuestTile[] = [
-  { index: 0, label: 'START', shortLabel: 'START', type: 'start', isSpecial: true, description: 'Collect +100 Bonus XP every time you pass or land on START!' },
-  { index: 1, label: 'Grammar Gate', shortLabel: 'Grammar', type: 'grammar', isSpecial: false, description: 'Master tenses, prepositions, and sentence accuracy.' },
-  { index: 2, label: 'Vocab Valley', shortLabel: 'Vocab', type: 'vocabulary', isSpecial: false, description: 'Unlock synonyms, idioms, and context clues.' },
-  { index: 3, label: 'CHANCE', shortLabel: 'Chance', type: 'chance', isSpecial: true, description: 'Draw a random Chance event card!' },
+  { index: 1, label: 'START', shortLabel: 'START', type: 'start', isSpecial: true, description: 'Titik awal petualangan Ular Tangga! Lempar dadu untuk melangkah.' },
+  { index: 2, label: 'Grammar Gate', shortLabel: 'Grammar', type: 'grammar', isSpecial: false, description: 'Master tenses, prepositions, and sentence accuracy.' },
+  { index: 3, label: 'Vocab Valley', shortLabel: 'Vocab', type: 'vocabulary', isSpecial: false, description: 'Unlock synonyms, idioms, and context clues.', ladderTo: 11 },
   { index: 4, label: 'Speaking Stage', shortLabel: 'Speak', type: 'speaking', isSpecial: false, description: 'Express ideas aloud and build fluency.' },
   { index: 5, label: 'Reading Ridge', shortLabel: 'Read', type: 'reading', isSpecial: false, description: 'Analyze passages and spot main ideas.' },
   { index: 6, label: 'Listening Lagoon', shortLabel: 'Listen', type: 'listening', isSpecial: false, description: 'Listen carefully to spoken audio prompts.' },
   { index: 7, label: 'Writing Workshop', shortLabel: 'Write', type: 'writing', isSpecial: false, description: 'Construct clear and accurate English sentences.' },
-  { index: 8, label: 'Grammar Plaza', shortLabel: 'Grammar', type: 'grammar', isSpecial: false, description: 'Tackle subject-verb agreement and modals.' },
-  { index: 9, label: 'REST ZONE', shortLabel: 'Rest', type: 'rest', isSpecial: true, description: 'Take a breather! Skip the question and recharge.' },
-
-  { index: 10, label: 'Vocabulary Vault', shortLabel: 'Vocab', type: 'vocabulary', isSpecial: false, description: 'Explore phrasal verbs and precise word choices.' },
-  { index: 11, label: 'Speaking Studio', shortLabel: 'Speak', type: 'speaking', isSpecial: false, description: 'Describe scenes or answer open-ended prompts.' },
-  { index: 12, label: 'BONUS', shortLabel: 'Bonus', type: 'bonus', isSpecial: true, description: 'Instant +120 XP & +40 Coins reward!' },
+  { index: 8, label: 'CHANCE', shortLabel: 'Chance', type: 'chance', isSpecial: true, description: 'Draw a random Chance event card!' },
+  { index: 9, label: 'Grammar Plaza', shortLabel: 'Grammar', type: 'grammar', isSpecial: false, description: 'Tackle subject-verb agreement and modals.' },
+  { index: 10, label: 'Speaking Studio', shortLabel: 'Speak', type: 'speaking', isSpecial: false, description: 'Describe scenes or answer open-ended prompts.', ladderTo: 17 },
+  { index: 11, label: 'Vocabulary Vault', shortLabel: 'Vocab', type: 'vocabulary', isSpecial: false, description: 'Explore phrasal verbs and precise word choices.' },
+  { index: 12, label: 'Reading Express', shortLabel: 'Read', type: 'reading', isSpecial: false, description: 'Interpret short stories and details.' },
   { index: 13, label: 'Listening Lab', shortLabel: 'Listen', type: 'listening', isSpecial: false, description: 'Identify speaker intentions and spoken details.' },
-  { index: 14, label: 'Reading Express', shortLabel: 'Read', type: 'reading', isSpecial: false, description: 'Interpret short stories and details.' },
-  { index: 15, label: 'Mixed Arena', shortLabel: 'Mixed', type: 'mixed', isSpecial: false, description: 'Surprise multi-skill English challenge!' },
+  { index: 14, label: 'Mixed Arena', shortLabel: 'Mixed', type: 'mixed', isSpecial: false, description: 'Surprise multi-skill English challenge!', snakeTo: 6 },
+  { index: 15, label: 'BONUS', shortLabel: 'Bonus', type: 'bonus', isSpecial: true, description: 'Instant +120 XP & +40 Coins reward!' },
   { index: 16, label: 'Writing Corner', shortLabel: 'Write', type: 'writing', isSpecial: false, description: 'Fix sentence structures and write short messages.' },
   { index: 17, label: 'Grammar Tower', shortLabel: 'Grammar', type: 'grammar', isSpecial: false, description: 'Conquer conditionals and passive voice.' },
-  { index: 18, label: 'CHANCE', shortLabel: 'Chance', type: 'chance', isSpecial: true, description: 'Draw a random Chance event card!' },
-
-  { index: 19, label: 'Speaking Spotlight', shortLabel: 'Speak', type: 'speaking', isSpecial: false, description: 'Share opinions or tell a quick story.' },
-  { index: 20, label: 'Vocab Market', shortLabel: 'Vocab', type: 'vocabulary', isSpecial: false, description: 'Match definitions, antonyms, and idioms.' },
-  { index: 21, label: 'MYSTERY', shortLabel: 'Mystery', type: 'mystery', isSpecial: true, description: 'Trigger a Mystery Box effect: Double XP, Bonus Move, or Risk!' },
-  { index: 22, label: 'Reading Harbor', shortLabel: 'Read', type: 'reading', isSpecial: false, description: 'Find main ideas and infer meaning from context.' },
-  { index: 23, label: 'Listening Lounge', shortLabel: 'Listen', type: 'listening', isSpecial: false, description: 'Dictation and spoken comprehension.' },
-  { index: 24, label: 'Writing Bridge', shortLabel: 'Write', type: 'writing', isSpecial: false, description: 'Rearrange words and craft paragraphs.' },
-  { index: 25, label: 'Mixed Summit', shortLabel: 'Mixed', type: 'mixed', isSpecial: false, description: 'Combined skill challenge with extra XP!' },
-  { index: 26, label: 'Grammar Mastery', shortLabel: 'Grammar', type: 'grammar', isSpecial: false, description: 'Spot errors and refine grammar accuracy.' },
-  { index: 27, label: 'CHALLENGE', shortLabel: 'Challenge', type: 'challenge', isSpecial: true, description: 'High-stakes question! Win +200 XP if correct!' },
-
-  { index: 28, label: 'Vocab Peak', shortLabel: 'Vocab', type: 'vocabulary', isSpecial: false, description: 'Context vocabulary and collocations.' },
-  { index: 29, label: 'Speaking Arena', shortLabel: 'Speak', type: 'speaking', isSpecial: false, description: 'Situational dialogue and pronunciation.' },
-  { index: 30, label: 'BONUS', shortLabel: 'Bonus', type: 'bonus', isSpecial: true, description: 'Instant +120 XP & +40 Coins reward!' },
-  { index: 31, label: 'Reading Peak', shortLabel: 'Read', type: 'reading', isSpecial: false, description: 'Critical reading and comprehension.' },
-  { index: 32, label: 'Listening Studio', shortLabel: 'Listen', type: 'listening', isSpecial: false, description: 'Audio announcements and conversations.' },
-  { index: 33, label: 'MYSTERY', shortLabel: 'Mystery', type: 'mystery', isSpecial: true, description: 'Trigger a Mystery Box effect!' },
-  { index: 34, label: 'Writing Studio', shortLabel: 'Write', type: 'writing', isSpecial: false, description: 'Expressive descriptive writing.' },
-  { index: 35, label: 'Mixed Finale', shortLabel: 'Mixed', type: 'mixed', isSpecial: false, description: 'Final stretch multi-skill English challenge!' }
+  { index: 18, label: 'Speaking Spotlight', shortLabel: 'Speak', type: 'speaking', isSpecial: false, description: 'Share opinions or tell a quick story.' },
+  { index: 19, label: 'Vocab Market', shortLabel: 'Vocab', type: 'vocabulary', isSpecial: false, description: 'Match definitions, antonyms, and idioms.', ladderTo: 26 },
+  { index: 20, label: 'Reading Harbor', shortLabel: 'Read', type: 'reading', isSpecial: false, description: 'Find main ideas and infer meaning from context.' },
+  { index: 21, label: 'MYSTERY', shortLabel: 'Mystery', type: 'mystery', isSpecial: true, description: 'Trigger a Mystery Box effect!' },
+  { index: 22, label: 'Listening Lounge', shortLabel: 'Listen', type: 'listening', isSpecial: false, description: 'Dictation and spoken comprehension.', snakeTo: 13 },
+  { index: 23, label: 'Writing Bridge', shortLabel: 'Write', type: 'writing', isSpecial: false, description: 'Rearrange words and craft paragraphs.' },
+  { index: 24, label: 'Mixed Summit', shortLabel: 'Mixed', type: 'mixed', isSpecial: false, description: 'Combined skill challenge with extra XP!' },
+  { index: 25, label: 'Grammar Mastery', shortLabel: 'Grammar', type: 'grammar', isSpecial: false, description: 'Spot errors and refine grammar accuracy.' },
+  { index: 26, label: 'Vocab Peak', shortLabel: 'Vocab', type: 'vocabulary', isSpecial: false, description: 'Context vocabulary and collocations.' },
+  { index: 27, label: 'Speaking Arena', shortLabel: 'Speak', type: 'speaking', isSpecial: false, description: 'Situational dialogue and pronunciation.' },
+  { index: 28, label: 'Reading Peak', shortLabel: 'Read', type: 'reading', isSpecial: false, description: 'Critical reading and comprehension.', snakeTo: 20 },
+  { index: 29, label: 'Writing Studio', shortLabel: 'Write', type: 'writing', isSpecial: false, description: 'Expressive descriptive writing.' },
+  { index: 30, label: 'FINISH', shortLabel: 'FINISH', type: 'challenge', isSpecial: true, description: 'Garis Akhir (30)! Taklukkan tantangan terakhir untuk menang!' }
 ];
 
 export interface QuestSpecialEvent {

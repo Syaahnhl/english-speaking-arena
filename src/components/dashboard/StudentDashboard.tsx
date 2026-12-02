@@ -422,7 +422,7 @@ export const StudentDashboard: React.FC = () => {
                 English Quest (Board Game)
               </h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Permainan papan Monopoly Bahasa Inggris! Lempar dadu, taklukkan 7 kategori skill, dan raih hadiah XP bersama kelas.
+                Permainan papan Ular Tangga Bahasa Inggris (1–30)! Lempar dadu, pilih 1 dari 4 kartu skill, dan raih hadiah XP bersama kelas.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-600">

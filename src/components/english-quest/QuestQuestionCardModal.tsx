@@ -546,12 +546,12 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
                   {isCorrect ? (
                     <>
                       <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                      <span className="text-emerald-900">Jawaban Tepat!</span>
+                      <span className="text-emerald-900">Jawaban Tepat! Dapat Dadu Lempar Lagi!</span>
                     </>
                   ) : (
                     <>
                       <XCircle className="w-5 h-5 text-rose-600" />
-                      <span className="text-rose-900">Kurang Tepat!</span>
+                      <span className="text-rose-900">Kurang Tepat! Tetap di Kotak Ini.</span>
                     </>
                   )}
                 </div>

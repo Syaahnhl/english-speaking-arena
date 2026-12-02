@@ -342,12 +342,14 @@ export interface QuestQuestion {
 }
 
 export interface QuestTile {
-  index: number;
+  index: number; // 1 to 30
   label: string;
   shortLabel: string;
   type: QuestTileType;
   isSpecial: boolean;
   description: string;
+  ladderTo?: number;
+  snakeTo?: number;
 }
 
 export interface QuestCategoryStat {
@@ -370,6 +372,7 @@ export interface QuestPlayer {
   streak: number;
   bestStreak: number;
   skipNextTurn: boolean;
+  lockedOnTile: boolean;
   doubleXpTurns: number;
   freeRetry: boolean;
   categoryStats: Record<QuestSkillCategory, QuestCategoryStat>;
