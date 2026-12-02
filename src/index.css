@@ -40,3 +40,26 @@
 .active-reading-token {
   animation: highlight-glow 1.5s ease-in-out infinite;
 }
+
+/* 3D Dice Tumbling Animation */
+@keyframes dice-tumble-3d {
+  0% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-22px) rotateX(180deg) rotateY(140deg) rotateZ(60deg) scale(1.16);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(360deg) rotateY(320deg) rotateZ(150deg) scale(1.12);
+  }
+  75% {
+    transform: translateY(-16px) rotateX(540deg) rotateY(480deg) rotateZ(240deg) scale(1.15);
+  }
+  100% {
+    transform: translateY(0) rotateX(720deg) rotateY(720deg) rotateZ(360deg) scale(1);
+  }
+}
+
+.animate-dice-3d {
+  animation: dice-tumble-3d 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}

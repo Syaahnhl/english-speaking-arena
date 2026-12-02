@@ -407,6 +407,7 @@ export interface QuestGameState {
   usedQuestionIds: string[];
   turnHistory: QuestTurnHistoryItem[];
   status: 'setup' | 'playing' | 'finished';
+  turnPhase?: 'question' | 'can-roll';
   startedAt: number;
   lastDiceRoll: number | null;
 }

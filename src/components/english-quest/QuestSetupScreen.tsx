@@ -104,6 +104,7 @@ export const QuestSetupScreen: React.FC<QuestSetupScreenProps> = ({
       usedQuestionIds: [],
       turnHistory: [],
       status: 'playing',
+      turnPhase: 'question',
       startedAt: Date.now(),
       lastDiceRoll: null
     };

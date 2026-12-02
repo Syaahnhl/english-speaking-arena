@@ -43,9 +43,8 @@ export const EnglishQuestView: React.FC = () => {
 
   const [isRolling, setIsRolling] = useState(false);
   const [isMoving, setIsMoving] = useState(false);
-  const [statusMessage, setStatusMessage] = useState('Klik ROLL DICE untuk memulai langkah Ular Tangga!');
+  const [statusMessage, setStatusMessage] = useState('Klik "Buka 4 Kartu Soal" untuk memulai giliran!');
 
-  // 4-Card Picker state before showing the question
   const [cardPickerState, setCardPickerState] = useState<{
     category: QuestSkillCategory;
     tileIndex: number;
@@ -110,8 +109,7 @@ export const EnglishQuestView: React.FC = () => {
   };
 
   const checkGameCompletion = (nextState: QuestGameState): boolean => {
-    // Reaching & clearing tile 30 always wins, or hitting optional limits
-    if (nextState.players.some(p => p.position >= 30 && !p.lockedOnTile && p.correctCount > 0)) {
+    if (nextState.players.some(p => p.position >= 30)) {
       return true;
     }
     if (nextState.completionRule === 'questions') {
@@ -149,7 +147,8 @@ export const EnglishQuestView: React.FC = () => {
       ...state,
       players: updatedPlayers,
       currentPlayerIndex: nextIdx,
-      currentRound: nextRound
+      currentRound: nextRound,
+      turnPhase: 'question'
     };
 
     if (checkGameCompletion(candidateState)) {
@@ -159,130 +158,31 @@ export const EnglishQuestView: React.FC = () => {
     }
 
     const nextPlayer = updatedPlayers[nextIdx];
-    if (nextPlayer.lockedOnTile) {
-      setStatusMessage(`${nextPlayer.name} masih tertahan di Kotak #${nextPlayer.position}. Jawab 1 kartu sampai benar untuk dapat dadu!`);
-    } else {
-      setStatusMessage(`Giliran ${nextPlayer.name}! Klik ROLL DICE.`);
-    }
+    setStatusMessage(
+      nextPlayer.lockedOnTile
+        ? `Giliran ${nextPlayer.name} (masih di Kotak #${nextPlayer.position})! Jawab soal sampai benar untuk mendapat dadu.`
+        : `Giliran ${nextPlayer.name} di Kotak #${nextPlayer.position}! Klik "Buka 4 Kartu Soal".`
+    );
     return candidateState;
   };
 
-  const openFourCardsForTile = (tile: QuestTile, isRetry = false) => {
+  const handleOpenQuestionCards = () => {
+    if (!gameState || isRolling || isMoving || activeQuestion || activeSpecialTile || cardPickerState) return;
+    if ((gameState.turnPhase || 'question') !== 'question') return;
+
+    const currentP = gameState.players[gameState.currentPlayerIndex];
+    const tile = QUEST_BOARD_TILES.find(t => t.index === currentP.position) || QUEST_BOARD_TILES[0];
     const isChallenge = tile.type === 'challenge' || tile.index === 30;
     const category: QuestSkillCategory = tile.isSpecial ? 'mixed' : (tile.type as QuestSkillCategory);
+
+    soundService.playPop();
     setCardPickerState({
       category,
       tileIndex: tile.index,
       tileLabel: tile.label,
       isChallenge,
-      isRetry
+      isRetry: currentP.lockedOnTile
     });
-  };
-
-  const handleTileLanding = (state: QuestGameState) => {
-    const pIdx = state.currentPlayerIndex;
-    const player = state.players[pIdx];
-    let tile = QUEST_BOARD_TILES.find(t => t.index === player.position) || QUEST_BOARD_TILES[0];
-
-    // Check Ladder or Snake on landing!
-    if (tile.ladderTo) {
-      const dest = tile.ladderTo;
-      soundService.playWinFanfare();
-      addToast({
-        type: 'success',
-        title: '🪜 Naik Tangga!',
-        message: `${player.name} naik tangga dari Kotak #${tile.index} ke Kotak #${dest}!`
-      });
-      const updatedPlayers = [...state.players];
-      updatedPlayers[pIdx] = { ...player, position: dest };
-      const nextState = { ...state, players: updatedPlayers };
-      setGameState(nextState);
-      tile = QUEST_BOARD_TILES.find(t => t.index === dest) || tile;
-    } else if (tile.snakeTo) {
-      const dest = tile.snakeTo;
-      soundService.playBuzzer();
-      addToast({
-        type: 'info',
-        title: '🐍 Kena Ular!',
-        message: `${player.name} turun ular dari Kotak #${tile.index} ke Kotak #${dest}!`
-      });
-      const updatedPlayers = [...state.players];
-      updatedPlayers[pIdx] = { ...player, position: dest };
-      const nextState = { ...state, players: updatedPlayers };
-      setGameState(nextState);
-      tile = QUEST_BOARD_TILES.find(t => t.index === dest) || tile;
-    }
-
-    if (!tile.isSpecial || tile.index === 30) {
-      setStatusMessage(`${player.name} mendarat di Kotak #${tile.index} (${tile.label})! Pilih 1 dari 4 kartu!`);
-      openFourCardsForTile(tile, false);
-      return;
-    }
-
-    if (tile.type === 'chance' || tile.type === 'mystery') {
-      const pool = tile.type === 'chance' ? QUEST_CHANCE_EVENTS : QUEST_MYSTERY_EVENTS;
-      const ev = pool[Math.floor(Math.random() * pool.length)];
-      soundService.playCardDraw();
-      setActiveSpecialTile({ tile, event: ev });
-      return;
-    }
-
-    // START / BONUS
-    soundService.playPop();
-    setActiveSpecialTile({ tile, event: null });
-  };
-
-  const handleRollDice = () => {
-    if (!gameState || isRolling || isMoving || activeQuestion || activeSpecialTile || cardPickerState) return;
-    const currentP = gameState.players[gameState.currentPlayerIndex];
-    if (currentP.lockedOnTile) {
-      const tile = QUEST_BOARD_TILES.find(t => t.index === currentP.position) || QUEST_BOARD_TILES[0];
-      openFourCardsForTile(tile, true);
-      return;
-    }
-
-    setIsRolling(true);
-    soundService.playDiceRoll();
-    const diceResult = Math.floor(Math.random() * 6) + 1;
-    setStatusMessage(`${currentP.name} melempar dadu...`);
-
-    setTimeout(() => {
-      setIsRolling(false);
-      setIsMoving(true);
-      setGameState(prev => (prev ? { ...prev, lastDiceRoll: diceResult } : null));
-      setStatusMessage(`Dadu keluar angka ${diceResult}! Pion bergerak...`);
-
-      let stepsMoved = 0;
-      if (moveTimerRef.current) clearInterval(moveTimerRef.current);
-
-      moveTimerRef.current = setInterval(() => {
-        stepsMoved += 1;
-        soundService.playTick();
-
-        setGameState(prev => {
-          if (!prev) return null;
-          const pIdx = prev.currentPlayerIndex;
-          const players = [...prev.players];
-          const curr = players[pIdx];
-          const nextPos = Math.min(30, curr.position + 1);
-
-          players[pIdx] = {
-            ...curr,
-            position: nextPos
-          };
-
-          const updated: QuestGameState = { ...prev, players };
-
-          if (stepsMoved >= diceResult || nextPos >= 30) {
-            clearInterval(moveTimerRef.current);
-            setIsMoving(false);
-            setTimeout(() => handleTileLanding(updated), 220);
-          }
-
-          return updated;
-        });
-      }, 190);
-    }, 600);
   };
 
   const handleCardPicked = () => {
@@ -329,7 +229,6 @@ export const EnglishQuestView: React.FC = () => {
         incorrectCount: curr.incorrectCount + (result.isCorrect ? 0 : 1),
         streak: nextStreak,
         bestStreak: Math.max(curr.bestStreak, nextStreak),
-        // CORE RULE: Correct = unlocked & roll again! Wrong = locked on tile & wait next turn!
         lockedOnTile: !result.isCorrect,
         doubleXpTurns: Math.max(0, curr.doubleXpTurns - 1),
         freeRetry: result.usedFreeRetry ? false : curr.freeRetry,
@@ -348,7 +247,7 @@ export const EnglishQuestView: React.FC = () => {
         playerId: curr.id,
         playerName: curr.name,
         playerColor: curr.color,
-        dice: prev.lastDiceRoll || 0,
+        dice: 0,
         tileLabel,
         tileType: question.category,
         questionId: question.id,
@@ -366,25 +265,140 @@ export const EnglishQuestView: React.FC = () => {
         turnHistory: [historyItem, ...prev.turnHistory]
       };
 
-      // Check immediate win (e.g. reached tile 30 and answered right, or reached target score/questions)
-      if (checkGameCompletion(nextState)) {
-        soundService.playWinFanfare();
-        celebrateReward();
-        return { ...nextState, status: 'finished' };
-      }
-
       if (result.isCorrect) {
-        // Reward: Same player keeps turn and gets the dice to roll again!
-        soundService.playWinFanfare();
-        setStatusMessage(`Hebat ${curr.name}! Jawaban benar (+${result.xpEarned} XP). Kamu dapat DADU untuk lempar lagi!`);
-        return nextState;
+        // Player answered correctly -> now gets 1x Dice Roll!
+        soundService.playSuccess();
+        setStatusMessage(`Benar ${curr.name}! (+${result.xpEarned} XP) Sekarang klik LEMPAR DADU 1x!`);
+        return { ...nextState, turnPhase: 'can-roll' };
       }
 
-      // Wrong answer: Stay on current tile & pass turn to next player!
+      // Wrong answer -> Stay put on current tile & pass turn immediately!
       return advanceTurn(nextState);
     });
 
     setActiveQuestion(null);
+  };
+
+  const finishMovementAndAdvanceTurn = (stateAfterMove: QuestGameState, diceRoll: number) => {
+    const pIdx = stateAfterMove.currentPlayerIndex;
+    const player = stateAfterMove.players[pIdx];
+    const landedTile = QUEST_BOARD_TILES.find(t => t.index === player.position) || QUEST_BOARD_TILES[0];
+
+    let finalPos = player.position;
+    let moveNote = `Maju ${diceRoll} langkah ke Kotak #${landedTile.index} (${landedTile.label}).`;
+
+    // Check Ladder or Snake on landing!
+    if (landedTile.ladderTo) {
+      finalPos = landedTile.ladderTo;
+      soundService.playWinFanfare();
+      addToast({
+        type: 'success',
+        title: '🪜 Naik Tangga!',
+        message: `${player.name} naik tangga dari Kotak #${landedTile.index} ke Kotak #${finalPos}!`
+      });
+      moveNote = `Dadu ${diceRoll} → Mendarat di #${landedTile.index}, naik tangga ke Kotak #${finalPos}!`;
+    } else if (landedTile.snakeTo) {
+      finalPos = landedTile.snakeTo;
+      soundService.playBuzzer();
+      addToast({
+        type: 'info',
+        title: '🐍 Kena Ular!',
+        message: `${player.name} turun ular dari Kotak #${landedTile.index} ke Kotak #${finalPos}!`
+      });
+      moveNote = `Dadu ${diceRoll} → Mendarat di #${landedTile.index}, turun ular ke Kotak #${finalPos}!`;
+    }
+
+    const updatedPlayers = [...stateAfterMove.players];
+    updatedPlayers[pIdx] = { ...player, position: finalPos };
+
+    // Special instant tile effects (CHANCE / BONUS / MYSTERY) when landed on after rolling
+    const destTile = QUEST_BOARD_TILES.find(t => t.index === finalPos) || landedTile;
+    if (destTile.type === 'chance' || destTile.type === 'mystery') {
+      const pool = destTile.type === 'chance' ? QUEST_CHANCE_EVENTS : QUEST_MYSTERY_EVENTS;
+      const ev = pool[Math.floor(Math.random() * pool.length)];
+      soundService.playCardDraw();
+      setGameState({ ...stateAfterMove, players: updatedPlayers });
+      setActiveSpecialTile({ tile: destTile, event: ev });
+      return;
+    }
+
+    if (destTile.type === 'bonus') {
+      soundService.playPop();
+      setGameState({ ...stateAfterMove, players: updatedPlayers });
+      setActiveSpecialTile({ tile: destTile, event: null });
+      return;
+    }
+
+    const historyEntry = {
+      id: `qth-move-${Date.now()}`,
+      round: stateAfterMove.currentRound,
+      playerId: player.id,
+      playerName: player.name,
+      playerColor: player.color,
+      dice: diceRoll,
+      tileLabel: destTile.label,
+      tileType: destTile.type,
+      xpEarned: 0,
+      summary: moveNote
+    };
+
+    const nextState: QuestGameState = {
+      ...stateAfterMove,
+      players: updatedPlayers,
+      turnHistory: [historyEntry, ...stateAfterMove.turnHistory]
+    };
+
+    // After 1x dice roll -> pass turn to next player (or finish if reached #30)
+    setGameState(advanceTurn(nextState));
+  };
+
+  const handleRollDice = () => {
+    if (!gameState || isRolling || isMoving || activeQuestion || activeSpecialTile || cardPickerState) return;
+    if ((gameState.turnPhase || 'question') !== 'can-roll') return;
+
+    const currentP = gameState.players[gameState.currentPlayerIndex];
+    setIsRolling(true);
+    soundService.playDiceRoll();
+    const diceResult = Math.floor(Math.random() * 6) + 1;
+    setStatusMessage(`${currentP.name} melempar dadu 3D...`);
+
+    setTimeout(() => {
+      setIsRolling(false);
+      setIsMoving(true);
+      setGameState(prev => (prev ? { ...prev, lastDiceRoll: diceResult } : null));
+      setStatusMessage(`Dadu keluar angka ${diceResult}! ${currentP.name} melangkah...`);
+
+      let stepsMoved = 0;
+      if (moveTimerRef.current) clearInterval(moveTimerRef.current);
+
+      moveTimerRef.current = setInterval(() => {
+        stepsMoved += 1;
+        soundService.playTick();
+
+        setGameState(prev => {
+          if (!prev) return null;
+          const pIdx = prev.currentPlayerIndex;
+          const players = [...prev.players];
+          const curr = players[pIdx];
+          const nextPos = Math.min(30, curr.position + 1);
+
+          players[pIdx] = {
+            ...curr,
+            position: nextPos
+          };
+
+          const updated: QuestGameState = { ...prev, players };
+
+          if (stepsMoved >= diceResult || nextPos >= 30) {
+            clearInterval(moveTimerRef.current);
+            setIsMoving(false);
+            setTimeout(() => finishMovementAndAdvanceTurn(updated, diceResult), 260);
+          }
+
+          return updated;
+        });
+      }, 200);
+    }, 750);
   };
 
   const handleSpecialTileContinue = () => {
@@ -395,16 +409,11 @@ export const EnglishQuestView: React.FC = () => {
       if (!prev) return null;
       const pIdx = prev.currentPlayerIndex;
       const players = [...prev.players];
-      let curr = { ...players[pIdx], lockedOnTile: false };
+      let curr = { ...players[pIdx] };
       let summary = tile.description;
       let xpEarned = 0;
 
-      if (tile.type === 'start') {
-        xpEarned = 50;
-        curr.xp += 50;
-        curr.score += 50;
-        summary = 'Di kotak START! +50 XP.';
-      } else if (tile.type === 'bonus') {
+      if (tile.type === 'bonus') {
         xpEarned = 120;
         curr.xp += 120;
         curr.score += 120;
@@ -463,17 +472,18 @@ export const EnglishQuestView: React.FC = () => {
       <QuestSetupScreen
         savedGame={savedGame}
         onStartNewGame={(newState) => {
-          setGameState(newState);
-          setStatusMessage(`Giliran ${newState.players[0].name}! Klik ROLL DICE untuk melangkah dari Kotak #1.`);
+          setGameState({ ...newState, turnPhase: 'question' });
+          setStatusMessage(`Giliran ${newState.players[0].name} di START (#1)! Klik "Buka 4 Kartu Soal" untuk mulai.`);
         }}
         onResumeGame={() => {
           if (savedGame) {
             setGameState(savedGame);
             const p = savedGame.players[savedGame.currentPlayerIndex];
+            const phase = savedGame.turnPhase || 'question';
             setStatusMessage(
-              p?.lockedOnTile
-                ? `${p.name} masih di Kotak #${p.position}. Buka 4 kartu untuk menjawab sampai benar!`
-                : `Permainan dilanjutkan! Giliran ${p?.name}.`
+              phase === 'can-roll'
+                ? `${p?.name} sudah menjawab benar! Klik LEMPAR DADU 1x.`
+                : `Giliran ${p?.name} di Kotak #${p?.position}. Klik "Buka 4 Kartu Soal"!`
             );
           }
         }}
@@ -502,6 +512,7 @@ export const EnglishQuestView: React.FC = () => {
   }
 
   const currentPlayer = gameState.players[gameState.currentPlayerIndex];
+  const turnPhase = gameState.turnPhase || 'question';
 
   return (
     <div className="space-y-5 animate-fadeIn">
@@ -558,9 +569,9 @@ export const EnglishQuestView: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Layout: Players + Ular Tangga Board + History */}
+      {/* Main Layout */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        {/* LEFT: Players Scoreboard & Category Legend */}
+        {/* LEFT: Players Scoreboard & Legend */}
         <div className="xl:col-span-3 space-y-4">
           <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-soft space-y-3">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
@@ -592,7 +603,7 @@ export const EnglishQuestView: React.FC = () => {
                             {p.name} {isTurn && <span className="text-blue-600">(Giliran)</span>}
                           </div>
                           <div className="text-[10px] text-slate-500">
-                            Kotak #{p.position}/30 {p.lockedOnTile ? '• 🔒 Tertahan' : ''}
+                            Kotak #{p.position}/30 {p.lockedOnTile ? '• 🔒 Diam' : ''}
                           </div>
                         </div>
                       </div>
@@ -639,15 +650,13 @@ export const EnglishQuestView: React.FC = () => {
           <QuestBoard
             players={gameState.players}
             currentPlayerIndex={gameState.currentPlayerIndex}
+            turnPhase={turnPhase}
             lastDiceRoll={gameState.lastDiceRoll}
             isRolling={isRolling}
             isMoving={isMoving}
             statusMessage={statusMessage}
             onRollDice={handleRollDice}
-            onOpenLockedTileCards={() => {
-              const tile = QUEST_BOARD_TILES.find(t => t.index === currentPlayer.position) || QUEST_BOARD_TILES[0];
-              openFourCardsForTile(tile, true);
-            }}
+            onOpenQuestionCards={handleOpenQuestionCards}
           />
         </div>
 
@@ -660,14 +669,14 @@ export const EnglishQuestView: React.FC = () => {
 
           {gameState.turnHistory.length === 0 ? (
             <div className="p-6 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs text-slate-400">
-              Belum ada aktivitas. Lempar dadu untuk memulai!
+              Belum ada aktivitas. Jawab kartu pertama untuk melangkah!
             </div>
           ) : (
             <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
               {gameState.turnHistory.slice(0, 20).map(item => (
                 <div key={item.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1">
                   <div className="flex items-center justify-between font-bold">
-                    <span className="text-slate-800">{item.playerName} (🎲 {item.dice})</span>
+                    <span className="text-slate-800">{item.playerName} {item.dice > 0 ? `(🎲 ${item.dice})` : ''}</span>
                     {item.xpEarned > 0 && (
                       <span className="text-emerald-600 font-mono">+{item.xpEarned} XP</span>
                     )}
@@ -681,7 +690,7 @@ export const EnglishQuestView: React.FC = () => {
         </div>
       </div>
 
-      {/* 4-Card Picker Modal (before Question) */}
+      {/* 4-Card Picker Modal */}
       {cardPickerState && currentPlayer && (
         <QuestCardPickerModal
           category={cardPickerState.category}

@@ -99,7 +99,7 @@ export const QuestCardPickerModal: React.FC<QuestCardPickerModalProps> = ({
           </div>
 
           <p className="text-center text-xs text-slate-500">
-            Jawab dengan benar untuk mendapatkan <strong>Dadu Lempar Lagi</strong>! Jika salah, pion tetap di kotak #{tileIndex} sampai giliran berikutnya.
+            Jawab dengan benar untuk mendapat kesempatan <strong>Lempar Dadu 1x</strong>! Jika salah, pion diam di kotak #{tileIndex} sampai giliran berikutnya.
           </p>
         </div>
       </div>

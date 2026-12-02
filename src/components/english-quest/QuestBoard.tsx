@@ -15,19 +15,19 @@ import {
   Gift,
   Trophy,
   Shuffle,
-  Lock,
   ArrowRight
 } from 'lucide-react';
 
 interface QuestBoardProps {
   players: QuestPlayer[];
   currentPlayerIndex: number;
+  turnPhase: 'question' | 'can-roll';
   lastDiceRoll: number | null;
   isRolling: boolean;
   isMoving: boolean;
   statusMessage: string;
   onRollDice: () => void;
-  onOpenLockedTileCards: () => void;
+  onOpenQuestionCards: () => void;
 }
 
 // 5 rows x 6 cols Ular Tangga zig-zag from Tile 1 (bottom-left) to Tile 30 (top-right)
@@ -61,15 +61,15 @@ const TileIcon: React.FC<{ type: QuestTile['type']; className?: string }> = ({ t
 export const QuestBoard: React.FC<QuestBoardProps> = ({
   players,
   currentPlayerIndex,
+  turnPhase,
   lastDiceRoll,
   isRolling,
   isMoving,
   statusMessage,
   onRollDice,
-  onOpenLockedTileCards
+  onOpenQuestionCards
 }) => {
   const currentPlayer = players[currentPlayerIndex] || players[0];
-  const isLockedOnCurrentTile = currentPlayer?.lockedOnTile;
 
   return (
     <div className="space-y-4">
@@ -92,14 +92,16 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
         </div>
 
         <div className="flex-shrink-0">
-          {isLockedOnCurrentTile ? (
+          {turnPhase === 'question' ? (
             <button
               type="button"
-              onClick={onOpenLockedTileCards}
-              className="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition-all animate-pulse"
+              disabled={isMoving || isRolling}
+              onClick={onOpenQuestionCards}
+              style={{ backgroundColor: currentPlayer?.color || '#2563EB' }}
+              className="flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-white font-black text-xs sm:text-sm shadow-lg hover:brightness-110 active:scale-95 transition-all ring-4 ring-white/20"
             >
-              <Lock className="w-4 h-4" />
-              <span>Buka 4 Kartu Kotak #{currentPlayer.position}</span>
+              <Sparkles className="w-4 h-4" />
+              <span>Buka 4 Kartu Soal (Kotak #{currentPlayer?.position})</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
