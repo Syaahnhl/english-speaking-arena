@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useArena } from '../../context/ArenaContext';
 import { LevelSelector } from './LevelSelector';
+import { speechService, SpeechAccent } from '../../services/speechService';
 import { 
   Volume2, 
   VolumeX, 
-  GraduationCap, 
-  UserCheck
+  GraduationCap
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -15,6 +15,14 @@ export const Navbar: React.FC = () => {
     toggleSound, 
     setActiveTab 
   } = useArena();
+
+  const [accent, setAccent] = useState<SpeechAccent>(() => speechService.getAccent());
+
+  useEffect(() => {
+    return speechService.subscribe(() => {
+      setAccent(speechService.getAccent());
+    });
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-slate-200/90 px-4 lg:px-6 py-2.5 transition-colors">
@@ -42,6 +50,37 @@ export const Navbar: React.FC = () => {
           {/* Level Switcher */}
           <div className="hidden sm:block">
             <LevelSelector />
+          </div>
+
+          {/* Voice Accent Switcher: US vs UK */}
+          <div
+            className="flex items-center p-0.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-bold"
+            title={`Suara Aktif: ${speechService.getActiveVoiceName()}`}
+          >
+            <button
+              type="button"
+              onClick={() => speechService.setAccent('US', true)}
+              className={`px-2.5 py-1 rounded-lg transition-all ${
+                accent === 'US'
+                  ? 'bg-blue-600 text-white shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+              title="Gunakan Suara English American (US)"
+            >
+              🇺🇸 US
+            </button>
+            <button
+              type="button"
+              onClick={() => speechService.setAccent('UK', true)}
+              className={`px-2.5 py-1 rounded-lg transition-all ${
+                accent === 'UK'
+                  ? 'bg-blue-600 text-white shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+              title="Gunakan Suara English British (UK)"
+            >
+              🇬🇧 UK
+            </button>
           </div>
 
           {/* Sound Toggle */}

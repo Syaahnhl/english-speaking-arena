@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { QuestQuestion, QuestPlayer } from '../../types';
 import { QUEST_TILE_THEMES } from '../../data/englishQuestData';
 import { soundService } from '../../services/soundService';
-import { speechService } from '../../services/speechService';
+import { speechService, SpeechAccent } from '../../services/speechService';
 import {
   Volume2,
   Clock,
@@ -42,6 +42,13 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
   const [isCorrect, setIsCorrect] = useState<boolean>(false);
   const [usedFreeRetry, setUsedFreeRetry] = useState<boolean>(false);
   const [shieldSavedMsg, setShieldSavedMsg] = useState<boolean>(false);
+  const [voiceAccent, setVoiceAccent] = useState<SpeechAccent>(() => speechService.getAccent());
+
+  useEffect(() => {
+    return speechService.subscribe(() => {
+      setVoiceAccent(speechService.getAccent());
+    });
+  }, []);
 
   // Inputs for all 10 question types
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -276,7 +283,34 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
               <div className="text-xs text-emerald-900 font-bold">
                 Dengarkan audio percakapan/pengumuman dengan saksama:
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center p-0.5 rounded-xl bg-white border border-emerald-200 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      speechService.setAccent('US', false);
+                      speechService.speak(question.audioText || '', 0.95);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg transition-all ${
+                      voiceAccent === 'US' ? 'bg-emerald-600 text-white' : 'text-emerald-800 hover:bg-emerald-50'
+                    }`}
+                  >
+                    🇺🇸 US
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      speechService.setAccent('UK', false);
+                      speechService.speak(question.audioText || '', 0.95);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg transition-all ${
+                      voiceAccent === 'UK' ? 'bg-emerald-600 text-white' : 'text-emerald-800 hover:bg-emerald-50'
+                    }`}
+                  >
+                    🇬🇧 UK
+                  </button>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => speechService.speak(question.audioText || '', 0.95)}
