@@ -86,50 +86,48 @@ export const QuestDice: React.FC<QuestDiceProps> = ({
           style={{
             transformStyle: 'preserve-3d',
             transform: isRolling ? undefined : cubeTransform,
-            transition: 'transform 0.65s cubic-bezier(0.22, 1.28, 0.36, 1)'
+            transition: isRolling ? 'none' : 'transform 0.55s cubic-bezier(0.22, 1.28, 0.36, 1)'
           }}
-          className={`relative w-14 h-14 sm:w-16 sm:h-16 ${
-            isRolling ? 'animate-dice-3d' : 'group-hover:scale-110 transition-transform duration-200'
-          }`}
+          className={`relative w-16 h-16 ${isRolling ? 'animate-dice-3d' : ''}`}
         >
           {/* Face 1 (Front) */}
           <div
-            style={{ transform: 'translateZ(28px)' }}
+            style={{ transform: 'translateZ(32px)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
             className="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-slate-100 border-2 border-slate-300 shadow-inner"
           >
             {renderFacePips(1)}
           </div>
           {/* Face 6 (Back) */}
           <div
-            style={{ transform: 'rotateY(180deg) translateZ(28px)' }}
+            style={{ transform: 'rotateY(180deg) translateZ(32px)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
             className="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-slate-100 border-2 border-slate-300 shadow-inner"
           >
             {renderFacePips(6)}
           </div>
           {/* Face 3 (Right) */}
           <div
-            style={{ transform: 'rotateY(90deg) translateZ(28px)' }}
+            style={{ transform: 'rotateY(90deg) translateZ(32px)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
             className="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-slate-100 border-2 border-slate-300 shadow-inner"
           >
             {renderFacePips(3)}
           </div>
           {/* Face 4 (Left) */}
           <div
-            style={{ transform: 'rotateY(-90deg) translateZ(28px)' }}
+            style={{ transform: 'rotateY(-90deg) translateZ(32px)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
             className="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-slate-100 border-2 border-slate-300 shadow-inner"
           >
             {renderFacePips(4)}
           </div>
           {/* Face 2 (Top) */}
           <div
-            style={{ transform: 'rotateX(90deg) translateZ(28px)' }}
+            style={{ transform: 'rotateX(90deg) translateZ(32px)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
             className="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-slate-100 border-2 border-slate-300 shadow-inner"
           >
             {renderFacePips(2)}
           </div>
           {/* Face 5 (Bottom) */}
           <div
-            style={{ transform: 'rotateX(-90deg) translateZ(28px)' }}
+            style={{ transform: 'rotateX(-90deg) translateZ(32px)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
             className="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-slate-100 border-2 border-slate-300 shadow-inner"
           >
             {renderFacePips(5)}

@@ -439,37 +439,39 @@ export const EnglishQuestView: React.FC = () => {
         setRolledNumber(null);
         setIsMoving(true);
 
+        const startPos = currentP.position;
+        const targetPos = Math.min(30, startPos + diceResult);
+        const totalSteps = Math.max(0, targetPos - startPos);
         let stepsMoved = 0;
+
         if (moveTimerRef.current) clearInterval(moveTimerRef.current);
 
         moveTimerRef.current = setInterval(() => {
           stepsMoved += 1;
           soundService.playTick();
+          const newPos = Math.min(30, startPos + stepsMoved);
 
           setGameState(prev => {
             if (!prev) return null;
             const pIdx = prev.currentPlayerIndex;
             const players = [...prev.players];
-            const curr = players[pIdx];
-            const nextPos = Math.min(30, curr.position + 1);
-
-            players[pIdx] = {
-              ...curr,
-              position: nextPos
-            };
-
-            const updated: QuestGameState = { ...prev, players };
-
-            if (stepsMoved >= diceResult || nextPos >= 30) {
-              clearInterval(moveTimerRef.current);
-              setIsMoving(false);
-              setTimeout(() => finishMovementAndAdvanceTurn(updated, diceResult), 260);
-            }
-
-            return updated;
+            players[pIdx] = { ...players[pIdx], position: newPos };
+            return { ...prev, players };
           });
+
+          if (stepsMoved >= totalSteps || newPos >= 30) {
+            clearInterval(moveTimerRef.current);
+            setIsMoving(false);
+            setTimeout(() => {
+              setGameState(latest => {
+                if (!latest) return null;
+                setTimeout(() => finishMovementAndAdvanceTurn(latest, diceResult), 0);
+                return latest;
+              });
+            }, 260);
+          }
         }, 200);
-      }, 750);
+      }, 1050);
     }, 750);
   };
 
