@@ -15,7 +15,9 @@ import {
   Disc,
   Dices,
   Sparkles,
-  Building2
+  Building2,
+  Grid2X2,
+  Wrench
 } from 'lucide-react';
 
 interface SubNavItem {
@@ -119,6 +121,24 @@ export const Sidebar: React.FC = () => {
       sublabel: 'Ular Tangga 1–30',
       icon: Dices,
       badge: 'GAME'
+    },
+    {
+      id: 'jeopardy',
+      label: 'Jeopardy! Quiz Show',
+      sublabel: 'Kuis Papan Poin Kelompok',
+      icon: Grid2X2,
+      badge: 'NEW'
+    },
+    {
+      id: 'classroom-toolkit',
+      label: 'Toolkit & Absensi Kelas',
+      sublabel: 'Kelompok, Absen & Soundboard',
+      icon: Wrench,
+      subItems: [
+        { id: 'teams', label: 'Acak Kelompok & Skor Tim' },
+        { id: 'attendance', label: 'Absensi Cepat Kelas' },
+        { id: 'sound-timer', label: 'Soundboard & Timer' }
+      ]
     },
     {
       id: 'ai-assistant',
