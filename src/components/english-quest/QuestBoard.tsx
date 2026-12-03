@@ -218,14 +218,14 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
         </div>
       </div>
 
-      {/* Illustrated Treasure & Ular Tangga Adventure Map (Square Aspect Tiles, Viewport Fit) */}
+      {/* Illustrated Treasure & Ular Tangga Adventure Map (Square Aspect Tiles) */}
       <div className="w-full">
         <div
           className="relative w-full mx-auto rounded-3xl border-[5px] border-amber-900/90 shadow-2xl p-2 sm:p-3 overflow-hidden select-none"
           style={{
             maxWidth: isFullscreen
-              ? 'min(100%, max(300px, calc((100dvh - 205px) * 1.15)))'
-              : 'min(100%, max(300px, calc((100dvh - 285px) * 1.15)))',
+              ? 'min(100%, max(600px, calc((100dvh - 180px) * 1.25)))'
+              : 'min(100%, max(560px, calc((100dvh - 235px) * 1.25)))',
             background: 'radial-gradient(circle at 20% 20%, #FEF3C7 0%, #FDE68A 35%, #D9F99D 75%, #BAE6FD 100%)'
           }}
         >
@@ -321,14 +321,14 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
                     </div>
 
                     {/* Player Pawns on this Landmark */}
-                    <div className="min-h-[22px] sm:min-h-[28px] flex flex-wrap items-center justify-center gap-1">
+                    <div className="min-h-[20px] sm:min-h-[24px] flex flex-wrap items-center justify-center gap-0.5 sm:gap-1">
                       {pawnsHere.map(p => {
                         const isTurn = p.id === currentPlayer?.id;
                         return (
                           <div
                             key={`${p.id}-${p.position}`}
                             style={{ backgroundColor: p.color }}
-                            className={`relative w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-full border-2 border-white shadow-lg flex items-center justify-center text-xs sm:text-sm lg:text-base transition-all duration-300 z-30 ${
+                            className={`relative w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 rounded-full border-2 border-white shadow-lg flex items-center justify-center text-xs sm:text-sm transition-all duration-300 z-30 ${
                               isTurn ? 'animate-pawn-hop ring-2 ring-slate-900 scale-110' : ''
                             }`}
                             title={`${p.name}${p.lockedOnTile ? ' (Menunggu menjawab benar)' : ''}`}
