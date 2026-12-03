@@ -68,7 +68,7 @@ export const Navbar: React.FC = () => {
               }`}
               title="Gunakan Suara English American (US)"
             >
-              🇺🇸 US
+              US
             </button>
             <button
               type="button"
@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
               }`}
               title="Gunakan Suara English British (UK)"
             >
-              🇬🇧 UK
+              UK
             </button>
           </div>
 

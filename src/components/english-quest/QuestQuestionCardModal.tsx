@@ -308,7 +308,7 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
                       voiceAccent === 'US' ? 'bg-emerald-600 text-white' : 'text-emerald-800 hover:bg-emerald-50'
                     }`}
                   >
-                    🇺🇸 US
+                    US
                   </button>
                   <button
                     type="button"
@@ -320,7 +320,7 @@ export const QuestQuestionCardModal: React.FC<QuestQuestionCardModalProps> = ({
                       voiceAccent === 'UK' ? 'bg-emerald-600 text-white' : 'text-emerald-800 hover:bg-emerald-50'
                     }`}
                   >
-                    🇬🇧 UK
+                    UK
                   </button>
                 </div>
 

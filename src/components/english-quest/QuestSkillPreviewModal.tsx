@@ -211,7 +211,7 @@ export const QuestSkillPreviewModal: React.FC<QuestSkillPreviewModalProps> = ({
                   className="px-2.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors"
                   title="Ganti aksen suara US / UK"
                 >
-                  Aksen: {voiceAccent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'}
+                  Aksen: {voiceAccent === 'US' ? 'US' : 'UK'}
                 </button>
               </div>
               <span className="text-[11px] text-emerald-800 font-semibold">
