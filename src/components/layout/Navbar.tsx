@@ -6,15 +6,14 @@ import {
   Volume2, 
   VolumeX, 
   GraduationCap,
-  Sparkles
+  LogOut
 } from 'lucide-react';
 
 interface NavbarProps {
-  onOpenLanding?: () => void;
-  activePlanLabel?: string | null;
+  onLogout?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenLanding, activePlanLabel }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onLogout }) => {
   const { 
     user, 
     soundEnabled, 
@@ -51,19 +50,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenLanding, activePlanLabel }
           </div>
         </div>
 
-        {/* Right Section: Level Selector, Sound Toggle, Teacher Profile Pill */}
+        {/* Right Section: Level Selector, Sound Toggle, Teacher Profile Pill, Logout */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {onOpenLanding && (
-            <button
-              type="button"
-              onClick={onOpenLanding}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold transition-all"
-              title="Lihat Halaman Profil & Paket Harga Langganan"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>{activePlanLabel ? activePlanLabel : 'Profil & Harga'}</span>
-            </button>
-          )}
           {/* Level Switcher */}
           <div className="hidden sm:block">
             <LevelSelector />
@@ -120,6 +108,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenLanding, activePlanLabel }
             </div>
             <span className="max-w-[130px] truncate">{user.name}</span>
           </button>
+
+          {onLogout && (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition-all"
+              title="Keluar dari Workspace (Logout)"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Keluar</span>
+            </button>
+          )}
         </div>
       </div>
 

@@ -78,9 +78,39 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [dailyChallenges, setDailyChallenges] = useState<DailyChallenge[]>(storageService.getDailyChallenges());
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(true);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-  const [activeTab, setActiveTabState] = useState<string>('dashboard');
-  const [activeSubTab, setActiveSubTab] = useState<string | null>(null);
+  const parseWorkspaceHash = (): { tab: string; subTab: string | null } | null => {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#/workspace/')) return null;
+    const parts = hash.replace('#/workspace/', '').split('/').filter(Boolean);
+    if (parts.length === 0) return { tab: 'dashboard', subTab: null };
+    return { tab: parts[0], subTab: parts[1] || null };
+  };
+
+  const initialFromHash = parseWorkspaceHash();
+  const [activeTab, setActiveTabState] = useState<string>(initialFromHash?.tab || 'dashboard');
+  const [activeSubTab, setActiveSubTab] = useState<string | null>(initialFromHash?.subTab || null);
   const [tabHistory, setTabHistory] = useState<{ tab: string; subTab: string | null }[]>([]);
+
+  const syncHash = (tab: string, subTab: string | null = null) => {
+    if (window.location.hash.startsWith('#/workspace/')) {
+      const target = subTab ? `#/workspace/${tab}/${subTab}` : `#/workspace/${tab}`;
+      if (window.location.hash !== target) {
+        window.location.hash = target;
+      }
+    }
+  };
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const parsed = parseWorkspaceHash();
+      if (parsed) {
+        setActiveTabState(parsed.tab);
+        setActiveSubTab(parsed.subTab);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   const TAB_LABELS: Record<string, string> = {
     dashboard: 'Dasbor Pengajar',
@@ -101,6 +131,7 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setTabHistory(prev => [...prev.slice(-9), { tab: activeTab, subTab: activeSubTab }]);
     }
     setActiveTabState(tab);
+    syncHash(tab, null);
   };
 
   const navigateTo = (tab: string, subTab: string | null = null) => {
@@ -109,6 +140,7 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     setActiveTabState(tab);
     setActiveSubTab(subTab);
+    syncHash(tab, subTab);
   };
 
   const goBack = () => {
@@ -117,9 +149,11 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setTabHistory(prev => prev.slice(0, -1));
       setActiveTabState(last.tab);
       setActiveSubTab(last.subTab);
+      syncHash(last.tab, last.subTab);
     } else {
       setActiveTabState('dashboard');
       setActiveSubTab(null);
+      syncHash('dashboard', null);
     }
   };
 

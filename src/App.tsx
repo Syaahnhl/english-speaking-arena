@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArenaProvider, useArena } from './context/ArenaContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
@@ -21,29 +21,49 @@ import { ProfileProgressView } from './components/profile/ProfileProgressView';
 import { TeacherAssistantView } from './components/ai-assistant/TeacherAssistantView';
 
 const MainContent: React.FC = () => {
-  const { activeTab, addToast } = useArena();
+  const { activeTab, activeSubTab, addToast } = useArena();
   const [showLanding, setShowLanding] = useState<boolean>(() => {
+    const hash = window.location.hash || '';
+    if (hash.startsWith('#/workspace/')) return false;
     try {
       return localStorage.getItem('esa_entered_app') !== 'true';
     } catch {
       return true;
     }
   });
-  const [subscriptionInfo, setSubscriptionInfo] = useState<ActiveSubscriptionInfo | null>(() => {
-    try {
-      const raw = localStorage.getItem('esa_subscription_info');
-      return raw ? (JSON.parse(raw) as ActiveSubscriptionInfo) : null;
-    } catch {
-      return null;
+
+  useEffect(() => {
+    if (!showLanding && !window.location.hash.startsWith('#/workspace/')) {
+      const targetHash = activeSubTab
+        ? `#/workspace/${activeTab}/${activeSubTab}`
+        : `#/workspace/${activeTab || 'dashboard'}`;
+      window.history.replaceState(null, '', targetHash);
     }
-  });
+  }, [showLanding, activeTab, activeSubTab]);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#/workspace/')) {
+        setShowLanding(false);
+      } else if (hash === '#/' || hash === '') {
+        setShowLanding(true);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   const handleEnterApp = (subscription?: ActiveSubscriptionInfo) => {
     try {
       localStorage.setItem('esa_entered_app', 'true');
     } catch {}
+    const targetHash = activeSubTab
+      ? `#/workspace/${activeTab}/${activeSubTab}`
+      : `#/workspace/${activeTab || 'dashboard'}`;
+    window.location.hash = targetHash;
+
     if (subscription) {
-      setSubscriptionInfo(subscription);
       addToast({
         type: 'success',
         title: `Selamat Datang, ${subscription.courseName}!`,
@@ -53,10 +73,11 @@ const MainContent: React.FC = () => {
     setShowLanding(false);
   };
 
-  const handleOpenLanding = () => {
+  const handleLogout = () => {
     try {
       localStorage.setItem('esa_entered_app', 'false');
     } catch {}
+    window.location.hash = '#/';
     setShowLanding(true);
   };
 
@@ -103,10 +124,7 @@ const MainContent: React.FC = () => {
   return (
     <div className="h-screen overflow-hidden bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
       {/* Top Navbar (Fixed at top, never scrolls) */}
-      <Navbar
-        onOpenLanding={handleOpenLanding}
-        activePlanLabel={subscriptionInfo ? `${subscriptionInfo.planName} (${subscriptionInfo.courseName})` : null}
-      />
+      <Navbar onLogout={handleLogout} />
 
       {/* Main Workspace with sidebar anchored to left */}
       <div className="flex-1 flex w-full min-h-0 overflow-hidden">
