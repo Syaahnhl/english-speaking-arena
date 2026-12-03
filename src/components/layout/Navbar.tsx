@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenLanding, activePlanLabel }
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-slate-200/90 px-4 lg:px-6 py-2.5 transition-colors">
+    <header className="relative z-30 bg-white border-b border-slate-200/90 px-4 lg:px-6 py-2.5 transition-colors">
       <div className="w-full flex items-center justify-between gap-4">
         {/* Brand / Logo */}
         <div 

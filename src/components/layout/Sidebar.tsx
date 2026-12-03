@@ -133,7 +133,7 @@ export const Sidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 border-r border-slate-200 bg-white min-h-[calc(100vh-57px)] sticky top-[57px] self-start p-3 select-none flex-shrink-0">
+    <aside className="hidden lg:flex flex-col w-64 border-r border-slate-200 bg-white min-h-screen sticky top-0 self-start p-3 select-none flex-shrink-0">
       {/* Current Active Class Badge at Top of Sidebar */}
       <div className="mb-3 p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-200 transition-colors">
         <div className="flex items-center justify-between mb-1.5">
