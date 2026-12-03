@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useArena } from '../../context/ArenaContext';
 import { 
   LayoutDashboard, 
@@ -37,6 +37,10 @@ export const Sidebar: React.FC = () => {
     reading: true,
     roleplay: true
   });
+
+  useEffect(() => {
+    setOpenMenus(prev => ({ ...prev, [activeTab]: true }));
+  }, [activeTab]);
   const currentClass = classrooms.find(c => c.id === activeClassId) || classrooms[0];
 
   const teacherNavItems: NavItem[] = [
@@ -183,24 +187,25 @@ export const Sidebar: React.FC = () => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
           const hasSubItems = Boolean(item.subItems && item.subItems.length > 0);
-          const isExpanded = hasSubItems && (isActive || Boolean(openMenus[item.id]));
+          const isExpanded = hasSubItems && Boolean(openMenus[item.id]);
 
           return (
             <div
               key={item.id}
-              onMouseEnter={() => {
-                if (hasSubItems && !openMenus[item.id]) {
-                  setOpenMenus(prev => ({ ...prev, [item.id]: true }));
-                }
-              }}
               className="space-y-1"
             >
               <button
                 onClick={() => {
                   if (hasSubItems) {
-                    setOpenMenus(prev => ({ ...prev, [item.id]: true }));
+                    if (isActive) {
+                      setOpenMenus(prev => ({ ...prev, [item.id]: !prev[item.id] }));
+                    } else {
+                      setOpenMenus(prev => ({ ...prev, [item.id]: true }));
+                      navigateTo(item.id, item.subItems?.[0]?.id || null);
+                    }
+                  } else {
+                    navigateTo(item.id, null);
                   }
-                  navigateTo(item.id, item.subItems?.[0]?.id || null);
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-150 text-left ${
                   isActive
