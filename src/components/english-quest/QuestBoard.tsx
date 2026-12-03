@@ -170,22 +170,22 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
 
   return (
     <div className="space-y-2.5">
-      {/* Turn & Dice Control Console */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 shadow-lg border border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+      {/* Turn & Dice Control Console (Soft Pastel Theme) */}
+      <div className="bg-gradient-to-r from-sky-50 via-indigo-50 to-purple-50 text-slate-900 rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 shadow-xs border border-indigo-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="space-y-1.5 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-indigo-200 text-xs font-bold text-slate-700 shadow-2xs">
             <span
-              className="w-5 h-5 rounded-full flex items-center justify-center text-xs"
+              className="w-5 h-5 rounded-full flex items-center justify-center text-xs text-white"
               style={{ backgroundColor: currentPlayer?.color }}
             >
               {currentPlayer?.avatar}
             </span>
-            <span>Giliran: <strong className="text-amber-300">{currentPlayer?.name}</strong> (Kotak #{currentPlayer?.position})</span>
+            <span>Giliran: <strong className="text-indigo-700">{currentPlayer?.name}</strong> (Kotak #{currentPlayer?.position})</span>
             {currentPlayer?.doubleXpTurns > 0 && (
-              <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black">2x XP</span>
+              <span className="px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-[9px] font-black">2x XP</span>
             )}
           </div>
-          <p className="text-xs text-sky-100/90 max-w-md">{statusMessage}</p>
+          <p className="text-xs text-slate-600 max-w-md font-medium">{statusMessage}</p>
         </div>
 
         <div className="flex-shrink-0">

@@ -161,31 +161,31 @@ export const SpeakingArenaView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Tournament Card / Arena Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      {/* Tournament Card / Arena Header (Soft Pastel Theme) */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 text-slate-900 p-6 sm:p-8 border border-rose-200/80 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="max-w-2xl relative z-10 space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold border border-indigo-400/20">
-            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 text-indigo-700 text-xs font-semibold border border-indigo-200 shadow-2xs">
+            <Trophy className="w-3.5 h-3.5 text-amber-500" />
             <span>Teacher Arena & Classroom Battles</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
             Arena Duel & Turnamen Murid
           </h1>
-          <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
             Fasilitasi duel bicara 1v1 antar siswa di depan kelas atau secara daring! Tentukan topik, jalankan timer duel, dan catat pemenang ke papan peringkat kelas.
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-300">
-            <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/10">
-              <Calendar className="w-4 h-4 text-amber-400" />
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-700">
+            <div className="flex items-center gap-1.5 bg-white/85 px-3 py-1.5 rounded-xl border border-amber-200">
+              <Calendar className="w-4 h-4 text-amber-500" />
               <span>Sesi Mingguan Aktif</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/10">
-              <Users className="w-4 h-4 text-amber-400" />
+            <div className="flex items-center gap-1.5 bg-white/85 px-3 py-1.5 rounded-xl border border-sky-200">
+              <Users className="w-4 h-4 text-sky-600" />
               <span>18 Siswa di Kelas Ini</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/10">
-              <Crown className="w-4 h-4 text-amber-400" />
+            <div className="flex items-center gap-1.5 bg-white/85 px-3 py-1.5 rounded-xl border border-rose-200">
+              <Crown className="w-4 h-4 text-rose-500" />
               <span>Hadiah: +40 XP & Badge Kelas</span>
             </div>
           </div>
@@ -193,7 +193,7 @@ export const SpeakingArenaView: React.FC = () => {
 
         <button
           onClick={() => setShowHowToPlay(!showHowToPlay)}
-          className="relative z-10 flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-slate-900 text-xs font-bold shadow-lg hover:bg-slate-100 transition-all flex-shrink-0"
+          className="relative z-10 flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-slate-800 border border-slate-200 text-xs font-bold shadow-xs hover:bg-slate-50 transition-all flex-shrink-0"
         >
           <HelpCircle className="w-4 h-4 text-indigo-600" />
           <span>Panduan Duel & Rubrik</span>

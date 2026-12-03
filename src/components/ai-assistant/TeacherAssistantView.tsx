@@ -246,17 +246,17 @@ export const TeacherAssistantView: React.FC = () => {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 animate-fadeIn">
-      {/* Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white rounded-3xl p-6 shadow-lg border border-slate-700/80 flex flex-wrap items-center justify-between gap-4">
+      {/* Header Banner (Soft Pastel Theme) */}
+      <div className="bg-gradient-to-r from-indigo-50 via-sky-50 to-emerald-50 text-slate-900 rounded-3xl p-6 shadow-xs border border-indigo-200/80 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-extrabold text-amber-300">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-indigo-200 text-[11px] font-extrabold text-indigo-700 shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             <span>AI Teaching & Course Assistant</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
             Asisten AI Guru & Keperluan Course
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+          <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
             Buat soal baru (Speaking Card, Pilihan Ganda, Taboo, Roleplay), susun RPP 60 menit, hingga buat laporan WhatsApp orang tua secara instan.
           </p>
         </div>
@@ -265,8 +265,8 @@ export const TeacherAssistantView: React.FC = () => {
           <span
             className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
               hasApiKey
-                ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200'
-                : 'bg-white/10 border-white/15 text-sky-200'
+                ? 'bg-emerald-100 border-emerald-200 text-emerald-800'
+                : 'bg-white/90 border-sky-200 text-sky-800'
             }`}
           >
             {hasApiKey ? '✨ Gemini AI Live' : '⚡ Mode Instant Siap Pakai'}
@@ -277,9 +277,9 @@ export const TeacherAssistantView: React.FC = () => {
               soundService.playClick();
               setShowKeyModal(v => !v);
             }}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold shadow-2xs transition-colors"
           >
-            <Settings2 className="w-4 h-4" />
+            <Settings2 className="w-4 h-4 text-indigo-600" />
             <span>Pengaturan AI</span>
           </button>
         </div>

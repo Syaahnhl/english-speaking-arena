@@ -114,32 +114,32 @@ export const QuestSetupScreen: React.FC<QuestSetupScreenProps> = ({
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 animate-fadeIn">
-      {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-8 shadow-xl">
+      {/* Hero Banner (Soft Pastel Theme) */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 via-sky-50 to-indigo-50 text-slate-900 p-6 sm:p-8 border border-blue-200/80 shadow-sm">
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-sky-300 text-xs font-bold">
-              <Dices className="w-4 h-4 text-amber-300" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-blue-200 text-blue-700 text-xs font-bold shadow-2xs">
+              <Dices className="w-4 h-4 text-amber-500" />
               <span>Interactive English Board Game</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
               ENGLISH QUEST
             </h1>
-            <p className="text-sky-100/90 text-sm font-medium">
+            <p className="text-blue-700 text-sm font-bold">
               Roll the Dice. Explore. Learn. Master English!
             </p>
-            <p className="text-slate-300 text-xs leading-relaxed">
+            <p className="text-slate-600 text-xs leading-relaxed">
               Permainan papan Ular Tangga (1–30) berbahasa Inggris! Lempar dadu, pilih 1 dari 4 kartu berwarna, jawab tantangannya untuk mendapat dadu lempar lagi—atau bertahan di kotak jika salah sampai giliran berikutnya!
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2 text-[11px] font-bold">
-            <span className="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-200">Speaking</span>
-            <span className="px-3 py-1.5 rounded-xl bg-blue-500/20 border border-blue-400/30 text-blue-200">Reading</span>
-            <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-200">Listening</span>
-            <span className="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-200">Writing</span>
-            <span className="px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-400/30 text-purple-200">Grammar</span>
-            <span className="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/30 text-orange-200">Vocabulary</span>
+            <span className="px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-200 text-rose-700">Speaking</span>
+            <span className="px-3 py-1.5 rounded-xl bg-blue-100 border border-blue-200 text-blue-700">Reading</span>
+            <span className="px-3 py-1.5 rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-700">Listening</span>
+            <span className="px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-200 text-amber-800">Writing</span>
+            <span className="px-3 py-1.5 rounded-xl bg-purple-100 border border-purple-200 text-purple-700">Grammar</span>
+            <span className="px-3 py-1.5 rounded-xl bg-orange-100 border border-orange-200 text-orange-700">Vocabulary</span>
           </div>
         </div>
       </div>
