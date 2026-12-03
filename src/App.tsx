@@ -5,6 +5,7 @@ import { Sidebar } from './components/layout/Sidebar';
 import { MobileNav } from './components/layout/MobileNav';
 import { ToastNotification } from './components/common/ToastNotification';
 import { LandingPage, ActiveSubscriptionInfo } from './components/landing/LandingPage';
+import { WorkspaceAuthView } from './components/auth/WorkspaceAuthView';
 
 // Pages / Views
 import { StudentDashboard } from './components/dashboard/StudentDashboard';
@@ -21,33 +22,45 @@ import { ProfileProgressView } from './components/profile/ProfileProgressView';
 import { TeacherAssistantView } from './components/ai-assistant/TeacherAssistantView';
 
 const MainContent: React.FC = () => {
-  const { activeTab, activeSubTab, addToast } = useArena();
-  const [showLanding, setShowLanding] = useState<boolean>(() => {
+  const { activeTab, activeSubTab, switchActiveTeacher, setActiveTab, addToast } = useArena();
+  const [authStage, setAuthStage] = useState<'landing' | 'login' | 'workspace'>(() => {
     const hash = window.location.hash || '';
-    if (hash.startsWith('#/workspace/')) return false;
     try {
-      return localStorage.getItem('esa_entered_app') !== 'true';
-    } catch {
-      return true;
-    }
+      const isEntered = localStorage.getItem('esa_entered_app') === 'true';
+      const isPinVerified = localStorage.getItem('esa_pin_verified') === 'true';
+      if (hash.startsWith('#/workspace/') && isEntered && isPinVerified) return 'workspace';
+      if (hash === '#/login') return 'login';
+      if (isEntered && isPinVerified && hash === '') return 'workspace';
+    } catch {}
+    return 'landing';
   });
 
   useEffect(() => {
-    if (!showLanding && !window.location.hash.startsWith('#/workspace/')) {
+    if (authStage === 'workspace' && !window.location.hash.startsWith('#/workspace/')) {
       const targetHash = activeSubTab
         ? `#/workspace/${activeTab}/${activeSubTab}`
         : `#/workspace/${activeTab || 'dashboard'}`;
       window.history.replaceState(null, '', targetHash);
     }
-  }, [showLanding, activeTab, activeSubTab]);
+  }, [authStage, activeTab, activeSubTab]);
 
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash || '';
       if (hash.startsWith('#/workspace/')) {
-        setShowLanding(false);
+        try {
+          if (localStorage.getItem('esa_pin_verified') === 'true') {
+            setAuthStage('workspace');
+          } else {
+            setAuthStage('login');
+          }
+        } catch {
+          setAuthStage('login');
+        }
+      } else if (hash === '#/login') {
+        setAuthStage('login');
       } else if (hash === '#/' || hash === '') {
-        setShowLanding(true);
+        setAuthStage('landing');
       }
     };
     window.addEventListener('hashchange', handleHashChange);
@@ -55,36 +68,62 @@ const MainContent: React.FC = () => {
   }, []);
 
   const handleEnterApp = (subscription?: ActiveSubscriptionInfo) => {
-    try {
-      localStorage.setItem('esa_entered_app', 'true');
-    } catch {}
-    const targetHash = activeSubTab
-      ? `#/workspace/${activeTab}/${activeSubTab}`
-      : `#/workspace/${activeTab || 'dashboard'}`;
-    window.location.hash = targetHash;
-
     if (subscription) {
       addToast({
-        type: 'success',
-        title: `Selamat Datang, ${subscription.courseName}!`,
-        message: `Paket ${subscription.planName} siap digunakan di workspace.`
+        type: 'info',
+        title: `Paket ${subscription.planName} Dipilih`,
+        message: 'Silakan login dengan akun demo lalu pilih salah satu dari 5 profil pengajar.'
       });
     }
-    setShowLanding(false);
+    window.location.hash = '#/login';
+    setAuthStage('login');
+  };
+
+  const handleAuthenticated = (teacherId: string, teacherName: string) => {
+    switchActiveTeacher(teacherId);
+    setActiveTab('dashboard');
+    try {
+      localStorage.setItem('esa_entered_app', 'true');
+      localStorage.setItem('esa_pin_verified', 'true');
+    } catch {}
+    window.location.hash = '#/workspace/dashboard';
+    setAuthStage('workspace');
+    addToast({
+      type: 'success',
+      title: `Selamat Datang, ${teacherName}!`,
+      message: 'Berhasil masuk ke Workspace Bright English Course.'
+    });
   };
 
   const handleLogout = () => {
     try {
       localStorage.setItem('esa_entered_app', 'false');
+      localStorage.removeItem('esa_course_logged_in');
+      localStorage.removeItem('esa_pin_verified');
     } catch {}
     window.location.hash = '#/';
-    setShowLanding(true);
+    setAuthStage('landing');
   };
 
-  if (showLanding) {
+  if (authStage === 'landing') {
     return (
       <>
         <LandingPage onEnterApp={handleEnterApp} />
+        <ToastNotification />
+      </>
+    );
+  }
+
+  if (authStage === 'login') {
+    return (
+      <>
+        <WorkspaceAuthView
+          onBackToLanding={() => {
+            window.location.hash = '#/';
+            setAuthStage('landing');
+          }}
+          onAuthenticated={handleAuthenticated}
+        />
         <ToastNotification />
       </>
     );
