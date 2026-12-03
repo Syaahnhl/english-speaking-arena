@@ -185,5 +185,92 @@ export const ROLEPLAY_SCENARIOS: RoleplayScenario[] = [
       requiredPhrases: ['May I please see your baggage claim receipt?', 'I will trace your bag in our global locator system', 'We will deliver it directly to your address'],
       forbiddenWords: ['not my problem', 'lost forever', 'too bad', 'go away']
     }
+  },
+  // --- BEGINNER 3: Cafe Order Mix-Up ---
+  {
+    id: 'role-beg-3',
+    title: 'Wrong Drink Order at a Cozy Cafe',
+    level: 'beginner',
+    context: 'A friendly customer ordered a hot iced caramel latte with oat milk, but received a plain hot black coffee instead.',
+    suggestedDuration: 90,
+    vocabularySupport: [
+      'Receipt', 'Oat milk', 'Caramel latte', 'Excuse me', 'Replace', 'No problem', 'Freshly made'
+    ],
+    playerA: {
+      playerRole: 'A',
+      roleName: 'Polite Customer',
+      situation: 'You waited 10 minutes for your drink, and when you took a sip, it was plain black coffee instead of sweet iced caramel latte.',
+      rules: ['Stay polite and smile.', 'Show your receipt clearly.'],
+      secretObjective: 'Ask for the correct iced caramel latte plus a small napkin or straw without paying extra.',
+      requiredPhrases: ['Excuse me, I think there is a small mix-up', 'I ordered an iced caramel latte', 'Could you please make a fresh one?'],
+      forbiddenWords: ['stupid', 'awful', 'never coming back', 'refund now']
+    },
+    playerB: {
+      playerRole: 'B',
+      roleName: 'Friendly Barista',
+      situation: 'It is rush hour and two orders got swapped on the counter.',
+      rules: ['Apologize warmly.', 'Offer to remake the drink right away.'],
+      secretObjective: 'Remake the iced caramel latte quickly and offer a free cookie as a goodwill gesture.',
+      requiredPhrases: ['I am so sorry about that!', 'Let me remake that for you right away', 'Please enjoy this complimentary cookie'],
+      forbiddenWords: ['your fault', 'too busy', 'wait again', 'pay more']
+    }
+  },
+  // --- INTERMEDIATE 3: Apartment Repair Request ---
+  {
+    id: 'role-int-3',
+    title: 'Negotiating Urgent Air Conditioner Repair',
+    level: 'intermediate',
+    context: 'A tenant calls their landlord because the bedroom air conditioner stopped cooling during a hot week.',
+    suggestedDuration: 120,
+    vocabularySupport: [
+      'Thermostat', 'Technician', 'Maintenance', 'Inconvenience', 'Schedule', 'Lease agreement', 'Alternative'
+    ],
+    playerA: {
+      playerRole: 'A',
+      roleName: 'Busy Tenant',
+      situation: 'You work from home and the room temperature has reached 33°C since yesterday afternoon.',
+      rules: ['Explain the issue clearly.', 'Stay calm but firm about needing a quick fix.'],
+      secretObjective: 'Get a technician scheduled before tomorrow afternoon, or request a portable fan tonight.',
+      requiredPhrases: ['The air conditioner has stopped blowing cold air', 'Could we schedule a technician by tomorrow?', 'In the meantime, would it be possible to borrow a fan?'],
+      forbiddenWords: ['lazy landlord', 'moving out today', 'refuse to pay', 'useless']
+    },
+    playerB: {
+      playerRole: 'B',
+      roleName: 'Property Manager',
+      situation: 'Your usual technician is fully booked until Thursday, but you have a backup contractor who charges slightly more.',
+      rules: ['Acknowledge the tenant’s discomfort.', 'Offer a realistic timeline.'],
+      secretObjective: 'Confirm the backup technician for tomorrow morning at 10 AM without extra charge to the tenant.',
+      requiredPhrases: ['I completely understand how uncomfortable that must be', 'I will contact our backup technician right away', 'He can arrive tomorrow at 10 AM'],
+      forbiddenWords: ['open a window', 'wait next month', 'pay for it yourself', 'not urgent']
+    }
+  },
+  // --- ADVANCED 3: International Conference Panel ---
+  {
+    id: 'role-adv-3',
+    title: 'Debating AI Policies at a University Summit',
+    level: 'advanced',
+    context: 'A university dean and a student representative negotiate how AI tools should be regulated in final-year assignments.',
+    suggestedDuration: 150,
+    vocabularySupport: [
+      'Academic integrity', 'Transparency', 'Critical thinking', 'Guidelines', 'Citation', 'Innovation', 'Compromise'
+    ],
+    playerA: {
+      playerRole: 'A',
+      roleName: 'Student Union Representative',
+      situation: 'Students want clear guidelines allowing AI for brainstorming and grammar checks rather than a blanket ban.',
+      rules: ['Use formal academic tone.', 'Support arguments with practical examples.'],
+      secretObjective: 'Secure approval for a pilot "AI-Assisted with Citation" policy for next semester.',
+      requiredPhrases: ['Rather than an outright ban, we propose', 'Clear citation guidelines would protect academic integrity', 'Could we pilot this framework next semester?'],
+      forbiddenWords: ['outdated rules', 'unfair', 'cheat anyway', 'boring']
+    },
+    playerB: {
+      playerRole: 'B',
+      roleName: 'Academic Dean',
+      situation: 'You worry that over-reliance on AI weakens students’ independent writing and research skills.',
+      rules: ['Challenge weak points constructively.', 'Protect assessment fairness.'],
+      secretObjective: 'Agree to the pilot only if oral defense presentations are included for final projects.',
+      requiredPhrases: ['My primary concern is preserving independent analysis', 'How do we verify genuine comprehension?', 'I would support a pilot if oral defenses are mandatory'],
+      forbiddenWords: ['impossible', 'shut up', 'never', 'nonsense']
+    }
   }
 ];

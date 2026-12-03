@@ -107,5 +107,82 @@ export const SCRIPTED_ROLEPLAY_DIALOGS: ScriptedRoleplayDialog[] = [
       { speaker: 'C', roleName: 'Investor', text: 'Low-bandwidth optimization is definitely a strong competitive edge. What is your target for the next 12 months?', emotion: 'Tertarik' },
       { speaker: 'B', roleName: 'CTO', text: 'With your seed funding, we aim to onboard 200 partner schools and reach 50,000 active monthly learners.', emotion: 'Ambisius' }
     ]
+  },
+  {
+    id: 'srd-beg-3',
+    title: 'Buying Movie Tickets at the Cinema (Berdua)',
+    level: 'beginner',
+    participantsCount: 2,
+    context: 'Seorang teman membeli dua tiket bioskop untuk film komedi dan memilih kursi bersama petugas kasir.',
+    roles: [
+      { speaker: 'A', name: 'Movie Goer' },
+      { speaker: 'B', name: 'Ticket Counter Staff' }
+    ],
+    keyExpressions: ['Two tickets for', 'Which row', 'Popcorn combo', 'Enjoy the movie'],
+    lines: [
+      { speaker: 'A', roleName: 'Movie Goer', text: 'Hello! I would like two tickets for the 7 PM comedy movie, please.', emotion: 'Ramah' },
+      { speaker: 'B', roleName: 'Staff', text: 'Sure! Would you prefer seats in the middle row or near the back?', emotion: 'Membantu' },
+      { speaker: 'A', roleName: 'Movie Goer', text: 'Middle row, please. Are seats G5 and G6 still available?', emotion: 'Antusias' },
+      { speaker: 'B', roleName: 'Staff', text: 'Yes, both seats are open! Would you like to add a medium popcorn combo?', emotion: 'Ceria' },
+      { speaker: 'A', roleName: 'Movie Goer', text: 'Yes, one caramel popcorn and two iced teas, please. Here is my card.', emotion: 'Senang' },
+      { speaker: 'B', roleName: 'Staff', text: 'Thank you! Here are your tickets and receipt. Enjoy the movie!', emotion: 'Sopan' }
+    ]
+  },
+  {
+    id: 'srd-int-3',
+    title: 'Planning a Weekend Class Trip (Bertiga)',
+    level: 'intermediate',
+    participantsCount: 3,
+    context: 'Tiga siswa berdiskusi memilih destinasi wisata edukasi untuk kegiatan akhir semester kelas.',
+    roles: [
+      { speaker: 'A', name: 'Class President' },
+      { speaker: 'B', name: 'Budget Coordinator' },
+      { speaker: 'C', name: 'Activity Planner' }
+    ],
+    keyExpressions: ['Considering our budget', 'What if we', 'Sound like a plan', 'Majority agrees'],
+    lines: [
+      { speaker: 'A', roleName: 'Class President', text: 'Thanks for joining! We need to finalize our weekend class trip destination by Friday.', emotion: 'Fokus' },
+      { speaker: 'C', roleName: 'Activity Planner', text: 'I suggest visiting the Science Museum and Botanical Garden. Both have interactive English tours.', emotion: 'Semangat' },
+      { speaker: 'B', roleName: 'Budget Coordinator', text: 'That sounds interesting, but considering our budget, can we afford the bus and entrance tickets?', emotion: 'Teliti' },
+      { speaker: 'C', roleName: 'Activity Planner', text: 'Yes! Student groups get a 30% discount if we book before Wednesday.', emotion: 'Meyakinkan' },
+      { speaker: 'A', roleName: 'Class President', text: 'Awesome! Let us share the itinerary in the class group tonight so everyone can vote.', emotion: 'Optimis' }
+    ]
+  },
+  {
+    id: 'srd-adv-2',
+    title: 'Handling a PR Crisis in a Tech Company (Berdua)',
+    level: 'advanced',
+    participantsCount: 2,
+    context: 'Communications Director dan Product Lead menyusun pernyataan resmi setelah aplikasi mengalami gangguan selama 2 jam.',
+    roles: [
+      { speaker: 'A', name: 'Communications Director' },
+      { speaker: 'B', name: 'Product Lead' }
+    ],
+    keyExpressions: ['Root cause', 'Full transparency', 'Preventive measures', 'Restore user trust'],
+    lines: [
+      { speaker: 'A', roleName: 'Comms Director', text: 'Users are flooding social media after the two-hour outage. Do we have a confirmed root cause yet?', emotion: 'Serius' },
+      { speaker: 'B', roleName: 'Product Lead', text: 'Yes, a database migration triggered an unexpected bottleneck. All services are now 100% restored.', emotion: 'Tenang' },
+      { speaker: 'A', roleName: 'Comms Director', text: 'Good. We should publish an apology with full transparency and explain our preventive measures.', emotion: 'Tegas' },
+      { speaker: 'B', roleName: 'Product Lead', text: 'Agreed. Let us also offer a free 7-day Pro extension to restore user trust immediately.', emotion: 'Proaktif' }
+    ]
+  },
+  {
+    id: 'srd-adv-3',
+    title: 'Editorial Board Debate on City Green Policy (Bertiga)',
+    level: 'advanced',
+    participantsCount: 3,
+    context: 'Tiga jurnalis muda memperdebatkan sudut pandang artikel utama tentang zona bebas kendaraan di pusat kota.',
+    roles: [
+      { speaker: 'A', name: 'Chief Editor' },
+      { speaker: 'B', name: 'Urban Reporter' },
+      { speaker: 'C', name: 'Business Analyst' }
+    ],
+    keyExpressions: ['Long-term sustainability', 'Short-term disruption', 'Empirical data', 'Balanced perspective'],
+    lines: [
+      { speaker: 'A', roleName: 'Chief Editor', text: 'Our lead article tomorrow covers the car-free downtown policy. How should we frame the headline?', emotion: 'Analitis' },
+      { speaker: 'B', roleName: 'Urban Reporter', text: 'Empirical data shows air quality improved by 22% in just three months—this is a major win for public health.', emotion: 'Antusias' },
+      { speaker: 'C', roleName: 'Business Analyst', text: 'True, yet small shop owners reported a 15% dip in deliveries. We need a balanced perspective.', emotion: 'Kritis' },
+      { speaker: 'A', roleName: 'Chief Editor', text: 'Excellent point. Let us highlight both long-term sustainability and practical solutions for local businesses.', emotion: 'Bijaksana' }
+    ]
   }
 ];

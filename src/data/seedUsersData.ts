@@ -133,5 +133,83 @@ export const HEAD_TO_HEAD_BATTLES: HeadToHeadBattle[] = [
       avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=256&q=80',
       rank: 'Speaker'
     }
+  },
+  {
+    id: 'h2h-4',
+    title: 'My Favorite Food & Morning Routine Duel',
+    category: 'Fast Answer',
+    level: 'beginner',
+    prompt: 'Explain your favorite breakfast and morning routine in 45 seconds using clear time words (First, Then, Finally).',
+    timeLimit: 45,
+    opponent: {
+      name: 'Peserta 2',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80',
+      rank: 'Speaker'
+    }
+  },
+  {
+    id: 'h2h-5',
+    title: '30-Second Best Pet / Animal Pitch',
+    category: 'Vocabulary Battle',
+    level: 'beginner',
+    prompt: 'Convince the class why your chosen animal makes the best pet in the world! Give 3 simple reasons.',
+    timeLimit: 45,
+    opponent: {
+      name: 'Peserta 2',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&q=80',
+      rank: 'Challenger'
+    }
+  },
+  {
+    id: 'h2h-6',
+    title: 'Social Media: Helper or Distraction?',
+    category: 'Same Topic',
+    level: 'intermediate',
+    prompt: 'Player 1 argues how social media helps students learn English; Player 2 argues why it distracts from deep focus.',
+    timeLimit: 60,
+    opponent: {
+      name: 'Peserta 2',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&q=80',
+      rank: 'Debater'
+    }
+  },
+  {
+    id: 'h2h-7',
+    title: 'Sell a Broken Umbrella in 60 Seconds',
+    category: 'Storytelling Battle',
+    level: 'intermediate',
+    prompt: 'Use persuasive adjectives and humor to convince the audience to buy an umbrella with a hole in it!',
+    timeLimit: 60,
+    opponent: {
+      name: 'Peserta 2',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&q=80',
+      rank: 'Pitcher'
+    }
+  },
+  {
+    id: 'h2h-8',
+    title: 'AI in Schools: Ban or Integrate?',
+    category: 'Same Topic',
+    level: 'advanced',
+    prompt: 'Deliver a structured 90-second argument with 1 concrete policy proposal and 1 rebuttal to potential counterarguments.',
+    timeLimit: 90,
+    opponent: {
+      name: 'Peserta 2',
+      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=256&q=80',
+      rank: 'Finalist'
+    }
+  },
+  {
+    id: 'h2h-9',
+    title: 'The Ethical Space Colonization Summit',
+    category: 'Vocabulary Battle',
+    level: 'advanced',
+    prompt: 'Should humanity spend billions colonizing Mars while Earth still faces climate challenges? Present a nuanced 90-second stance.',
+    timeLimit: 90,
+    opponent: {
+      name: 'Peserta 2',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80',
+      rank: 'Speaker'
+    }
   }
 ];
