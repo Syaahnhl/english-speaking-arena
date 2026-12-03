@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { ArenaProvider, useArena } from './context/ArenaContext';
 import { soundService } from './services/soundService';
@@ -6,6 +6,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileNav } from './components/layout/MobileNav';
 import { ToastNotification } from './components/common/ToastNotification';
+import { LandingPage, ActiveSubscriptionInfo } from './components/landing/LandingPage';
 
 // Pages / Views
 import { StudentDashboard } from './components/dashboard/StudentDashboard';
@@ -21,7 +22,53 @@ import { TeacherDashboard } from './components/teacher/TeacherDashboard';
 import { ProfileProgressView } from './components/profile/ProfileProgressView';
 
 const MainContent: React.FC = () => {
-  const { activeTab, goBack, previousTabLabel } = useArena();
+  const { activeTab, goBack, previousTabLabel, addToast } = useArena();
+  const [showLanding, setShowLanding] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('esa_entered_app') !== 'true';
+    } catch {
+      return true;
+    }
+  });
+  const [subscriptionInfo, setSubscriptionInfo] = useState<ActiveSubscriptionInfo | null>(() => {
+    try {
+      const raw = localStorage.getItem('esa_subscription_info');
+      return raw ? (JSON.parse(raw) as ActiveSubscriptionInfo) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const handleEnterApp = (subscription?: ActiveSubscriptionInfo) => {
+    try {
+      localStorage.setItem('esa_entered_app', 'true');
+    } catch {}
+    if (subscription) {
+      setSubscriptionInfo(subscription);
+      addToast({
+        type: 'success',
+        title: `Selamat Datang, ${subscription.courseName}!`,
+        message: `Paket ${subscription.planName} siap digunakan di workspace.`
+      });
+    }
+    setShowLanding(false);
+  };
+
+  const handleOpenLanding = () => {
+    try {
+      localStorage.setItem('esa_entered_app', 'false');
+    } catch {}
+    setShowLanding(true);
+  };
+
+  if (showLanding) {
+    return (
+      <>
+        <LandingPage onEnterApp={handleEnterApp} />
+        <ToastNotification />
+      </>
+    );
+  }
 
   const renderActiveView = () => {
     switch (activeTab) {
@@ -55,7 +102,10 @@ const MainContent: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
       {/* Top Navbar */}
-      <Navbar />
+      <Navbar
+        onOpenLanding={handleOpenLanding}
+        activePlanLabel={subscriptionInfo ? `${subscriptionInfo.planName} (${subscriptionInfo.courseName})` : null}
+      />
 
       {/* Main Workspace with sidebar anchored to left */}
       <div className="flex-1 flex w-full">

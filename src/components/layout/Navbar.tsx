@@ -5,10 +5,16 @@ import { speechService, SpeechAccent } from '../../services/speechService';
 import { 
   Volume2, 
   VolumeX, 
-  GraduationCap
+  GraduationCap,
+  Sparkles
 } from 'lucide-react';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenLanding?: () => void;
+  activePlanLabel?: string | null;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenLanding, activePlanLabel }) => {
   const { 
     user, 
     soundEnabled, 
@@ -46,7 +52,18 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Right Section: Level Selector, Sound Toggle, Teacher Profile Pill */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {onOpenLanding && (
+            <button
+              type="button"
+              onClick={onOpenLanding}
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold transition-all"
+              title="Lihat Halaman Profil & Paket Harga Langganan"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span>{activePlanLabel ? activePlanLabel : 'Profil & Harga'}</span>
+            </button>
+          )}
           {/* Level Switcher */}
           <div className="hidden sm:block">
             <LevelSelector />
