@@ -115,7 +115,7 @@ const MainContent: React.FC = () => {
       case 'teacher':
         return <TeacherDashboard />;
       case 'progress':
-        return <ProfileProgressView />;
+        return <ProfileProgressView onLogout={handleLogout} />;
       default:
         return <StudentDashboard />;
     }
@@ -124,7 +124,7 @@ const MainContent: React.FC = () => {
   return (
     <div className="h-screen overflow-hidden bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
       {/* Top Navbar (Fixed at top, never scrolls) */}
-      <Navbar onLogout={handleLogout} />
+      <Navbar />
 
       {/* Main Workspace with sidebar anchored to left */}
       <div className="flex-1 flex w-full min-h-0 overflow-hidden">

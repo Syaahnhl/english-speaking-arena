@@ -5,15 +5,10 @@ import { speechService, SpeechAccent } from '../../services/speechService';
 import { 
   Volume2, 
   VolumeX, 
-  GraduationCap,
-  LogOut
+  GraduationCap
 } from 'lucide-react';
 
-interface NavbarProps {
-  onLogout?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onLogout }) => {
+export const Navbar: React.FC = () => {
   const { 
     user, 
     soundEnabled, 
@@ -115,18 +110,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onLogout }) => {
             </div>
             <span className="max-w-[130px] truncate">{user.name}</span>
           </button>
-
-          {onLogout && (
-            <button
-              type="button"
-              onClick={onLogout}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition-all"
-              title="Keluar dari Workspace (Logout)"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Keluar</span>
-            </button>
-          )}
         </div>
       </div>
 

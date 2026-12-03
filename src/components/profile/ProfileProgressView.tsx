@@ -29,7 +29,8 @@ import {
   FileText,
   Theater,
   Swords,
-  Mic2
+  Mic2,
+  LogOut
 } from 'lucide-react';
 import { storageService } from '../../services/storageService';
 import { CreateSpeakingCardModal } from '../speaking-cards/CreateSpeakingCardModal';
@@ -39,7 +40,11 @@ import { CreateBattleModal } from '../arena/CreateBattleModal';
 import { CreateInteractiveQuestionModal } from '../interactive/CreateInteractiveQuestionModal';
 import { SpeakingCard, ReadingMaterial, RoleplayScenario, HeadToHeadBattle } from '../../types';
 
-export const ProfileProgressView: React.FC = () => {
+interface ProfileProgressViewProps {
+  onLogout?: () => void;
+}
+
+export const ProfileProgressView: React.FC<ProfileProgressViewProps> = ({ onLogout }) => {
   const { 
     teachers,
     activeTeacher,
@@ -259,11 +264,25 @@ export const ProfileProgressView: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="font-bold text-slate-700">Pengajar Aktif:</span>
             <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold border border-blue-200 truncate max-w-[150px]">
               {activeTeacher?.name || 'Teacher 1'}
             </span>
+            {onLogout && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundService.playClick();
+                  onLogout();
+                }}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold transition-all"
+                title="Keluar dari Workspace (kembali ke Web Profil)"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Keluar Akun</span>
+              </button>
+            )}
           </div>
         </div>
 
