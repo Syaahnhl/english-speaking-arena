@@ -36,7 +36,6 @@ export const MobileNav: React.FC = () => {
     { id: 'quest', label: 'English Quest (Board Game)', icon: Dices },
     { id: 'ai-assistant', label: 'Asisten AI Guru', icon: Sparkles, badge: 'AI' },
     { id: 'teacher', label: 'Roster & Nilai Murid', icon: GraduationCap },
-    { id: 'progress', label: 'Profil Guru & Kelas', icon: UserCheck },
   ];
 
   return (

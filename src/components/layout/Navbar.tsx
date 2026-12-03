@@ -18,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onLogout }) => {
     user, 
     soundEnabled, 
     toggleSound, 
+    activeTab,
     setActiveTab 
   } = useArena();
 
@@ -97,13 +98,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onLogout }) => {
             {soundEnabled ? <Volume2 className="w-4 h-4 text-blue-600" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
           </button>
 
-          {/* Active Teacher Profile Button */}
+          {/* Active Teacher Profile Button (Profil Guru & Kelas) */}
           <button
             onClick={() => setActiveTab('progress')}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-800 text-xs font-semibold transition-all"
-            title="Kelola Profil Pengajar, Kelas & Siswa"
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
+              activeTab === 'progress'
+                ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
+                : 'bg-slate-100 hover:bg-slate-200/80 border-slate-200 text-slate-800'
+            }`}
+            title="Buka Profil Guru & Kelas"
           >
-            <div className="w-5 h-5 rounded-md bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold">
+            <div className={`w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold ${
+              activeTab === 'progress' ? 'bg-white text-blue-600' : 'bg-blue-600 text-white'
+            }`}>
               {user.name.charAt(0).toUpperCase()}
             </div>
             <span className="max-w-[130px] truncate">{user.name}</span>

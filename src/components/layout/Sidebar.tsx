@@ -135,13 +135,7 @@ export const Sidebar: React.FC = () => {
         { id: 'roster', label: 'Daftar Murid' },
         { id: 'rubric', label: 'Rubrik Nilai Langsung' }
       ]
-    },
-    { 
-      id: 'progress', 
-      label: 'Profil Guru & Kelas', 
-      sublabel: 'Kelola Guru, Kelas & Siswa',
-      icon: UserCheck 
-    },
+    }
   ];
 
   return (
