@@ -20,6 +20,7 @@ import { EnglishQuestView } from './components/english-quest/EnglishQuestView';
 import { TeacherDashboard } from './components/teacher/TeacherDashboard';
 import { ProfileProgressView } from './components/profile/ProfileProgressView';
 import { TeacherAssistantView } from './components/ai-assistant/TeacherAssistantView';
+import { CourseOwnerHubView } from './components/owner/CourseOwnerHubView';
 
 const MainContent: React.FC = () => {
   const { activeTab, activeSubTab, switchActiveTeacher, setActiveTab, addToast } = useArena();
@@ -151,6 +152,8 @@ const MainContent: React.FC = () => {
         return <EnglishQuestView />;
       case 'ai-assistant':
         return <TeacherAssistantView />;
+      case 'owner-hub':
+        return <CourseOwnerHubView />;
       case 'teacher':
         return <TeacherDashboard />;
       case 'progress':

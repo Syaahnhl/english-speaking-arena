@@ -1023,6 +1023,81 @@ class StorageService {
     } catch {}
   }
 
+  // --- COURSE BRANDING & SYLLABUS ---
+  public getCourseBranding(): { courseName: string; tagline: string; logoDataUrl?: string } {
+    try {
+      const raw = localStorage.getItem('esa_course_branding');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.courseName) return parsed;
+      }
+    } catch {}
+    return {
+      courseName: 'English Speaking Arena',
+      tagline: 'Platform Mengajar Percakapan & Membaca'
+    };
+  }
+
+  public saveCourseBranding(branding: { courseName: string; tagline: string; logoDataUrl?: string }) {
+    try {
+      localStorage.setItem('esa_course_branding', JSON.stringify(branding));
+    } catch {}
+  }
+
+  public getSyllabusItems(): import('../types').CourseSyllabusItem[] {
+    try {
+      const raw = localStorage.getItem('esa_course_syllabus');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {}
+    return [
+      {
+        id: 'syl-1',
+        meetingNumber: 1,
+        title: 'Ice Breaking & Self-Introduction Fluency',
+        level: 'beginner',
+        modules: ['Spin Wheel Undian', 'Bank Speaking Cards', 'Taboo / Hot Seat'],
+        notes: 'Fokus membangun keberanian siswa berbicara 3–5 kalimat utuh.',
+        completed: true
+      },
+      {
+        id: 'syl-2',
+        meetingNumber: 2,
+        title: 'Pronunciation & Expressive Reading Drill',
+        level: 'beginner',
+        modules: ['Running Reading (Teleprompter)', 'Reading with Expression', 'Tongue Twister'],
+        notes: 'Putar audio aksen US/UK lalu latih intonasi ekspresif.',
+        completed: false
+      },
+      {
+        id: 'syl-3',
+        meetingNumber: 3,
+        title: 'Real-Life Conversation & Pair Roleplay',
+        level: 'intermediate',
+        modules: ['Dialog Roleplay (2–3 Orang)', 'Misi Rahasia (Improvisasi)'],
+        notes: 'Pasangkan siswa untuk praktik situasi cafe, bandara, & hotel.',
+        completed: false
+      },
+      {
+        id: 'syl-4',
+        meetingNumber: 4,
+        title: 'Mid-Term Gamified Assessment (English Quest)',
+        level: 'intermediate',
+        modules: ['English Quest (Ular Tangga 1–30)', 'Roster & Nilai Murid'],
+        notes: 'Evaluasi gabungan Speaking, Reading, Listening, Grammar & Vocab.',
+        completed: false
+      }
+    ];
+  }
+
+  public saveSyllabusItems(items: import('../types').CourseSyllabusItem[]) {
+    try {
+      localStorage.setItem('esa_course_syllabus', JSON.stringify(items));
+    } catch {}
+  }
+
   // --- RESET ALL DATA ---
   public resetToFactory() {
     localStorage.removeItem(KEYS.CURRENT_USER);

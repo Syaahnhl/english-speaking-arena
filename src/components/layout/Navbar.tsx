@@ -14,7 +14,8 @@ export const Navbar: React.FC = () => {
     soundEnabled, 
     toggleSound, 
     activeTab,
-    setActiveTab 
+    setActiveTab,
+    courseBranding
   } = useArena();
 
   const [accent, setAccent] = useState<SpeechAccent>(() => speechService.getAccent());
@@ -28,20 +29,28 @@ export const Navbar: React.FC = () => {
   return (
     <header className="flex-shrink-0 z-30 bg-white border-b border-slate-200/90 px-4 lg:px-6 py-2.5 transition-colors">
       <div className="w-full flex items-center justify-between gap-4">
-        {/* Brand / Logo */}
+        {/* Brand / Logo (Supports Custom Course Branding) */}
         <div 
           onClick={() => setActiveTab('dashboard')} 
           className="flex items-center gap-3 cursor-pointer select-none group"
         >
-          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm group-hover:bg-blue-700 transition-colors">
-            <GraduationCap className="w-5 h-5" />
-          </div>
+          {courseBranding.logoDataUrl ? (
+            <img
+              src={courseBranding.logoDataUrl}
+              alt={courseBranding.courseName}
+              className="w-9 h-9 rounded-xl object-contain border border-slate-200 bg-white p-0.5 shadow-xs"
+            />
+          ) : (
+            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm group-hover:bg-blue-700 transition-colors">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+          )}
           <div>
             <h1 className="font-bold text-sm sm:text-base tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
-              English Speaking Arena
+              {courseBranding.courseName}
             </h1>
             <p className="text-[11px] text-slate-500 font-medium hidden sm:block">
-              Platform Mengajar Percakapan & Membaca
+              {courseBranding.tagline}
             </p>
           </div>
         </div>

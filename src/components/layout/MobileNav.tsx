@@ -14,7 +14,8 @@ import {
   X,
   Disc,
   Dices,
-  Sparkles
+  Sparkles,
+  Building2
 } from 'lucide-react';
 
 export const MobileNav: React.FC = () => {
@@ -35,6 +36,7 @@ export const MobileNav: React.FC = () => {
     { id: 'spin-wheel', label: 'Spin Wheel Undian', icon: Disc },
     { id: 'quest', label: 'English Quest (Board Game)', icon: Dices },
     { id: 'ai-assistant', label: 'Asisten AI Guru', icon: Sparkles, badge: 'AI' },
+    { id: 'owner-hub', label: 'Portal Owner & Silabus', icon: Building2 },
     { id: 'teacher', label: 'Roster & Nilai Murid', icon: GraduationCap },
   ];
 

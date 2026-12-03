@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { UserProfile, ProficiencyLevel, UserRole, SpeakingCartItem, DailyChallenge, Classroom, Student } from '../types';
+import { UserProfile, ProficiencyLevel, UserRole, SpeakingCartItem, DailyChallenge, Classroom, Student, CourseBranding } from '../types';
 import { storageService } from '../services/storageService';
 import { soundService } from '../services/soundService';
 import { celebrateReward } from '../services/gamificationService';
@@ -32,6 +32,8 @@ interface ArenaContextType {
   navigateTo: (tab: string, subTab?: string | null) => void;
   goBack: () => void;
   previousTabLabel: string;
+  courseBranding: CourseBranding;
+  updateCourseBranding: (branding: CourseBranding) => void;
   setLevel: (level: ProficiencyLevel) => void;
   setRole: (role: UserRole) => void;
   toggleSound: () => void;
@@ -78,6 +80,12 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [dailyChallenges, setDailyChallenges] = useState<DailyChallenge[]>(storageService.getDailyChallenges());
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(true);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [courseBranding, setCourseBranding] = useState<CourseBranding>(() => storageService.getCourseBranding());
+
+  const updateCourseBranding = (branding: CourseBranding) => {
+    storageService.saveCourseBranding(branding);
+    setCourseBranding(branding);
+  };
   const parseWorkspaceHash = (): { tab: string; subTab: string | null } | null => {
     const hash = window.location.hash || '';
     if (!hash.startsWith('#/workspace/')) return null;
@@ -483,6 +491,8 @@ export const ArenaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         navigateTo,
         goBack,
         previousTabLabel,
+        courseBranding,
+        updateCourseBranding,
         setLevel,
         setRole,
         toggleSound,

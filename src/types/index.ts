@@ -454,3 +454,19 @@ export interface Classroom {
   grade?: string;
   level?: ProficiencyLevel;
 }
+
+export interface CourseBranding {
+  courseName: string;
+  tagline: string;
+  logoDataUrl?: string;
+}
+
+export interface CourseSyllabusItem {
+  id: string;
+  meetingNumber: number;
+  title: string;
+  level: ProficiencyLevel;
+  modules: string[];
+  notes: string;
+  completed: boolean;
+}

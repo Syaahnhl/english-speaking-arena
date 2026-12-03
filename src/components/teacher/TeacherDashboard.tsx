@@ -3,6 +3,11 @@ import { useArena } from '../../context/ArenaContext';
 import { storageService } from '../../services/storageService';
 import { SpeakingCard, ProficiencyLevel, Student } from '../../types';
 import { soundService } from '../../services/soundService';
+import {
+  openStudentReportPrintWindow,
+  openStudentCertificatePrintWindow,
+  buildParentWhatsAppUrl
+} from '../../services/reportExportService';
 import { 
   GraduationCap, 
   Users, 
@@ -13,7 +18,9 @@ import {
   Dices, 
   Star,
   Sparkles,
-  ClipboardCheck
+  ClipboardCheck,
+  FileText,
+  MessageCircle
 } from 'lucide-react';
 
 export const TeacherDashboard: React.FC = () => {
@@ -25,7 +32,8 @@ export const TeacherDashboard: React.FC = () => {
     setActiveClassId,
     setActiveTab: setGlobalTab,
     activeSubTab,
-    activeTeacher
+    activeTeacher,
+    courseBranding
   } = useArena();
   
   const [activeTab, setActiveTab] = useState<'roster' | 'rubric' | 'create-card'>(
@@ -226,6 +234,7 @@ export const TeacherDashboard: React.FC = () => {
                     <th className="py-2.5 px-3">Tingkat</th>
                     <th className="py-2.5 px-3">Total XP</th>
                     <th className="py-2.5 px-3">Beri Poin Keaktifan</th>
+                    <th className="py-2.5 px-3">Laporan & Sertifikat</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -254,6 +263,61 @@ export const TeacherDashboard: React.FC = () => {
                             className="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold rounded shadow-2xs transition-colors"
                           >
                             +25 XP
+                          </button>
+                        </div>
+                      </td>
+                      <td className="py-3 px-3">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <a
+                            href={buildParentWhatsAppUrl({
+                              student: st,
+                              className: currentClass?.name || 'Kelas Bahasa Inggris',
+                              level: st.level || 'intermediate',
+                              courseName: courseBranding.courseName
+                            })}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => soundService.playClick()}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold transition-colors"
+                            title="Kirim Laporan Progres ke WhatsApp Orang Tua"
+                          >
+                            <MessageCircle className="w-3 h-3" />
+                            <span>WA Ortu</span>
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              soundService.playClick();
+                              openStudentReportPrintWindow({
+                                student: st,
+                                className: currentClass?.name || 'Kelas Bahasa Inggris',
+                                level: st.level || 'intermediate',
+                                teacherName: activeTeacher?.name || 'Pengajar',
+                                branding: courseBranding
+                              });
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[11px] font-bold transition-colors"
+                            title="Cetak / Simpan Raport Siswa (PDF)"
+                          >
+                            <FileText className="w-3 h-3" />
+                            <span>Raport</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              soundService.playClick();
+                              openStudentCertificatePrintWindow({
+                                student: st,
+                                level: st.level || 'intermediate',
+                                teacherName: activeTeacher?.name || 'Pengajar',
+                                branding: courseBranding
+                              });
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold transition-colors"
+                            title="Cetak Sertifikat Kelulusan / Pencapaian"
+                          >
+                            <Award className="w-3 h-3" />
+                            <span>Sertifikat</span>
                           </button>
                         </div>
                       </td>

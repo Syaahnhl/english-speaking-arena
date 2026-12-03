@@ -14,7 +14,8 @@ import {
   ChevronRight,
   Disc,
   Dices,
-  Sparkles
+  Sparkles,
+  Building2
 } from 'lucide-react';
 
 interface SubNavItem {
@@ -125,6 +126,17 @@ export const Sidebar: React.FC = () => {
       sublabel: 'Buat Soal & Materi Course',
       icon: Sparkles,
       badge: 'AI'
+    },
+    {
+      id: 'owner-hub',
+      label: 'Portal Owner & Silabus',
+      sublabel: 'Monitoring, Kurikulum & Logo',
+      icon: Building2,
+      subItems: [
+        { id: 'monitoring', label: 'Monitoring Tutor & Kelas' },
+        { id: 'syllabus', label: 'Silabus Pertemuan (1–12)' },
+        { id: 'branding', label: 'Custom Branding Course' }
+      ]
     },
     { 
       id: 'teacher', 
