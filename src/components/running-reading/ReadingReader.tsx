@@ -45,6 +45,26 @@ interface Props {
 type ReadingTheme = 'dark' | 'light' | 'warm';
 type FontSize = 'sm' | 'md' | 'lg' | 'xl';
 
+const splitIntoTeleprompterLines = (text: string): string[] => {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 6) return [words.join(' ')];
+
+  const lines: string[] = [];
+  let i = 0;
+  while (i < words.length) {
+    const remaining = words.length - i;
+    if (remaining <= 6) {
+      lines.push(words.slice(i).join(' '));
+      break;
+    }
+    // Keep lines within 4-6 words and avoid tiny orphan endings
+    const chunkSize = remaining === 7 || remaining === 8 || remaining === 12 ? 4 : 5;
+    lines.push(words.slice(i, i + chunkSize).join(' '));
+    i += chunkSize;
+  }
+  return lines;
+};
+
 export const ReadingReader: React.FC<Props> = ({ material, onBack, enableExpressionWheel = false }) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speedMultiplier, setSpeedMultiplier] = useState<number>(1.0);
@@ -471,13 +491,17 @@ export const ReadingReader: React.FC<Props> = ({ material, onBack, enableExpress
                 </p>
               </div>
 
-              {/* Reading Paragraphs that scroll continuously upwards (CENTER ALIGNED) */}
+              {/* Reading Paragraphs that scroll continuously upwards (4-6 words per line, CENTER ALIGNED) */}
               {material.paragraphs.map((paragraph, pIdx) => (
                 <p
                   key={pIdx}
                   className={`font-medium transition-all text-center ${fontSizes[fontSize]} ${currentTheme.paragraph}`}
                 >
-                  {paragraph}
+                  {splitIntoTeleprompterLines(paragraph).map((line, lIdx) => (
+                    <span key={lIdx} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </p>
               ))}
 
