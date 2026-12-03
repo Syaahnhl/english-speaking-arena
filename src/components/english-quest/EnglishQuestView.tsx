@@ -589,8 +589,10 @@ export const EnglishQuestView: React.FC = () => {
   return (
     <div
       ref={questContainerRef}
-      className={`space-y-3 animate-fadeIn ${
-        isFullscreen ? 'bg-slate-50 p-3 sm:p-4 overflow-y-auto h-screen w-screen' : ''
+      className={`animate-fadeIn ${
+        isFullscreen
+          ? 'bg-slate-50 p-2.5 sm:p-3 h-screen w-screen overflow-hidden flex flex-col gap-2.5'
+          : 'space-y-3'
       }`}
     >
       {/* Top Game Control Bar */}
@@ -656,9 +658,9 @@ export const EnglishQuestView: React.FC = () => {
       </div>
 
       {/* Main Layout */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 xl:gap-5 items-start">
+      <div className={`grid grid-cols-1 xl:grid-cols-12 gap-4 items-start ${isFullscreen ? 'flex-1 min-h-0 overflow-hidden' : 'xl:gap-5'}`}>
         {/* LEFT: Players Scoreboard & Legend */}
-        <div className="order-2 xl:order-1 xl:col-span-3 space-y-4">
+        <div className={`order-2 xl:order-1 xl:col-span-3 space-y-3 ${isFullscreen ? 'xl:max-h-full xl:overflow-y-auto pr-1' : ''}`}>
           <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-soft space-y-3">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <Trophy className="w-4 h-4 text-amber-500" />
@@ -751,6 +753,7 @@ export const EnglishQuestView: React.FC = () => {
             turnPhase={turnPhase}
             isRolling={isRolling}
             isMoving={isMoving}
+            isFullscreen={isFullscreen}
             statusMessage={statusMessage}
             onOpenDiceWindow={() => {
               soundService.playClick();

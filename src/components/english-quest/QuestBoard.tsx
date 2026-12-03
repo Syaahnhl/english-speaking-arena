@@ -24,6 +24,7 @@ interface QuestBoardProps {
   turnPhase: 'question' | 'can-roll';
   isRolling: boolean;
   isMoving: boolean;
+  isFullscreen?: boolean;
   statusMessage: string;
   onOpenDiceWindow: () => void;
   onOpenQuestionCards: () => void;
@@ -148,6 +149,7 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
   turnPhase,
   isRolling,
   isMoving,
+  isFullscreen = false,
   statusMessage,
   onOpenDiceWindow,
   onOpenQuestionCards
@@ -221,7 +223,9 @@ export const QuestBoard: React.FC<QuestBoardProps> = ({
         <div
           className="relative w-full mx-auto rounded-3xl border-[5px] border-amber-900/90 shadow-2xl p-2 sm:p-3 overflow-hidden select-none"
           style={{
-            maxWidth: 'min(100%, max(320px, calc((100dvh - 250px) * 1.2)))',
+            maxWidth: isFullscreen
+              ? 'min(100%, max(300px, calc((100dvh - 205px) * 1.15)))'
+              : 'min(100%, max(300px, calc((100dvh - 285px) * 1.15)))',
             background: 'radial-gradient(circle at 20% 20%, #FEF3C7 0%, #FDE68A 35%, #D9F99D 75%, #BAE6FD 100%)'
           }}
         >
