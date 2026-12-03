@@ -373,6 +373,7 @@ export interface QuestPlayer {
   bestStreak: number;
   skipNextTurn: boolean;
   lockedOnTile: boolean;
+  finishRank?: number;
   doubleXpTurns: number;
   freeRetry: boolean;
   categoryStats: Record<QuestSkillCategory, QuestCategoryStat>;

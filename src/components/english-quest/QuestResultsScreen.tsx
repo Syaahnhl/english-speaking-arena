@@ -16,7 +16,13 @@ export const QuestResultsScreen: React.FC<QuestResultsScreenProps> = ({
 }) => {
   const [showReview, setShowReview] = useState(false);
 
-  const sortedPlayers = [...gameState.players].sort((a, b) => b.score - a.score);
+  const sortedPlayers = [...gameState.players].sort((a, b) => {
+    const rankA = a.finishRank ?? 999;
+    const rankB = b.finishRank ?? 999;
+    if (rankA !== rankB) return rankA - rankB;
+    if (b.position !== a.position) return b.position - a.position;
+    return b.score - a.score;
+  });
   const winner = sortedPlayers[0];
   const elapsedSeconds = Math.max(1, Math.round((Date.now() - gameState.startedAt) / 1000));
   const elapsedMin = Math.floor(elapsedSeconds / 60);

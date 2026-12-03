@@ -136,39 +136,79 @@ export const EnglishQuestView: React.FC = () => {
     return candidates[Math.floor(Math.random() * candidates.length)];
   };
 
-  const checkGameCompletion = (nextState: QuestGameState): boolean => {
-    if (nextState.players.some(p => p.position >= 30)) {
-      return true;
+  const checkGameCompletion = (players: QuestGameState['players']): boolean => {
+    const finishedCount = players.filter(p => p.position >= 30).length;
+    if (players.length <= 2) {
+      // Solo or 2 players: finishes as soon as 1 player reaches Kotak #30
+      return finishedCount >= 1;
     }
-    if (nextState.completionRule === 'questions') {
-      return nextState.totalQuestionsAnswered >= nextState.targetValue;
-    }
-    if (nextState.completionRule === 'rounds') {
-      return nextState.currentRound > nextState.targetValue;
-    }
-    if (nextState.completionRule === 'target-score') {
-      return nextState.players.some(p => p.score >= nextState.targetValue);
-    }
-    return false;
+    // 3+ players: finishes once all players except the very last one reach Kotak #30
+    return finishedCount >= players.length - 1;
   };
 
   const advanceTurn = (state: QuestGameState): QuestGameState => {
-    let nextIdx = (state.currentPlayerIndex + 1) % state.players.length;
+    let maxRank = state.players.reduce((max, p) => Math.max(max, p.finishRank || 0), 0);
+    const updatedPlayers = state.players.map(p => {
+      if (p.position >= 30 && !p.finishRank) {
+        maxRank += 1;
+        if (state.players.length >= 3) {
+          addToast({
+            type: 'success',
+            title: `🏆 Finish Urutan #${maxRank}!`,
+            message: `${p.name} mencapai Kotak #30 sebagai Juara #${maxRank}!`
+          });
+        }
+        return { ...p, finishRank: maxRank };
+      }
+      return p;
+    });
+
+    if (checkGameCompletion(updatedPlayers)) {
+      // Assign final rank to the remaining player(s) so full podium order is clear
+      const finalPlayers = updatedPlayers.map(p => {
+        if (!p.finishRank) {
+          maxRank += 1;
+          return { ...p, finishRank: maxRank };
+        }
+        return p;
+      });
+      soundService.playWinFanfare();
+      celebrateReward();
+      return {
+        ...state,
+        players: finalPlayers,
+        status: 'finished',
+        turnPhase: 'question'
+      };
+    }
+
+    let nextIdx = (state.currentPlayerIndex + 1) % updatedPlayers.length;
     let nextRound = state.currentRound + (nextIdx === 0 ? 1 : 0);
-    const updatedPlayers = [...state.players];
 
     let guard = 0;
-    while (updatedPlayers[nextIdx].skipNextTurn && guard < updatedPlayers.length) {
-      const skippedName = updatedPlayers[nextIdx].name;
-      updatedPlayers[nextIdx] = { ...updatedPlayers[nextIdx], skipNextTurn: false };
-      addToast({
-        type: 'info',
-        title: 'Giliran Dilewati',
-        message: `${skippedName} melewati 1 giliran karena efek kartu sebelumnya.`
-      });
-      nextIdx = (nextIdx + 1) % updatedPlayers.length;
-      if (nextIdx === 0) nextRound += 1;
-      guard++;
+    while (guard < updatedPlayers.length) {
+      const candidate = updatedPlayers[nextIdx];
+      if (candidate.position >= 30) {
+        // Already finished Kotak #30 — skip to next active player
+        nextIdx = (nextIdx + 1) % updatedPlayers.length;
+        if (nextIdx === 0) nextRound += 1;
+        guard++;
+        continue;
+      }
+      if (candidate.skipNextTurn) {
+        const skippedName = candidate.name;
+        updatedPlayers[nextIdx] = { ...candidate, skipNextTurn: false };
+        addToast({
+          type: 'info',
+          title: 'Giliran Dilewati',
+          message: `${skippedName} melewati 1 giliran karena efek kartu sebelumnya.`
+        });
+        nextIdx = (nextIdx + 1) % updatedPlayers.length;
+        if (nextIdx === 0) nextRound += 1;
+        guard++;
+        continue;
+      }
+      break;
     }
 
     const candidateState: QuestGameState = {
@@ -178,12 +218,6 @@ export const EnglishQuestView: React.FC = () => {
       currentRound: nextRound,
       turnPhase: 'question'
     };
-
-    if (checkGameCompletion(candidateState)) {
-      soundService.playWinFanfare();
-      celebrateReward();
-      return { ...candidateState, status: 'finished' };
-    }
 
     const nextPlayer = updatedPlayers[nextIdx];
     setStatusMessage(

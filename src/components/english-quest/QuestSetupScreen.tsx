@@ -264,64 +264,11 @@ export const QuestSetupScreen: React.FC<QuestSetupScreenProps> = ({
           </div>
         </div>
 
-        {/* 3. Completion Condition */}
-        <div className="pt-4 border-t border-slate-100 space-y-2.5">
-          <label className="text-xs font-extrabold uppercase tracking-wider text-slate-700 block">
-            3. Aturan Penyelesaian Game
-          </label>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {[
-              { id: 'questions', label: 'Jumlah Tantangan', icon: Target, presets: [8, 12, 16, 20], unit: 'Soal' },
-              { id: 'rounds', label: 'Jumlah Putaran', icon: Clock, presets: [3, 5, 8, 10], unit: 'Putaran' },
-              { id: 'target-score', label: 'Target Skor', icon: Trophy, presets: [500, 800, 1200, 1500], unit: 'Poin' }
-            ].map(rule => {
-              const Icon = rule.icon;
-              const active = completionRule === rule.id;
-              return (
-                <div
-                  key={rule.id}
-                  onClick={() => {
-                    soundService.playClick();
-                    setCompletionRule(rule.id as any);
-                    setTargetValue(rule.presets[1]);
-                  }}
-                  className={`p-4 rounded-2xl border-2 cursor-pointer transition-all space-y-2.5 ${
-                    active ? 'border-blue-600 bg-blue-50/50' : 'border-slate-200 bg-slate-50/40 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 font-extrabold text-xs text-slate-900">
-                    <Icon className={`w-4 h-4 ${active ? 'text-blue-600' : 'text-slate-400'}`} />
-                    <span>{rule.label}</span>
-                  </div>
-                  {active && (
-                    <div className="flex flex-wrap gap-1.5" onClick={e => e.stopPropagation()}>
-                      {rule.presets.map(val => (
-                        <button
-                          key={val}
-                          type="button"
-                          onClick={() => setTargetValue(val)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
-                            targetValue === val
-                              ? 'bg-blue-600 text-white'
-                              : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
-                          }`}
-                        >
-                          {val} {rule.unit}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 4. Players Setup */}
+        {/* 3. Players Setup (Finish Line Rules: Solo=1, 2P=First to 30, 3+P=All except last) */}
         <div className="pt-4 border-t border-slate-100 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
-              4. Pengaturan Pemain & Pion
+              3. Pengaturan Pemain & Pion
             </label>
             {mode === 'local' && (
               <div className="flex items-center gap-1.5">
