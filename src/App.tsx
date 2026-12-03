@@ -100,20 +100,20 @@ const MainContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
-      {/* Top Navbar */}
+    <div className="h-screen overflow-hidden bg-slate-50 text-slate-800 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+      {/* Top Navbar (Fixed at top, never scrolls) */}
       <Navbar
         onOpenLanding={handleOpenLanding}
         activePlanLabel={subscriptionInfo ? `${subscriptionInfo.planName} (${subscriptionInfo.courseName})` : null}
       />
 
       {/* Main Workspace with sidebar anchored to left */}
-      <div className="flex-1 flex w-full">
-        {/* Desktop Sidebar (Anchored Left) */}
+      <div className="flex-1 flex w-full min-h-0 overflow-hidden">
+        {/* Desktop Sidebar (Fixed Left) */}
         <Sidebar />
 
-        {/* Content Pane */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-12 overflow-y-auto">
+        {/* Content Pane (Only this area scrolls) */}
+        <main className="flex-1 h-full p-4 sm:p-6 lg:p-8 pb-24 lg:pb-12 overflow-y-auto">
           {activeTab !== 'dashboard' && (
             <div className="mb-4">
               <button
