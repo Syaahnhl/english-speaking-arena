@@ -13,7 +13,8 @@ import {
   UserCheck,
   X,
   Disc,
-  Dices
+  Dices,
+  Sparkles
 } from 'lucide-react';
 
 export const MobileNav: React.FC = () => {
@@ -33,6 +34,7 @@ export const MobileNav: React.FC = () => {
     { id: 'interactive', label: 'Studio Games Interaktif', icon: Mic2 },
     { id: 'spin-wheel', label: 'Spin Wheel Undian', icon: Disc },
     { id: 'quest', label: 'English Quest (Board Game)', icon: Dices },
+    { id: 'ai-assistant', label: 'Asisten AI Guru', icon: Sparkles, badge: 'AI' },
     { id: 'teacher', label: 'Roster & Nilai Murid', icon: GraduationCap },
     { id: 'progress', label: 'Profil Guru & Kelas', icon: UserCheck },
   ];

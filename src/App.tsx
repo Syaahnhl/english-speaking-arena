@@ -18,6 +18,7 @@ import { SpinWheelView } from './components/spin-wheel/SpinWheelView';
 import { EnglishQuestView } from './components/english-quest/EnglishQuestView';
 import { TeacherDashboard } from './components/teacher/TeacherDashboard';
 import { ProfileProgressView } from './components/profile/ProfileProgressView';
+import { TeacherAssistantView } from './components/ai-assistant/TeacherAssistantView';
 
 const MainContent: React.FC = () => {
   const { activeTab, addToast } = useArena();
@@ -88,6 +89,8 @@ const MainContent: React.FC = () => {
         return <SpinWheelView />;
       case 'quest':
         return <EnglishQuestView />;
+      case 'ai-assistant':
+        return <TeacherAssistantView />;
       case 'teacher':
         return <TeacherDashboard />;
       case 'progress':

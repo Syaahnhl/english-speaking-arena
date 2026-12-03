@@ -13,7 +13,8 @@ import {
   ChevronDown,
   ChevronRight,
   Disc,
-  Dices
+  Dices,
+  Sparkles
 } from 'lucide-react';
 
 interface SubNavItem {
@@ -117,6 +118,13 @@ export const Sidebar: React.FC = () => {
       sublabel: 'Ular Tangga 1–30',
       icon: Dices,
       badge: 'GAME'
+    },
+    {
+      id: 'ai-assistant',
+      label: 'Asisten AI Guru',
+      sublabel: 'Buat Soal & Materi Course',
+      icon: Sparkles,
+      badge: 'AI'
     },
     { 
       id: 'teacher', 
