@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { ArenaProvider, useArena } from './context/ArenaContext';
-import { soundService } from './services/soundService';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileNav } from './components/layout/MobileNav';
@@ -22,7 +20,7 @@ import { TeacherDashboard } from './components/teacher/TeacherDashboard';
 import { ProfileProgressView } from './components/profile/ProfileProgressView';
 
 const MainContent: React.FC = () => {
-  const { activeTab, goBack, previousTabLabel, addToast } = useArena();
+  const { activeTab, addToast } = useArena();
   const [showLanding, setShowLanding] = useState<boolean>(() => {
     try {
       return localStorage.getItem('esa_entered_app') !== 'true';
@@ -114,21 +112,6 @@ const MainContent: React.FC = () => {
 
         {/* Content Pane (Only this area scrolls) */}
         <main className="flex-1 h-full p-4 sm:p-6 lg:p-8 pb-24 lg:pb-12 overflow-y-auto">
-          {activeTab !== 'dashboard' && (
-            <div className="mb-4">
-              <button
-                type="button"
-                onClick={() => {
-                  soundService.playClick();
-                  goBack();
-                }}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-xs text-xs font-extrabold transition-all active:scale-95"
-              >
-                <ArrowLeft className="w-4 h-4 text-blue-600" />
-                <span>Kembali ke {previousTabLabel}</span>
-              </button>
-            </div>
-          )}
           {renderActiveView()}
         </main>
       </div>
