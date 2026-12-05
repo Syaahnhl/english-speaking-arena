@@ -1098,6 +1098,80 @@ class StorageService {
     } catch {}
   }
 
+  // --- TEACHER UPLOADED LKPD & CUSTOM PRINTABLE MODULES ---
+  public getCustomPrintableModules(): import('../data/printableModulesData').PrintableModule[] {
+    try {
+      const raw = localStorage.getItem('esa_custom_printable_modules');
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  public saveCustomPrintableModule(mod: import('../data/printableModulesData').PrintableModule) {
+    const list = this.getCustomPrintableModules();
+    list.unshift(mod);
+    try {
+      localStorage.setItem('esa_custom_printable_modules', JSON.stringify(list));
+    } catch {}
+  }
+
+  public deleteCustomPrintableModule(id: string) {
+    const list = this.getCustomPrintableModules().filter(m => m.id !== id);
+    try {
+      localStorage.setItem('esa_custom_printable_modules', JSON.stringify(list));
+    } catch {}
+  }
+
+  public getUploadedLkpdFiles(): {
+    id: string;
+    title: string;
+    level: import('../types').ProficiencyLevel;
+    notes: string;
+    fileName: string;
+    mimeType: string;
+    fileSize: number;
+    dataUrl: string;
+    uploadedBy: string;
+    uploadedAt: string;
+  }[] {
+    try {
+      const raw = localStorage.getItem('esa_uploaded_lkpd');
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  public saveUploadedLkpdFile(item: {
+    id: string;
+    title: string;
+    level: import('../types').ProficiencyLevel;
+    notes: string;
+    fileName: string;
+    mimeType: string;
+    fileSize: number;
+    dataUrl: string;
+    uploadedBy: string;
+    uploadedAt: string;
+  }): boolean {
+    const list = this.getUploadedLkpdFiles();
+    list.unshift(item);
+    try {
+      localStorage.setItem('esa_uploaded_lkpd', JSON.stringify(list));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  public deleteUploadedLkpdFile(id: string) {
+    const list = this.getUploadedLkpdFiles().filter(f => f.id !== id);
+    try {
+      localStorage.setItem('esa_uploaded_lkpd', JSON.stringify(list));
+    } catch {}
+  }
+
   // --- RESET ALL DATA ---
   public resetToFactory() {
     localStorage.removeItem(KEYS.CURRENT_USER);
