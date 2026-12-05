@@ -23,6 +23,7 @@ import { TeacherAssistantView } from './components/ai-assistant/TeacherAssistant
 import { CourseOwnerHubView } from './components/owner/CourseOwnerHubView';
 import { JeopardyQuizView } from './components/jeopardy/JeopardyQuizView';
 import { ClassroomToolkitView } from './components/toolkit/ClassroomToolkitView';
+import { PrintableModuleView } from './components/printable/PrintableModuleView';
 
 const MainContent: React.FC = () => {
   const { activeTab, activeSubTab, switchActiveTeacher, setActiveTab, addToast } = useArena();
@@ -156,6 +157,8 @@ const MainContent: React.FC = () => {
         return <JeopardyQuizView />;
       case 'classroom-toolkit':
         return <ClassroomToolkitView />;
+      case 'printable-modules':
+        return <PrintableModuleView />;
       case 'ai-assistant':
         return <TeacherAssistantView />;
       case 'owner-hub':

@@ -17,7 +17,8 @@ import {
   Sparkles,
   Building2,
   Grid2X2,
-  Wrench
+  Wrench,
+  Printer
 } from 'lucide-react';
 
 interface SubNavItem {
@@ -139,6 +140,13 @@ export const Sidebar: React.FC = () => {
         { id: 'attendance', label: 'Absensi Cepat Kelas' },
         { id: 'sound-timer', label: 'Soundboard & Timer' }
       ]
+    },
+    {
+      id: 'printable-modules',
+      label: 'Modul Cetak Mahasiswa',
+      sublabel: 'Workbook & Handout Siap Print',
+      icon: Printer,
+      badge: 'PDF'
     },
     {
       id: 'ai-assistant',
