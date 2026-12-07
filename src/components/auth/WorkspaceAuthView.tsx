@@ -122,7 +122,7 @@ export const WorkspaceAuthView: React.FC<WorkspaceAuthViewProps> = ({
         id: dt.id,
         name: dt.name,
         username: dt.name.toLowerCase().replace(/[^a-z0-9]/g, '_'),
-        schoolName: 'Bright English Course (Course Starter)',
+        schoolName: 'English Speaking Arena',
         subject: dt.roleTitle,
         bio: `Pengajar aktif ${dt.roleTitle} di Bright English Course.`,
         xp: 120 + idx * 40,
@@ -199,7 +199,7 @@ export const WorkspaceAuthView: React.FC<WorkspaceAuthViewProps> = ({
               </div>
               <h1 className="text-xl font-black">Login Akun Lembaga Course</h1>
               <p className="text-xs text-slate-300">
-                Masuk dengan akun Course untuk memilih profil pengajar (5 Guru — Paket Course Starter).
+                Masuk untuk memilih salah satu dari 5 profil pengajar yang tersedia.
               </p>
             </div>
 
@@ -280,7 +280,7 @@ export const WorkspaceAuthView: React.FC<WorkspaceAuthViewProps> = ({
               <div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-black uppercase">
                   <Building2 className="w-3.5 h-3.5" />
-                  <span>Bright English Course • Paket Course Starter (5 Guru)</span>
+                  <span>Workspace Pengajar • 5 Profil Guru</span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1.5">
                   Siapa Pengajar yang Bertugas?
@@ -334,7 +334,7 @@ export const WorkspaceAuthView: React.FC<WorkspaceAuthViewProps> = ({
 
       {/* Footer Note */}
       <div className="text-center text-[11px] text-slate-400">
-        English Speaking Arena • Multi-Teacher Course Starter Demo
+        English Speaking Arena • Multi-Teacher Open Workspace
       </div>
 
       {/* PIN Input Modal */}

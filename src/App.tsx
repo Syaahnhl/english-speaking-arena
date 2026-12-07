@@ -4,7 +4,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileNav } from './components/layout/MobileNav';
 import { ToastNotification } from './components/common/ToastNotification';
-import { LandingPage, ActiveSubscriptionInfo } from './components/landing/LandingPage';
+import { LandingPage } from './components/landing/LandingPage';
 import { WorkspaceAuthView } from './components/auth/WorkspaceAuthView';
 
 // Pages / Views
@@ -71,14 +71,7 @@ const MainContent: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const handleEnterApp = (subscription?: ActiveSubscriptionInfo) => {
-    if (subscription) {
-      addToast({
-        type: 'info',
-        title: `Paket ${subscription.planName} Dipilih`,
-        message: 'Silakan login dengan akun demo lalu pilih salah satu dari 5 profil pengajar.'
-      });
-    }
+  const handleEnterApp = () => {
     window.location.hash = '#/login';
     setAuthStage('login');
   };
